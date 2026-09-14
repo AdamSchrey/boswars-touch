@@ -828,7 +828,7 @@ def main(globals_dict=None, build_dir=None, extra_options=None):
                 if this_status:
                     status = int(this_status)
             else:
-                printerr('%r command not defined!' % action)
+                printerr('%s command not defined!' % action[0])
                 sys.exit(1)
     except ExecutionError as exc:
         message, data, status = exc.args
