@@ -232,6 +232,18 @@ void DoRightButton(int sx, int sy)
 		dest = NULL;
 	}
 
+	// Fallback: if a harvester (engineer, harvester, ...) is selected and the
+	// tap hit no unit box, check whether it hit the visible sprite of a
+	// harvestable resource (trees/morels are much larger than their hitbox).
+	if (!dest) {
+		for (i = 0; i < NumSelected; ++i) {
+			if (Selected[i]->Type->Harvester) {
+				dest = HarvestableUnitOnScreen(sx, sy);
+				break;
+			}
+		}
+	}
+
 	//
 	//  Unit selected isn't owned by the player.
 	//  You can't select your own units + foreign unit(s)
@@ -1157,6 +1169,11 @@ static int SendResource(int sx, int sy)
 
 	ret = 0;
 	dest = UnitUnderCursor;
+	if (!dest) {
+		// Same sprite fallback as in DoRightButton: tapping the foliage of a
+		// tree/morel (outside its small hitbox) should still harvest it.
+		dest = HarvestableUnitOnScreen(sx, sy);
+	}
 	x = sx / TileSizeX;
 	y = sy / TileSizeY;
 
