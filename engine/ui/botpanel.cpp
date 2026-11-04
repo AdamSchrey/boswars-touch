@@ -353,7 +353,7 @@ static void DrawPopup()
 	for (int i = 0; i < MaxCosts; ++i) {
 		if (type->ProductionCosts[i]) {
 			std::ostringstream cost;
-			cost << type->ProductionCosts[i] / CYCLES_PER_SECOND;
+			cost << type->ProductionCosts[i] / CYCLES_PER_SECOND / 10;
 			popupWidth = std::max(popupWidth, 25 + 60 * i + popupFont->Width(cost.str()));
 		}
 	}
@@ -383,7 +383,7 @@ static void DrawPopup()
 				UI.Resources[i].G->DrawFrameClip(UI.Resources[i].IconFrame,
 					x + 5 + 60 * i, y);
 			}
-			VideoDrawNumber(x + 20 + 60 * i, y, popupFont, type->ProductionCosts[i] / CYCLES_PER_SECOND);
+			VideoDrawNumber(x + 20 + 60 * i, y, popupFont, type->ProductionCosts[i] / CYCLES_PER_SECOND / 10);
 		}
 	}
 	y += lineHeight;

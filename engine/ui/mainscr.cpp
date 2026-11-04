@@ -314,7 +314,7 @@ static void DrawUnitInfo(CUnit *unit)
 		for (int i = 0; i < MaxCosts; ++i) {
 			if (unit->ResourcesHeld[i] != 0) {
 				resourceName = _(DefaultDisplayResourceNames[i].c_str());
-				amount = unit->ResourcesHeld[i] / CYCLES_PER_SECOND;
+				amount = unit->ResourcesHeld[i] / CYCLES_PER_SECOND / 10;
 				break;
 			}
 		}
@@ -364,15 +364,18 @@ void DrawResources(void)
 	int totalrequested = 0;
 	int i;
 	int p = 0;
+	int x = 40;
 
 	for (i = 0; i < MaxCosts; ++i) {
 		sprintf_s(tmp, sizeof(tmp), "%s:+%d-%d %d/%d",
 			_(DefaultDisplayResourceNames[i].c_str()),
 			ThisPlayer->ProductionRate[i],
 			ThisPlayer->RequestedUtilizationRate[i],
-			ThisPlayer->StoredResources[i] / CYCLES_PER_SECOND / 100,
-			ThisPlayer->StorageCapacity[i] / CYCLES_PER_SECOND / 100);
-		VideoDrawText(40 +  176 * i, 1, GameFont, tmp);
+			ThisPlayer->StoredResources[i] / CYCLES_PER_SECOND / 10,
+			ThisPlayer->StorageCapacity[i] / CYCLES_PER_SECOND / 10);
+		VideoDrawText(x, 1, GameFont, tmp);
+		// Advance by the real text width, so wider numbers can't overlap
+		x += GameFont->Width(tmp) + 20;
 		totalproduction += ThisPlayer->ProductionRate[i];
 		totalrequested += ThisPlayer->RequestedUtilizationRate[i];
 	}
@@ -381,7 +384,7 @@ void DrawResources(void)
 		p = 100 - abs(totalproduction - totalrequested) * 100 / (totalproduction + totalrequested);
 	}
 	sprintf_s(tmp, sizeof(tmp), "%d%%", p);
-	VideoDrawText(400, 1, GameFont, tmp);
+	VideoDrawText(x + 20, 1, GameFont, tmp);
 }
 
 /*----------------------------------------------------------------------------
@@ -792,7 +795,7 @@ void DrawCosts(void)
 				UI.Resources[i].G->DrawFrameClip(UI.Resources[i].IconFrame,
 					x, UI.StatusLine.TextY);
 			}
-			VideoDrawNumber(x + 15, UI.StatusLine.TextY, GameFont, Costs[i] / CYCLES_PER_SECOND);
+			VideoDrawNumber(x + 15, UI.StatusLine.TextY, GameFont, Costs[i] / CYCLES_PER_SECOND / 10);
 			x += 60;
 			if (x > Video.Width - 60) {
 				break;
