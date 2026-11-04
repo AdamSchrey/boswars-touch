@@ -187,10 +187,14 @@ local AvailableResolutions = {
   { 1066, 480 }, { 1333, 600 },
 }
 
--- Pick a default resolution from AvailableResolutions that best matches the
--- display's aspect ratio, fits within the screen, and suits the DPI.
+-- Pick a default resolution from AvailableResolutions that fits within the
+-- screen. The device class is derived from the aspect ratio alone, so no
+-- DPI query is needed (SDL_GetDisplayDPI often returns 0 on phones):
+-- very narrow screens (~20:9) are phones and get 1066x480, everything else
+-- (4:3, 16:10, 16:9 tablets/desktops) gets 1024x768. If the preferred mode
+-- does not fit the screen, take the best mode that fits instead.
 function DefaultVideoResolution()
-  local dw, dh, ddpi = GetDisplayResolution()
+  local dw, dh = GetDisplayResolution()
   if dw == 0 or dh == 0 then
     return 800, 600
   end
@@ -199,28 +203,28 @@ function DefaultVideoResolution()
   if sw < sh then sw, sh = sh, sw end
   local screenRatio = sw / sh
 
-  -- DPI-based upper bound on the short side to keep UI readable on dense screens.
-  local maxShort
-  if ddpi >= 430 then
-    maxShort = 480       -- dense phone
-  elseif ddpi >= 250 then
-    maxShort = 600       -- larger phone / small tablet
-  elseif ddpi >= 150 then
-    maxShort = 768       -- tablet
+  -- Preferred default by device class (aspect ratio only).
+  local prefW, prefH
+  if screenRatio >= 2.0 then
+    prefW, prefH = 1066, 480   -- phone (about 20:9)
   else
-    maxShort = 1200      -- desktop monitor
+    prefW, prefH = 1024, 768   -- tablet / desktop (4:3, 16:10, 16:9)
   end
 
+  -- Use the preferred mode if it fits on the screen.
+  if prefW <= sw and prefH <= sh then
+    return prefW, prefH
+  end
+
+  -- Otherwise pick the fitting mode with the closest aspect ratio,
+  -- tie-broken toward the larger area.
   local bestW, bestH = 800, 600
   local bestScore = -1
   for _, mode in ipairs(AvailableResolutions) do
     local mw, mh = mode[1], mode[2]
     -- Must fit within the screen.
-    if mw <= sw and mh <= sh and mh <= maxShort then
-      local modeRatio = mw / mh
-      -- Prefer closest aspect ratio; tie-break toward larger area.
-      local aspectDiff = math.abs(modeRatio - screenRatio)
-      -- Score: prioritize matching aspect ratio, then larger area.
+    if mw <= sw and mh <= sh then
+      local aspectDiff = math.abs(mw / mh - screenRatio)
       local score = (1000 - aspectDiff * 500) * 10000 + mw * mh
       if score > bestScore then
         bestScore = score
