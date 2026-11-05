@@ -40,7 +40,5 @@ AddTrigger(
     return StopGame(GameVictory)
   end)
 
-if (GameCycle == 0) then
-  AddMessage("Lead your forces to the outpost and take control of it")
-end
+AddMessage("Lead your forces to the outpost and take control of it")
 

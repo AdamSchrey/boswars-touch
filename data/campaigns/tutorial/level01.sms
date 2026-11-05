@@ -134,8 +134,6 @@ AddTrigger(
 
 
 Players[0]:SetStartView(5, 59)
-if GameCycle == 0 then
-    AddMessage("You must first locate the base.")
-    AddMessage("Start by clicking on your engineer then order it to move to the center of the map.")
-end
+AddMessage("You must first locate the base.")
+AddMessage("Start by clicking on your engineer then order it to move to the center of the map.")
 
