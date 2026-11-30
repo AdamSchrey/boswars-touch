@@ -197,7 +197,7 @@ UI.MapArea.ScrollPaddingTop = 0
 UI.MapArea.ScrollPaddingBottom = 0
 
 UI.MessageFont = Fonts["game"]
-UI.MessageScrollSpeed = 30
+UI.MessageScrollSpeed = 20
 
 UI.Minimap.X = Video.Width - 200 + 46
 UI.Minimap.Y = 24 + 17 - 8

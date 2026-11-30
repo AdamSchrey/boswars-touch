@@ -109,6 +109,7 @@ int MinimapThumbCenterX = 0;            /// press point (screen pixel)
 int MinimapThumbCenterY = 0;
 int MinimapThumbLastX = 0;              /// last finger position
 int MinimapThumbLastY = 0;
+bool MinimapThumbSlow = false;          /// cursor inside the 96x96 center box (half scroll speed)
 Uint32 ButtonDownTime = 0;           /// Time when button was pressed down (for touch & hold)
 Uint32 ButtonPanelButtonDownTime = 0; /// Time when button panel button was pressed (for touch & hold)
 int ButtonPanelButtonPressed = -1;   /// Which button panel button was pressed (for touch & hold)
@@ -861,6 +862,9 @@ void UIHandleMouseMove(int x, int y)
 		GameCursor = UI.Cross.Cursor;
 		int dx = CursorX - MinimapThumbCenterX;
 		int dy = CursorY - MinimapThumbCenterY;
+		// Inside the 96x96 box around the press point (where the cross is
+		// drawn) the scroll speed is only half as fast.
+		MinimapThumbSlow = (dx >= -48 && dx <= 48 && dy >= -48 && dy <= 48);
 		// Dead zone radius: small movements do not scroll.
 		const int dead = 12;
 		int state = ScrollNone;
@@ -1761,6 +1765,7 @@ void UIHandleButtonUp(unsigned button)
 	//
 	if (MinimapThumbActive && (1 << button) == LeftButton) {
 		MinimapThumbActive = false;
+		MinimapThumbSlow = false;
 		MouseScrollState = ScrollNone;
 		GameCursor = UI.Point.Cursor;
 		// A short tap without significant movement still jumps the view

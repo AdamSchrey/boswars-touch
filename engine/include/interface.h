@@ -353,6 +353,9 @@ extern void DrawPieMenu(void);
 extern void DrawMinimapThumbstick(void);
 /// True while the minimap thumbstick (virtual thumb stick on the minimap panel) is active
 extern bool MinimapThumbActive;
+/// True while the thumbstick cursor is inside the 96x96 box around the
+/// press point: scrolling is then only half as fast
+extern bool MinimapThumbSlow;
 /// Extra area of the button panel graphics that also activates the
 /// minimap thumbstick (set from Lua via SetMinimapPanelThumbArea)
 extern int MinimapPanelThumbX;

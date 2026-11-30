@@ -138,6 +138,12 @@ void DoScrollArea(int state, bool fast)
 	if (state & ScrollLeft) {
 		stepx = -stepx;
 	}
+	// Minimap thumbstick: inside the 96x96 box around the press point the
+	// scroll speed is only half as fast.
+	if (MinimapThumbActive && MinimapThumbSlow) {
+		stepx /= 2;
+		stepy /= 2;
+	}
 	vp->Set(vp->MapX, vp->MapY, vp->OffsetX + stepx, vp->OffsetY + stepy);
 
 	// This recalulates some values
