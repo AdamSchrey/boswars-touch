@@ -179,11 +179,68 @@ SetFogOfWarGraphics("general/fog.png")
 
 Load("preferences.lua")
 
+-- Available resolutions (must match the list in menus/options.lua).
+local AvailableResolutions = {
+  { 640, 480 }, { 800, 600 }, { 1024, 768 }, { 1280, 1024 }, { 1600, 1200 },
+  { 1024, 600 }, { 1280, 720 }, { 1366, 768 }, { 1440, 900 }, { 1680, 1050 },
+  { 1920, 1080 }, { 1920, 1200 },
+  { 1066, 480 }, { 1333, 600 },
+}
+
+-- Pick a default resolution from AvailableResolutions that fits within the
+-- screen. The device class is derived from the aspect ratio alone, so no
+-- DPI query is needed (SDL_GetDisplayDPI often returns 0 on phones):
+-- very narrow screens (~20:9) are phones and get 1066x480, everything else
+-- (4:3, 16:10, 16:9 tablets/desktops) gets 1024x768. If the preferred mode
+-- does not fit the screen, take the best mode that fits instead.
+function DefaultVideoResolution()
+  local dw, dh = GetDisplayResolution()
+  if dw == 0 or dh == 0 then
+    return 800, 600
+  end
+  -- Always landscape: use the larger dimension as width.
+  local sw, sh = dw, dh
+  if sw < sh then sw, sh = sh, sw end
+  local screenRatio = sw / sh
+
+  -- Preferred default by device class (aspect ratio only).
+  local prefW, prefH
+  if screenRatio >= 2.0 then
+    prefW, prefH = 1066, 480   -- phone (about 20:9)
+  else
+    prefW, prefH = 1024, 768   -- tablet / desktop (4:3, 16:10, 16:9)
+  end
+
+  -- Use the preferred mode if it fits on the screen.
+  if prefW <= sw and prefH <= sh then
+    return prefW, prefH
+  end
+
+  -- Otherwise pick the fitting mode with the closest aspect ratio,
+  -- tie-broken toward the larger area.
+  local bestW, bestH = 800, 600
+  local bestScore = -1
+  for _, mode in ipairs(AvailableResolutions) do
+    local mw, mh = mode[1], mode[2]
+    -- Must fit within the screen.
+    if mw <= sw and mh <= sh then
+      local aspectDiff = math.abs(mw / mh - screenRatio)
+      local score = (1000 - aspectDiff * 500) * 10000 + mw * mh
+      if score > bestScore then
+        bestScore = score
+        bestW, bestH = mw, mh
+      end
+    end
+  end
+  return bestW, bestH
+end
+
 if (preferences == nil) then
+  local vw, vh = DefaultVideoResolution()
   preferences = {
-    VideoWidth = 800,
-    VideoHeight = 600,
-    VideoFullScreen = false,
+    VideoWidth = vw,
+    VideoHeight = vh,
+    VideoFullScreen = true,
     PlayerName = nil,
     FogOfWar = true,
     ShowCommandKey = true,
@@ -197,6 +254,7 @@ if (preferences == nil) then
     TipNumber = 0,
     ShowTips = true,
     GrabMouse = false,
+    GameButtons = { true, true, true, false, true, true },
   }
 end
 
@@ -219,8 +277,22 @@ SetMusicEnabled(preferences.MusicEnabled)
 SetMusicVolume(preferences.MusicVolume)
 SetTranslationsFiles(preferences.StratagusTranslation, preferences.GameTranslation)
 SetGrabMouse(preferences.GrabMouse)
+-- Touch overlay buttons: find idle peon, track unit, hide/unhide
+-- terrain, next viewport, game menu, message (order matches the
+-- engine enum OverlayButtonId).
+if preferences.GameButtons ~= nil then
+  for i = 1, 6 do
+    SetOverlayButtonVisible(i - 1, preferences.GameButtons[i] == true)
+  end
+end
 
 InitVideo()
+
+-- Under Lomiri the fullscreen flag set during InitVideo may not take effect
+-- immediately. Force it on after the video system is fully initialized.
+if Video.FullScreen then
+  SetFullScreen(true)
+end
 
 --; Uses Stratagus Library path!
 Load("scripts/icons.lua")

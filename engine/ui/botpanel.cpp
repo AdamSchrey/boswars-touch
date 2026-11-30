@@ -286,11 +286,13 @@ static void DrawPopup()
 	ButtonAction *button = &CurrentButtons[ButtonUnderCursor];
 	CUIButton *uibutton = &UI.ButtonPanel.Buttons[ButtonUnderCursor];
 	Uint32 backgroundColor = Video.MapRGB(255, 255, 200);
+	// Same font as the game menu, so the info stays readable on touch screens
+	CFont *popupFont = LargeFont;
 
 	// Draw hint
 	if (button->Action != ButtonBuild && button->Action != ButtonTrain) {
-		int popupWidth = SmallFont->Width(button->Hint) + 10;
-		int popupHeight = 19;
+		int popupWidth = popupFont->Width(button->Hint) + 10;
+		int popupHeight = popupFont->Height() + 8;
 		int x = std::min(uibutton->X, Video.Width - 1 - popupWidth);
 		int y = uibutton->Y - popupHeight - 10;
 		std::string nc, rc;
@@ -303,20 +305,63 @@ static void DrawPopup()
 		Video.DrawRectangle(ColorBlack, x, y, popupWidth, popupHeight);
 
 		// Hint
-		VideoDrawText(x + 5, y + 3, SmallFont, button->Hint);
+		VideoDrawText(x + 5, y + 4, popupFont, button->Hint);
 
 		SetDefaultTextColors(nc, rc);
 		return;
 	}
 
-	int popupWidth = 140;
-	int popupHeight = 115;
+	CUnitType *type = UnitTypes[button->Value];
 	std::string nc, rc;
-	CUnitType *type;
+	const int lineHeight = popupFont->Height() + 2;
+
+	// Info lines
+	std::ostringstream hitPoints;
+	hitPoints << "Hit Points: " << type->Variable[HP_INDEX].Value;
+	std::ostringstream damage;
+	if (type->CanAttack) {
+		int min_damage = std::max(1, type->Variable[PIERCINGDAMAGE_INDEX].Value / 2);
+		int max_damage = type->Variable[PIERCINGDAMAGE_INDEX].Value + type->Variable[BASICDAMAGE_INDEX].Value;
+		damage << "Damage: " << min_damage << "-" << max_damage;
+	}
+	std::ostringstream attackRange;
+	if (type->CanAttack) {
+		attackRange << "Attack Range: " << type->Variable[ATTACKRANGE_INDEX].Value;
+	}
+	std::ostringstream armor;
+	armor << "Armor: " << type->Variable[ARMOR_INDEX].Value;
+	std::ostringstream range;
+	if (type->Variable[RADAR_INDEX].Value) {
+		range << "Radar Range: " << type->Variable[RADAR_INDEX].Value;
+	} else {
+		range << "Sight Range: " << type->Variable[SIGHTRANGE_INDEX].Value;
+	}
+
+	// Size the popup to the widest line
+	int numLines = 4; // costs, hit points, armor, range
+	if (type->CanAttack) {
+		numLines += 2; // damage and attack range
+	}
+	int popupWidth = popupFont->Width(type->Name);
+	popupWidth = std::max(popupWidth, popupFont->Width(hitPoints.str()));
+	if (type->CanAttack) {
+		popupWidth = std::max(popupWidth, popupFont->Width(damage.str()));
+		popupWidth = std::max(popupWidth, popupFont->Width(attackRange.str()));
+	}
+	popupWidth = std::max(popupWidth, popupFont->Width(armor.str()));
+	popupWidth = std::max(popupWidth, popupFont->Width(range.str()));
+	for (int i = 0; i < MaxCosts; ++i) {
+		if (type->ProductionCosts[i]) {
+			std::ostringstream cost;
+			cost << type->ProductionCosts[i] / CYCLES_PER_SECOND / 10;
+			popupWidth = std::max(popupWidth, 25 + 60 * i + popupFont->Width(cost.str()));
+		}
+	}
+	popupWidth = std::max(popupWidth, 140) + 10;
+	int popupHeight = popupFont->Height() + 8 + lineHeight * numLines + 4;
 
 	int x = std::min(uibutton->X, Video.Width - 1 - popupWidth);
 	int y = uibutton->Y - popupHeight - 10;
-	type = UnitTypes[button->Value];
 
 	GetDefaultTextColors(nc, rc);
 	SetDefaultTextColors("black", "red");
@@ -326,10 +371,10 @@ static void DrawPopup()
 	Video.DrawRectangle(ColorBlack, x, y, popupWidth, popupHeight);
 
 	// Name
-	VideoDrawText(x + 5, y + 3, SmallFont, type->Name);
-	Video.DrawHLine(ColorBlack, x, y + 15, popupWidth);
+	VideoDrawText(x + 5, y + 3, popupFont, type->Name);
+	Video.DrawHLine(ColorBlack, x, y + popupFont->Height() + 5, popupWidth);
 
-	y += 20;
+	y += popupFont->Height() + 8;
 
 	// Costs
 	for (int i = 0; i < MaxCosts; ++i) {
@@ -338,51 +383,31 @@ static void DrawPopup()
 				UI.Resources[i].G->DrawFrameClip(UI.Resources[i].IconFrame,
 					x + 5 + 60 * i, y);
 			}
-			VideoDrawNumber(x + 20 + 60 * i, y, SmallFont, type->ProductionCosts[i] / CYCLES_PER_SECOND);
+			VideoDrawNumber(x + 20 + 60 * i, y, popupFont, type->ProductionCosts[i] / CYCLES_PER_SECOND / 10);
 		}
 	}
-	y += 15;
+	y += lineHeight;
 
 	// Hit Points
-	std::ostringstream hitPoints;
-	hitPoints << "Hit Points: " << type->Variable[HP_INDEX].Value;
-	VideoDrawText(x + 5, y, SmallFont, hitPoints.str());
-	y += 15;
+	VideoDrawText(x + 5, y, popupFont, hitPoints.str());
+	y += lineHeight;
 
 	if (type->CanAttack) {
 		// Damage
-		int min_damage = std::max(1, type->Variable[PIERCINGDAMAGE_INDEX].Value / 2);
-		int max_damage = type->Variable[PIERCINGDAMAGE_INDEX].Value + type->Variable[BASICDAMAGE_INDEX].Value;
-		std::ostringstream damage;
-		damage << "Damage: " << min_damage << "-" << max_damage;
-		VideoDrawText(x + 5, y, SmallFont, damage.str());
-		y += 15;
+		VideoDrawText(x + 5, y, popupFont, damage.str());
+		y += lineHeight;
 
 		// Attack Range
-		std::ostringstream attackRange;
-		attackRange << "Attack Range: " << type->Variable[ATTACKRANGE_INDEX].Value;
-		VideoDrawText(x + 5, y, SmallFont, attackRange.str());
-		y += 15;
+		VideoDrawText(x + 5, y, popupFont, attackRange.str());
+		y += lineHeight;
 	}
 
 	// Armor
-	std::ostringstream armor;
-	armor << "Armor: " << type->Variable[ARMOR_INDEX].Value;
-	VideoDrawText(x + 5, y, SmallFont, armor.str());
-	y += 15;
+	VideoDrawText(x + 5, y, popupFont, armor.str());
+	y += lineHeight;
 
-	if (type->Variable[RADAR_INDEX].Value) {
-		// Radar Range
-		std::ostringstream radarRange;
-		radarRange << "Radar Range: " << type->Variable[RADAR_INDEX].Value;
-		VideoDrawText(x + 5, y, SmallFont, radarRange.str());
-	} else {
-		// Sight Range
-		std::ostringstream sightRange;
-		sightRange << "Sight Range: " << type->Variable[SIGHTRANGE_INDEX].Value;
-		VideoDrawText(x + 5, y, SmallFont, sightRange.str());
-	}
-	y += 15;
+	// Radar Range or Sight Range
+	VideoDrawText(x + 5, y, popupFont, range.str());
 
 	SetDefaultTextColors(nc, rc);
 }
@@ -445,9 +470,11 @@ void CButtonPanel::Draw(void)
 
 		//
 		//  Update status line for this button
+		//  For touch screens: only show popup when button is pressed (hover + button down)
 		//
 		if (ButtonAreaUnderCursor == ButtonAreaButton &&
-				ButtonUnderCursor == i && KeyState != KeyStateInput) {
+				ButtonUnderCursor == i && KeyState != KeyStateInput &&
+				(MouseButtons & LeftButton)) {
 			DrawPopup();
 			UpdateStatusLineForButton(&buttons[i]);
 		}

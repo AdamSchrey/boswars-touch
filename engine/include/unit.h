@@ -833,6 +833,8 @@ extern CUnit *FindIdleWorker(const CPlayer *player);
 
 	/// @todo more docu
 extern CUnit *UnitOnScreen(int x, int y);
+	/// Find a harvestable resource whose sprite covers the map pixel (x, y)
+extern CUnit *HarvestableUnitOnScreen(int x, int y);
 	/// Check if a unit should be removed from UnitsConsumingResources
 extern void UnitRemoveConsumingResources(CUnit *unit);
 

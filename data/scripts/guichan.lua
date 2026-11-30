@@ -33,14 +33,51 @@ clear = Color(200, 200, 128)
 black = Color(0, 0, 0)
 disabled = Color(112, 112, 112, 128)
 
+-- Scale a background graphic to fit the screen while keeping its aspect
+-- ratio, centered. To avoid leftover pixels when the aspect ratio of the
+-- image differs from the screen, the whole screen is first filled with
+-- black and the centered background image is then rendered on top of it,
+-- producing black bars at the free edges. Returns the container widget
+-- (already covering the full screen) and a 0, 0 offset.
+function FitBackground(graphic)
+  local container = Container()
+  container:setBaseColor(black)
+  container:setOpaque(true)
+  container:setSize(Video.Width, Video.Height)
+
+  local iw = graphic:getWidth()
+  local ih = graphic:getHeight()
+  if iw == 0 or ih == 0 then
+    return container, 0, 0
+  end
+  local scale = math.min(Video.Width / iw, Video.Height / ih)
+  local sw = math.floor(iw * scale + 0.5)
+  local sh = math.floor(ih * scale + 0.5)
+  graphic:Resize(sw, sh)
+  local ox = math.floor((Video.Width - sw) / 2)
+  local oy = math.floor((Video.Height - sh) / 2)
+  local imageWidget = ImageWidget(graphic)
+  -- Keep a Lua reference to the image widget: without it, the garbage
+  -- collector frees the C++ ImageWidget while the engine still draws it
+  -- from the cached background container, and the background disappears.
+  container._backgroundImageWidget = imageWidget
+  container:add(imageWidget, ox, oy)
+  return container, 0, 0
+end
+
 bckground = CGraphic:New("graphics/screens/menu.png")
 bckground:Load()
-bckground:Resize(Video.Width, Video.Height)
-backgroundWidget = ImageWidget(bckground)
+backgroundWidget, bgOffsetX, bgOffsetY = FitBackground(bckground)
 
 local SavedGame = false
 local VersionString = Version.major .. "." .. Version.minor .. "." .. Version.patchlevel
-local VersionInfoLine = "Bos Wars V" .. VersionString .. " (c) 1998-" .. Version.year .. " by the Bos Wars Team"
+-- TouchVersion is set by data/scripts/touch_version.lua, which
+-- make_project.sh generates from the "version" field of
+-- data/manifest.json on every build.  The first three numbers are the
+-- Bos Wars version, the full number is the Bos Wars Touch version.
+Load("scripts/touch_version.lua")
+local VersionInfoLine = "Bos Wars Touch V" .. (TouchVersion or VersionString) ..
+                       " based on Bos Wars V" .. VersionString
 
 function FilterList(originallist, pattern)
   local filteredlist = {}
@@ -58,6 +95,65 @@ function CreateFilteringLister(pattern, lister)
      return FilterList(lister(path), pattern)
   end
   return ListFilteredItems
+end
+
+-- Record that the given map was won at the current difficulty, and save
+-- the victory list to the preferences.  The difficulty is mapped to a
+-- star count: easy "*", normal "**", hard "***".  MapDefault (3)
+-- counts as normal.
+function RecordMapVictory(map)
+  -- Normalize to the plain map name ("maps/islandwar.map/presentation.smp"
+  -- or "~maps/..." -> "islandwar.map") so it matches the browser entry.
+  map = string.gsub(map, "/presentation%.smp$", "")
+  map = string.gsub(map, ".*/", "")
+  if (preferences.MapVictories == nil) then
+    preferences.MapVictories = {}
+  end
+  -- GameSettings is a C++ struct that is not saved in savegames, so
+  -- after loading a saved game it holds the startup defaults.  The
+  -- difficulty of the game in progress is therefore also stored in
+  -- GameDifficulty, a plain Lua global that SaveGlobal serializes
+  -- into the savegame.
+  local difficulty = GameDifficulty or GameSettings.Difficulty
+  if (difficulty == nil) then
+    difficulty = 3
+  end
+  -- The Start Game menu stores 5 / 3 / 1 for easy / normal / hard;
+  -- map default (-1) counts as normal.
+  local stars
+  if (difficulty == 5) then
+    stars = 1          -- easy
+  elseif (difficulty == 1) then
+    stars = 3          -- hard
+  else
+    stars = 2          -- normal (3, map default, unknown)
+  end
+  local won = preferences.MapVictories[map]
+  if (won == nil) then
+    won = {}
+    preferences.MapVictories[map] = won
+  end
+  won[stars] = true
+  SavePreferences()
+end
+
+-- Victory suffix for a map, e.g. " [*,***]" if the map was won on
+-- easy and hard.  Returns "" if the map was never won.
+function MapVictorySuffix(map)
+  local won = preferences.MapVictories and preferences.MapVictories[map]
+  if (won == nil) then
+    return ""
+  end
+  local names = {}
+  for _, stars in ipairs({1, 2, 3}) do
+    if (won[stars]) then
+      table.insert(names, string.rep("*", stars))
+    end
+  end
+  if (#names == 0) then
+    return ""
+  end
+  return " [" .. table.concat(names, ",") .. "]"
 end
 
 
@@ -226,7 +322,9 @@ function AddMenuHelpers(menu)
 
           local f = string.sub(default, i + 1)
           for i = 1, table.getn(bq.itemslist) do
-            if (bq.itemslist[i] == f) then
+            -- Items may carry a victory suffix (" [**]"); match on the
+            -- plain name.
+            if (string.gsub(bq.itemslist[i], " ?%[.*%]$", "") == f) then
               bq:setSelected(i - 1)
             end
           end
@@ -292,17 +390,25 @@ function AddMenuHelpers(menu)
           table.insert(dirlist, f .. "/")
         end
       end
-      -- Append files after dirs
+      -- Append files after dirs, decorated with the victory markers
+      -- (e.g. " [*,**]") for the difficulties the map was already won on.
       for i,f in ipairs(filelist) do
-        table.insert(dirlist, f)
+        table.insert(dirlist, f .. MapVictorySuffix(f))
       end
       return dirlist
     end
     local browser = self:addBrowser(path, listFilesAndDirs, x, y, w, h, default)
+    -- Map name without the victory suffix (e.g. "islandwar.map [**]"
+    -- -> "islandwar.map"), so decorated entries still resolve to the
+    -- right file.
+    local function stripVictorySuffix(item)
+      return string.gsub(item, " ?%[.*%]$", "")
+    end
     local function getMap(browser)
-      return browser.path .. browser:getSelectedItem() .. "/presentation.smp"
+      return browser.path .. stripVictorySuffix(browser:getSelectedItem()) .. "/presentation.smp"
     end
     browser.getSelectedMap = getMap
+    browser.stripVictorySuffix = stripVictorySuffix
     return browser
   end
 
@@ -341,7 +447,6 @@ function AddMenuHelpers(menu)
 
   function menu:addTextInputField(text, x, y, w)
     local b = TextField(text)
-    b:setActionCallback(function() end) --FIXME: remove this?
     b:setFont(Fonts["game"]:PlainText())
     b:setBaseColor(clear)
     b:setForegroundColor(clear)
@@ -349,7 +454,17 @@ function AddMenuHelpers(menu)
     if (w == nil) then w = 100 end
     b:setSize(w, 18)
     self:add(b, x, y)
+    -- Attach the on-screen keyboard next to this text field so touch
+    -- users can enter text without a physical keyboard.  The keyboard
+    -- is hidden until the field is tapped.
+    self:addOnScreenKeyboard(b, x, y, w)
     return b
+  end
+
+  -- Bind the on-screen keyboard builder (defined in keyboard.lua) as a
+  -- menu method so menus can attach it to any text field.
+  function menu:addOnScreenKeyboard(textField, fieldX, fieldY, fieldW)
+    AddOnScreenKeyboard(self, textField, fieldX, fieldY, fieldW)
   end
 end
 
@@ -360,15 +475,23 @@ function BosMenu(title, background)
 
   menu = MenuScreen()
 
+  local bgx, bgy
   if background == nil then
+    -- Use cached background widget if available, otherwise create new one
+    if not backgroundWidget then
+      bckground = CGraphic:New("graphics/screens/menu.png")
+      bckground:Load()
+      backgroundWidget, bgOffsetX, bgOffsetY = FitBackground(bckground)
+    end
     bg = backgroundWidget
+    bgx = bgOffsetX
+    bgy = bgOffsetY
   else
     bgg = CGraphic:New(background)
     bgg:Load()
-    bgg:Resize(Video.Width, Video.Height)
-    bg = ImageWidget(bgg)
+    bg, bgx, bgy = FitBackground(bgg)
   end
-  menu:add(bg, 0, 0)
+  menu:add(bg, bgx, bgy)
 
   AddMenuHelpers(menu)
 
@@ -393,17 +516,63 @@ function RunResultsMenu(map)
   local result
   local grid
 
+  local resultmap = map
   if GameResult == GameVictory then
     result = _("Victory !")
-    background = "graphics/screens/victory.png"
+    -- Record the victory for standalone (non-campaign) maps so the
+    -- Start Game menu can show which difficulties were already won.
+    -- The map is a path like "maps/islandwar.map/presentation.smp";
+    -- RecordMapVictory normalizes it to the plain map name.
+    -- When a saved game is finished, RunResultsMenu is called with the
+    -- literal string "Saved Game" instead of the map path.  Fall back
+    -- to SkirmishMap, a plain Lua global that SaveGlobal serializes
+    -- into the savegame, so the victory is still recorded.  Old
+    -- savegames do not contain it and stay nil, which simply skips
+    -- the recording.
+    if (map == "Saved Game" or map == nil) then
+      resultmap = SkirmishMap
+    end
+    if (not currentCampaign and resultmap and
+        string.find(resultmap, "maps/")) then
+      RecordMapVictory(resultmap)
+    end
+    -- Check for campaign-specific victory screen
+    if currentCampaign then
+      -- Extract campaign name from path (e.g., "campaigns/tutorial/campaign.lua" -> "tutorial")
+      local campaignName = currentCampaign:match("campaigns/([^/]+)/campaign.lua")
+      if campaignName then
+        local campaignVictoryScreen = "graphics/screens/victory_" .. campaignName .. ".png"
+        -- CGraphic:New() never touches the filesystem, so it cannot be
+        -- used as an existence check here (a missing file would crash
+        -- the graphic Load() later).  Check the file system instead.
+        if FileExists(campaignVictoryScreen) then
+          background = campaignVictoryScreen
+        else
+          background = "graphics/screens/victory.png"
+        end
+      else
+        background = "graphics/screens/victory.png"
+      end
+    else
+      background = "graphics/screens/victory.png"
+    end
   elseif GameResult == GameDraw then
     result = _("Draw !")
   elseif GameResult == GameDefeat then
     result = _("Defeat !")
     background = "graphics/screens/defeat.png"
   else
+    -- No result screen (quit to menu): drop the stale game state so
+    -- a later result cannot attribute a victory to the wrong map.
+    SkirmishMap = nil
+    GameDifficulty = nil
     return
   end
+
+  -- The game is finished; the state must not leak into the next
+  -- game's result handling.
+  SkirmishMap = nil
+  GameDifficulty = nil
 
   if (Cheater) then
     result = result .. " - " .. _("Cheater")
@@ -488,6 +657,16 @@ end
 function GameStarting()
   local i
   local factor
+
+  if (SavedGame) then
+    -- GameSettings is not part of the savegame; after a restart it
+    -- holds the startup default (-1), which the AI scripts would use
+    -- as a sleep multiplier.  GameDifficulty is a plain Lua global
+    -- that SaveGlobal serializes into the savegame, so it is already
+    -- restored here.  Old savegames do not contain it; fall back to
+    -- the map default difficulty (3, normal pacing) then.
+    GameSettings.Difficulty = GameDifficulty or 3
+  end
 
   if (not SavedGame) then
     for i=0,7 do
@@ -582,7 +761,7 @@ function RunStartGameMenu(s)
   local function cb(s)
     maptext:setCaption(browser:getSelectedItem())
     Load(browser:getSelectedMap())
-    selectedmap = browser:getSelectedItem()
+    selectedmap = browser.stripVictorySuffix(browser:getSelectedItem())
   end
   browser:setActionCallback(cb)
   local rootpaths = {"maps/", "~maps/"}
@@ -596,6 +775,11 @@ function RunStartGameMenu(s)
     preferences.FogOfWar = fow:isMarked()
     SavePreferences()
     DebugPrint("Starting map -------")
+    -- Remember the map and difficulty as plain Lua globals so that a
+    -- victory in a game that was saved and later loaded can still be
+    -- recorded (SaveGlobal serializes them into the savegame).
+    SkirmishMap = browser:getSelectedMap()
+    GameDifficulty = GameSettings.Difficulty
     RunMap(browser:getSelectedMap(), nil, fow:isMarked(),
            revealmap:isMarked())
     PresentMap = OldPresentMap
@@ -666,6 +850,21 @@ function RunLoadGameMenu(s)
       RunResultsMenu("Saved Game")
       if currentCampaign ~= nil then
          if GameResult == GameVictory then
+            -- Record the won campaign mission before advancing, so a
+            -- saved campaign game counts as progress even if no
+            -- missions were finished in between (e.g. an old savegame
+            -- of the last mission shows [n/n] when won).
+            if (position ~= nil) then
+              local progress = preferences.CampaignProgress or {}
+              local campaignName = string.gsub(
+                string.gsub(currentCampaign, "^campaigns/", ""),
+                "/campaign.lua$", "")
+              if ((progress[campaignName] or 0) < position) then
+                progress[campaignName] = position
+                preferences.CampaignProgress = progress
+                SavePreferences()
+              end
+            end
             position = position + 1
          elseif GameResult == GameDefeat then
             position = position
@@ -846,6 +1045,7 @@ function RunTutorial(s)
     RunCampaign("campaigns/tutorial/campaign.lua")
 end
 
+Load("scripts/keyboard.lua")
 Load("scripts/menus/network.lua")
 Load("scripts/menus/options.lua")
 Load("scripts/menus/credits.lua")
