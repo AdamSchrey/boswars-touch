@@ -517,8 +517,13 @@ function RunResultsMenu(map)
   local grid
 
   local resultmap = map
+  MusicStarted = false
+  MenuMusicFile = nil
+  -- PlayMusic() stops any playing music first and refuses to play when
+  -- music is disabled, so special event music is handled safely
   if GameResult == GameVictory then
     result = _("Victory !")
+    PlayMusic("music/special/la_victoire_est_a_nous.ogg")
     -- Record the victory for standalone (non-campaign) maps so the
     -- Start Game menu can show which difficulties were already won.
     -- The map is a path like "maps/islandwar.map/presentation.smp";
@@ -558,9 +563,11 @@ function RunResultsMenu(map)
     end
   elseif GameResult == GameDraw then
     result = _("Draw !")
+    PlayMusic("music/special/kling_gloeckchen.ogg")
   elseif GameResult == GameDefeat then
     result = _("Defeat !")
     background = "graphics/screens/defeat.png"
+    PlayMusic("music/special/sos.ogg")
   else
     -- No result screen (quit to menu): drop the stale game state so
     -- a later result cannot attribute a victory to the wrong map.

@@ -40,10 +40,17 @@ echo "Project prepared for Clickable."
 export PKG_CONFIG_LIBDIR="/usr/lib/${ARCH_TRIPLET}/pkgconfig:/usr/share/pkgconfig"
 
 echo "Building boswars (arch=${ARCH}, triplet=${ARCH_TRIPLET})..."
+# Force OGG/Vorbis music support: make.py only enables USE_VORBIS when its
+# configure check finds libvorbis, and it links just -lvorbis while the
+# engine also uses libvorbisfile. Define USE_VORBIS and link all three
+# vorbis libraries explicitly so the click build always supports .ogg.
+# libvorbis-dev/libogg-dev are installed via clickable.json dependencies_target
+# and the runtime libs are bundled by import_binaries.sh.
 python3 make.py -j "${NUM_PROCS}" release \
     builddir="${BUILD_DIR}" \
     cc="${ARCH_TRIPLET}-g++" \
-    ldflags="-L/usr/lib/${ARCH_TRIPLET}"
+    cflags="-DUSE_VORBIS" \
+    ldflags="-L/usr/lib/${ARCH_TRIPLET} -lvorbisfile -lvorbis -logg"
 
 echo "Build complete."
 

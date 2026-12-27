@@ -160,6 +160,52 @@ SetAllPlayersBuildingLimit(200)
 SetAllPlayersTotalUnitLimit(400)
 
 -------------------------------------------------------------------------------
+--  Music control
+
+-- Buildings whose selection starts the normal music
+UnitProducerIdents = {
+  "unit-vault",
+  "unit-camp",
+  "unit-vfac",
+  "unit-aircraftfactory",
+  "unit-shipyard",
+}
+
+MusicStarted = false        -- true once the normal random music was started
+MenuMusicFile = nil         -- music looped outside of the game (options menu)
+NextFallbackMusicCycle = 0  -- game cycle at which the fallback music may play again
+
+FallbackMusicFile = "music/special/bruder_jakob.ogg"
+FallbackMusicDelay = 20 * 30  -- 20 seconds, CYCLES_PER_SECOND is 30
+
+function IsUnitProducerIdent(ident)
+  for i, v in ipairs(UnitProducerIdents) do
+    if (v == ident) then
+      return true
+    end
+  end
+  return false
+end
+
+function AnyUnitProducerSelected()
+  local selected = GetSelectedUnits()
+  for i, slot in ipairs(selected) do
+    local u = Unit(slot)
+    if (u ~= nil and u.Type ~= nil and IsUnitProducerIdent(u.Type.Ident)) then
+      return true
+    end
+  end
+  return false
+end
+
+function StartRandomMusic()
+  MusicStarted = true
+  if (table.getn(playlist) ~= 0) then
+    PlayMusic(playlist[math.random(table.getn(playlist))])
+  end
+end
+
+-------------------------------------------------------------------------------
 --  Default triggers for single player
 
 function SinglePlayerTriggers()
@@ -170,6 +216,22 @@ function SinglePlayerTriggers()
   AddTrigger(
     function() return GetNumOpponents(ThisPlayer.Index) == 0 end,
     function() return StopGame(GameVictory) end)
+
+  -- Start the normal random music when a unit producing building is selected
+  MusicStarted = false
+  NextFallbackMusicCycle = GetTimer() + FallbackMusicDelay
+  AddTrigger(
+    function() return not MusicStarted and AnyUnitProducerSelected() end,
+    function() StartRandomMusic() end)
+
+  -- If no unit producing building was ever selected, play the fallback
+  -- music once every FallbackMusicDelay seconds
+  AddTrigger(
+    function() return not MusicStarted and GetTimer() >= NextFallbackMusicCycle end,
+    function()
+      NextFallbackMusicCycle = GetTimer() + FallbackMusicDelay
+      PlayMusic(FallbackMusicFile)
+    end)
 end
 
 -------------------------------------------------------------------------------

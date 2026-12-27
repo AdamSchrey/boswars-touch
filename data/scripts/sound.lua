@@ -36,8 +36,12 @@
 --
 
 function MusicStopped()
-  if (table.getn(playlist) ~= 0) then
-    PlayMusic(playlist[math.random(table.getn(playlist))])
+  if (MusicStarted) then
+    if (table.getn(playlist) ~= 0) then
+      PlayMusic(playlist[math.random(table.getn(playlist))])
+    end
+  elseif (MenuMusicFile ~= nil) then
+    PlayMusic(MenuMusicFile)
   end
 end
 

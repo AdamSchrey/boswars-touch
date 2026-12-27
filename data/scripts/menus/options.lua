@@ -71,6 +71,15 @@ function RunSpeedOptionsMenu(s)
   menu:run()
 end
 
+local function PlayAssaultSoundsSequentially(files, index)
+  if (index > table.getn(files)) then
+    return
+  end
+  PlaySoundFile(files[index], function()
+    PlayAssaultSoundsSequentially(files, index + 1)
+  end)
+end
+
 function AddSoundOptions(menu, offx, offy, centerx, bottom)
   local b
 
@@ -82,7 +91,18 @@ function AddSoundOptions(menu, offx, offy, centerx, bottom)
   -- FIXME: disable if effects turned off
   local soundslider = Slider(0, 255)
   soundslider:setValue(GetEffectsVolume())
-  soundslider:setActionCallback(function() SetEffectsVolume(soundslider:getValue()) end)
+  soundslider:setActionCallback(function()
+    SetEffectsVolume(soundslider:getValue())
+    if (IsEffectsEnabled()) then
+      local wavs = {}
+      for i, f in ipairs(ListFilesInDirectory("units/assault/")) do
+        if (string.find(f, ".wav$")) then
+          table.insert(wavs, "units/assault/" .. f)
+        end
+      end
+      PlayAssaultSoundsSequentially(wavs, 1)
+    end
+  end)
   soundslider:setWidth(198)
   soundslider:setHeight(18)
   soundslider:setBaseColor(dark)
@@ -134,7 +154,16 @@ function AddSoundOptions(menu, offx, offy, centerx, bottom)
 
   local musiccheckbox = {}
   musiccheckbox = menu:addCheckBox(_("Enabled"), offx + 32, offy + 36 * 6,
-    function() SetMusicEnabled(musiccheckbox:isMarked()) end)
+    function()
+      SetMusicEnabled(musiccheckbox:isMarked())
+      if (musiccheckbox:isMarked()) then
+        if (MenuMusicFile ~= nil) then
+          PlayMusic(MenuMusicFile)
+        end
+      else
+        StopMusic()
+      end
+    end)
   musiccheckbox:setMarked(IsMusicEnabled())
   musiccheckbox:adjustSize();
 
@@ -158,7 +187,15 @@ function RunSoundOptionsMenu(s)
 
   AddSoundOptions(menu, offx, offy, offx + 130 - 200/2, offy + 352)
 
+  if (IsMusicEnabled()) then
+    MenuMusicFile = "music/special/kling_gloeckchen.ogg"
+    PlayMusic(MenuMusicFile)
+  end
+
   menu:run()
+
+  MenuMusicFile = nil
+  StopMusic()
 end
 
 function SetVideoSize(width, height)
