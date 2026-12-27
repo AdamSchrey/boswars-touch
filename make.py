@@ -310,8 +310,8 @@ def detectAlwaysDynamic(b):
 def detectEmbedable(b):
     detectLua(b)
     RequireLib(b, 'png', 'png.h')
-    if CheckLib(b, 'vorbis'):
-       b.define('USE_VORBIS')
+    RequireLib(b, 'vorbisfile', header='vorbis/vorbisfile.h')
+    b.define('USE_VORBIS')
     if CheckLib(b, 'theora', function='theora_decode_packetin'):
        b.define('USE_THEORA')
     if CheckLib(b, 'ogg'):

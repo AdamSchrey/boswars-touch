@@ -393,14 +393,22 @@ function RunResultsMenu(map)
   local result
   local grid
 
+  MusicStarted = false
+  MenuMusicFile = nil
+
+  -- PlayMusic() stops any playing music first and refuses to play
+  -- when music is disabled, so special event music is handled safely
   if GameResult == GameVictory then
     result = _("Victory !")
     background = "graphics/screens/victory.png"
+    PlayMusic("music/special/la_victoire_est_a_nous.ogg")
   elseif GameResult == GameDraw then
     result = _("Draw !")
+    PlayMusic("music/special/kling_gloeckchen.ogg")
   elseif GameResult == GameDefeat then
     result = _("Defeat !")
     background = "graphics/screens/defeat.png"
+    PlayMusic("music/special/sos.ogg")
   else
     return
   end

@@ -11,7 +11,7 @@ love hearing from you how it worked and what adaptations were needed.
 * [libpng](http://www.libpng.org/pub/png/) (required)
 * [zlib](http://www.gzip.org/zlib/) (required)
 * [Lua 5.1](http://www.lua.org) (required)
-* [libvorbis](http://www.xiph.org/downloads) (recommended)
+* [libvorbis](http://www.xiph.org/downloads) (required, for OGG music support)
 * [libtheora](http://www.theora.org/) (recommended)
 * [libogg](http://www.xiph.org/downloads/) (recommended)
 * [tolua++](http://www.codenix.com/~tolua/) if you plan to change the Lua API

@@ -32,12 +32,17 @@
 ------------------------------------------------------------------------------
 --	MusicStopped() is called if the current music is finished.
 --
---		This is a random music player demo
+--		In game the random playlist is played. Outside of the game
+--		(e.g. the sound options menu) MenuMusicFile is looped instead.
 --
 
 function MusicStopped()
-  if (table.getn(playlist) ~= 0) then
-    PlayMusic(playlist[math.random(table.getn(playlist))])
+  if (MusicStarted) then
+    if (table.getn(playlist) ~= 0) then
+      PlayMusic(playlist[math.random(table.getn(playlist))])
+    end
+  elseif (MenuMusicFile ~= nil) then
+    PlayMusic(MenuMusicFile)
   end
 end
 

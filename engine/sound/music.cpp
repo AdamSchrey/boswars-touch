@@ -35,7 +35,7 @@
 #include "script.h"
 
 
-bool CallbackMusic;                       /// flag true callback ccl if stops
+bool CallbackMusic = true;                /// flag true callback ccl if stops
 
 
 /**
