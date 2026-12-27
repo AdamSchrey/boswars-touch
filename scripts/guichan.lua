@@ -393,14 +393,26 @@ function RunResultsMenu(map)
   local result
   local grid
 
+  MusicStarted = false
+  MenuMusicFile = nil
+
   if GameResult == GameVictory then
     result = _("Victory !")
     background = "graphics/screens/victory.png"
+    if (IsMusicEnabled()) then
+      PlayMusic("music/special/la_victoire_est_a_nous.ogg")
+    end
   elseif GameResult == GameDraw then
     result = _("Draw !")
+    if (IsMusicEnabled()) then
+      PlayMusic("music/special/kling_gloeckchen.ogg")
+    end
   elseif GameResult == GameDefeat then
     result = _("Defeat !")
     background = "graphics/screens/defeat.png"
+    if (IsMusicEnabled()) then
+      PlayMusic("music/special/sos.ogg")
+    end
   else
     return
   end

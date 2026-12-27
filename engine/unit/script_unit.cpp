@@ -1010,6 +1010,25 @@ static int CclGetUnits(lua_State *l)
 }
 
 /**
+**  Get the currently selected units
+**
+**  @param l  Lua state.
+**
+**  @return   Array of unit slots.
+*/
+static int CclGetSelectedUnits(lua_State *l)
+{
+	int i;
+
+	lua_newtable(l);
+	for (i = 0; i < NumSelected; ++i) {
+		lua_pushnumber(l, Selected[i]->Slot);
+		lua_rawseti(l, -2, i + 1);
+	}
+	return 1;
+}
+
+/**
 **  Get the value of the unit variable.
 **
 **  @param l  Lua state.
@@ -1140,6 +1159,7 @@ void UnitCclRegister(void)
 	lua_register(Lua, "KillUnitAt", CclKillUnitAt);
 
 	lua_register(Lua, "GetUnits", CclGetUnits);
+	lua_register(Lua, "GetSelectedUnits", CclGetSelectedUnits);
 
 	// unit member access functions
 	lua_register(Lua, "GetUnitVariable", CclGetUnitVariable);
