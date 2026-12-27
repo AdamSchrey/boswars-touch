@@ -200,7 +200,7 @@ end
 
 function StartRandomMusic()
   MusicStarted = true
-  if (IsMusicEnabled() and table.getn(playlist) ~= 0) then
+  if (table.getn(playlist) ~= 0) then
     PlayMusic(playlist[math.random(table.getn(playlist))])
   end
 end
@@ -230,9 +230,7 @@ function SinglePlayerTriggers()
     function() return not MusicStarted and GetTimer() >= NextFallbackMusicCycle end,
     function()
       NextFallbackMusicCycle = GetTimer() + FallbackMusicDelay
-      if (IsMusicEnabled()) then
-        PlayMusic(FallbackMusicFile)
-      end
+      PlayMusic(FallbackMusicFile)
     end)
 end
 

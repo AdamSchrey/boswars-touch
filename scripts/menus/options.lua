@@ -71,6 +71,15 @@ function RunSpeedOptionsMenu(s)
   menu:run()
 end
 
+local function PlayAssaultSoundsSequentially(files, index)
+  if (index > table.getn(files)) then
+    return
+  end
+  PlaySoundFile(files[index], function()
+    PlayAssaultSoundsSequentially(files, index + 1)
+  end)
+end
+
 function AddSoundOptions(menu, offx, offy, centerx, bottom)
   local b
 
@@ -85,8 +94,13 @@ function AddSoundOptions(menu, offx, offy, centerx, bottom)
   soundslider:setActionCallback(function()
     SetEffectsVolume(soundslider:getValue())
     if (IsEffectsEnabled()) then
-      PlaySoundFile("sounds/bazoo_g_hit.wav")
-      PlaySoundFile("sounds/grenadier_g_hit.wav")
+      local wavs = {}
+      for i, f in ipairs(ListFilesInDirectory("units/assault/")) do
+        if (string.find(f, ".wav$")) then
+          table.insert(wavs, "units/assault/" .. f)
+        end
+      end
+      PlayAssaultSoundsSequentially(wavs, 1)
     end
   end)
   soundslider:setWidth(198)
