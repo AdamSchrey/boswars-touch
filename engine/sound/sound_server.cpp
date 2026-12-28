@@ -163,9 +163,11 @@ static void MixMusicToStereo32(int *buffer, int size)
 		delete[] buf;
 
 		if (n < len) { // End reached
+			// Do not delete MusicChannel.Sample here: this runs in the audio
+			// callback without the audio lock and races PlayMusic/StopMusic
+			// on the main thread, causing an invalid free. The main thread
+			// frees the sample in StopMusic() under SDL_LockAudio().
 			MusicPlaying = false;
-			delete MusicChannel.Sample;
-			MusicChannel.Sample = NULL;
 
 			if (MusicChannel.FinishedCallback) {
 				MusicChannel.FinishedCallback();
@@ -684,15 +686,13 @@ int PlayMusic(const std::string &file)
 */
 void StopMusic(void)
 {
-	if (MusicPlaying) {
-		MusicPlaying = false;
-		if (MusicChannel.Sample) {
-			SDL_LockAudio();
-			delete MusicChannel.Sample;
-			MusicChannel.Sample = NULL;
-			SDL_UnlockAudio();
-		}
+	SDL_LockAudio();
+	MusicPlaying = false;
+	if (MusicChannel.Sample) {
+		delete MusicChannel.Sample;
+		MusicChannel.Sample = NULL;
 	}
+	SDL_UnlockAudio();
 }
 
 /**
