@@ -60,7 +60,7 @@ MakeSound("vfac-help", GetCurrentLuaPath().."/vehicle.factory.underattack.wav")
 MakeSound("vfac-dead", GetCurrentLuaPath().."/sfx_vfac.die.wav")
 
 DefineUnitType("unit-vfac", {
-    Name = "Vehicle Factory",
+    Name = _("Vehicle Factory"),
     Image = {"file", GetCurrentLuaPath().."/vehicle_factory.png", "size", {256, 254}},
     Shadow = {"file", GetCurrentLuaPath().."/vehicle_factory_s.png", "size", {256, 254}},
     Animations = "animations-vfac",

@@ -317,7 +317,7 @@ static void DrawPopup()
 
 	// Info lines
 	std::ostringstream hitPoints;
-	hitPoints << "Hit Points: " << type->Variable[HP_INDEX].Value;
+	hitPoints << _("Hit Points: ") << type->Variable[HP_INDEX].Value;
 	std::ostringstream damage;
 	if (type->CanAttack) {
 		int min_damage = std::max(1, type->Variable[PIERCINGDAMAGE_INDEX].Value / 2);

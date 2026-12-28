@@ -63,7 +63,7 @@ MakeSound("magmapump-help", GetCurrentLuaPath().."/magmapump.underattack.wav")
 MakeSound("magmapump-dead", GetCurrentLuaPath().."/sfx_pplnt.die.wav")
 
 DefineUnitType("unit-magmapump", {
-    Name = "Magma Pump",
+    Name = _("Magma Pump"),
     Image = {"file", GetCurrentLuaPath().."/magmapump.png", "size", {64, 64}},
     Shadow = {"file", GetCurrentLuaPath().."/magmapump_s.png", "size", {64, 64}},
     Animations = "animations-magmapump",

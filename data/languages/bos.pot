@@ -1241,7 +1241,7 @@ msgid "Once you have selected the engineer, a green arrow appears in the right-h
 msgstr ""
 
 #: campaigns/tutorial/level01.sms:140
-msgid "Use the mini map at the top right to move the camera, or tap the eye button at the bottom left to center the camera on the selected unit."
+msgid "Use the mini map at the top right to move the camera, or tap the eye icon at the bottom left to center the camera on the selected unit."
 msgstr ""
 
 #: campaigns/tutorial/campaign.lua:34
@@ -1250,4 +1250,44 @@ msgstr ""
 
 #: campaigns/tutorial/campaign.lua:35
 msgid "-- Incoming transmission from Central Command: --\\n\\nWe've received unconfirmed reports about an enemy attack on our new base E418. We are no longer receiving radio transmissions so we need you to go investigate.\\n\\n-- End transmission --"
+msgstr ""
+
+#: units (DefineUnitType Name)
+msgid "Vault"
+msgstr ""
+
+#: units (DefineUnitType Name)
+msgid "Training Camp"
+msgstr ""
+
+#: units (DefineUnitType Name)
+msgid "Vehicle Factory"
+msgstr ""
+
+#: units (DefineUnitType Name)
+msgid "Shipyard"
+msgstr ""
+
+#: units (DefineUnitType Name)
+msgid "Aircraft Factory"
+msgstr ""
+
+#: units (DefineUnitType Name)
+msgid "Gun Turret"
+msgstr ""
+
+#: units (DefineUnitType Name)
+msgid "Big gun Turret"
+msgstr ""
+
+#: units (DefineUnitType Name)
+msgid "Nuclear Power Plant"
+msgstr ""
+
+#: units (DefineUnitType Name)
+msgid "Power Plant"
+msgstr ""
+
+#: units (DefineUnitType Name)
+msgid "Magma Pump"
 msgstr ""

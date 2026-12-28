@@ -1155,7 +1155,7 @@ msgstr "-- Eingehende Übertragung vom Zentralkommando: --"
 
 #: campaigns/tutorial/level01.sms:56
 msgid "It appears the entire base was destroyed except for this vault."
-msgstr "Offenbar wurde die gesamte Basis zerstört, außer diesem Vault."
+msgstr "Offenbar wurde die gesamte Basis zerstört, außer diesem Bunker."
 
 #: campaigns/tutorial/level01.sms:57
 msgid "We need to rebuild this base as quickly as possible before it gets attacked again."
@@ -1222,8 +1222,8 @@ msgid "Once you have selected the engineer, a green arrow appears in the right-h
 msgstr "Sobald du den Engineer ausgewählt hast, erscheint ein grüner Pfeil im rechten Panel. Klicke auf den Pfeil und dann auf die Stelle, zu der der Engineer gehen soll, um ihn dorthin zu bewegen."
 
 #: campaigns/tutorial/level01.sms:140
-msgid "Use the mini map at the top right to move the camera, or tap the eye button at the bottom left to center the camera on the selected unit."
-msgstr "Nutze die Mini-Karte oben rechts, um die Kamera zu bewegen, oder tippe auf die Auge-Schaltfläche unten links, um die Kamera auf der ausgewählten Einheit zu zentrieren."
+msgid "Use the mini map at the top right to move the camera, or tap the eye icon at the bottom left to center the camera on the selected unit."
+msgstr "Nutze die Mini-Karte oben rechts, um die Kamera zu bewegen, oder tippe auf die Augensymbol unten links, um die Kamera auf der ausgewählten Einheit zu zentrieren."
 
 #: campaigns/tutorial/level01.sms
 msgid "-- Incoming transmission from Central Command: --"
@@ -1231,7 +1231,7 @@ msgstr "-- Eingehende Übertragung vom Zentralkommando: --"
 
 #: campaigns/tutorial/level01.sms
 msgid "It appears the entire base was destroyed except for this vault."
-msgstr "Offenbar wurde die gesamte Basis zerstört, außer diesem Vault."
+msgstr "Offenbar wurde die gesamte Basis zerstört, außer diesem Bunker."
 
 #: campaigns/tutorial/level01.sms
 msgid "We need to rebuild this base as quickly as possible before it gets attacked again."
@@ -1298,8 +1298,8 @@ msgid "Once you have selected the engineer, a green arrow appears in the right-h
 msgstr "Sobald du den Engineer ausgewählt hast, erscheint ein grüner Pfeil im rechten Panel. Klicke auf den Pfeil und dann auf die Stelle, zu der der Engineer gehen soll, um ihn dorthin zu bewegen."
 
 #: campaigns/tutorial/level01.sms
-msgid "Use the mini map at the top right to move the camera, or tap the eye button at the bottom left to center the camera on the selected unit."
-msgstr "Nutze die Mini-Karte oben rechts, um die Kamera zu bewegen, oder tippe auf die Auge-Schaltfläche unten links, um die Kamera auf der ausgewählten Einheit zu zentrieren."
+msgid "Use the mini map at the top right to move the camera, or tap the eye icon at the bottom left to center the camera on the selected unit."
+msgstr "Nutze die Mini-Karte oben rechts, um die Kamera zu bewegen, oder tippe auf die Augensymbol unten links, um die Kamera auf der ausgewählten Einheit zu zentrieren."
 
 #: campaigns/tutorial/campaign.lua:34
 msgid "Investigate base E418."
@@ -1308,3 +1308,43 @@ msgstr "Basis E418 untersuchen."
 #: campaigns/tutorial/campaign.lua:35
 msgid "-- Incoming transmission from Central Command: --\\n\\nWe've received unconfirmed reports about an enemy attack on our new base E418. We are no longer receiving radio transmissions so we need you to go investigate.\\n\\n-- End transmission --"
 msgstr "-- Eingehende Übertragung vom Zentralkommando: --\\n\\nWir haben unbestätigte Berichte über einen feindlichen Angriff auf unsere neue Basis E418 erhalten. Wir empfangen keine Funkübertragungen mehr, daher brauchen wir dich, um zu ermitteln.\\n\\n-- Ende der Übertragung --"
+
+#: units (DefineUnitType Name)
+msgid "Vault"
+msgstr "Bunker"
+
+#: units (DefineUnitType Name)
+msgid "Training Camp"
+msgstr "Ausbildungslager"
+
+#: units (DefineUnitType Name)
+msgid "Vehicle Factory"
+msgstr "Fahrzeugfabrik"
+
+#: units (DefineUnitType Name)
+msgid "Shipyard"
+msgstr "Hafen"
+
+#: units (DefineUnitType Name)
+msgid "Aircraft Factory"
+msgstr "Flugzeugwerk"
+
+#: units (DefineUnitType Name)
+msgid "Gun Turret"
+msgstr "Geschütz"
+
+#: units (DefineUnitType Name)
+msgid "Big gun Turret"
+msgstr "Großgeschütz"
+
+#: units (DefineUnitType Name)
+msgid "Nuclear Power Plant"
+msgstr "Kernkraftwerk"
+
+#: units (DefineUnitType Name)
+msgid "Power Plant"
+msgstr "Kraftwerk"
+
+#: units (DefineUnitType Name)
+msgid "Magma Pump"
+msgstr "Magmapumpe"

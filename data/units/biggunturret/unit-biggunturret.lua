@@ -61,7 +61,7 @@ DefineConstruction("construction-biggunturret", {
 })
 
 DefineUnitType("unit-biggunturret", {
-    Name = "Big gun Turret",
+    Name = _("Big gun Turret"),
     Image = {"file", "units/biggunturret/gturret.png", "size", {96, 96}},
     Shadow = {"file", "units/biggunturret/gturret_s.png", "size", {96, 96}},
     Animations = "animations-biggunturret",

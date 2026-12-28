@@ -385,3 +385,7 @@ msgstr ""
 #: video/sdl.cpp:285
 msgid "esc"
 msgstr ""
+
+#: engine/ui/botpanel.cpp
+msgid "Hit Points: "
+msgstr ""

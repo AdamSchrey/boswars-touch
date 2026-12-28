@@ -279,27 +279,27 @@ msgstr "Screenshot erstellt."
 
 #: ui/mainscr.cpp:170
 msgid "Armor: "
-msgstr ""
+msgstr "Panzerung: "
 
 #: ui/mainscr.cpp:176
 msgid "Radar Range: "
-msgstr ""
+msgstr "Radarreichweite: "
 
 #: ui/mainscr.cpp:181
 msgid "Sight Range: "
-msgstr ""
+msgstr "Sichtweite: "
 
 #: ui/mainscr.cpp:188
 msgid "Kills: "
-msgstr ""
+msgstr "Abschüsse: "
 
 #: ui/mainscr.cpp:193
 msgid "Attack Range: "
-msgstr ""
+msgstr "Angriffsreichweite: "
 
 #: ui/mainscr.cpp:200
 msgid "Damage: "
-msgstr ""
+msgstr "Schaden: "
 
 #: ui/mainscr.cpp:205
 msgid "Mana: "
@@ -339,3 +339,11 @@ msgstr ""
 
 #~ msgid "Magma"
 #~ msgstr "Magma"
+
+#: engine/ui label
+msgid "Hit Points: "
+msgstr "Trefferpunkte: "
+
+#: engine/ui label
+msgid "Charge: "
+msgstr "Ladung: "

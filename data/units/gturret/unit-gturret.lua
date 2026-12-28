@@ -61,7 +61,7 @@ DefineConstruction("construction-gturret", {
 })
 
 DefineUnitType("unit-gturret", {
-    Name = "Gun Turret",
+    Name = _("Gun Turret"),
     Image = {"file", "units/gturret/gturret.png", "size", {96, 96}},
     Shadow = {"file", "units/gturret/gturret_s.png", "size", {96, 96}},
     Animations = "animations-gturret",

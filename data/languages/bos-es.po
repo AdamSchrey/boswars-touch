@@ -1279,8 +1279,8 @@ msgid "Once you have selected the engineer, a green arrow appears in the right-h
 msgstr "Una vez seleccionado el ingeniero, aparece una flecha verde en el panel derecho. Haz clic en la flecha y luego en el lugar adonde quieres que vaya el ingeniero."
 
 #: campaigns/tutorial/level01.sms
-msgid "Use the mini map at the top right to move the camera, or tap the eye button at the bottom left to center the camera on the selected unit."
-msgstr "Usa el minimapa de arriba a la derecha para mover la cámara, o toca el botón del ojo abajo a la izquierda para centrar la cámara en la unidad seleccionada."
+msgid "Use the mini map at the top right to move the camera, or tap the eye icon at the bottom left to center the camera on the selected unit."
+msgstr "Usa el minimapa de arriba a la derecha para mover la cámara, o toca el icono del ojo abajo a la izquierda para centrar la cámara en la unidad seleccionada."
 
 #: campaigns/tutorial/campaign.lua:34
 msgid "Investigate base E418."

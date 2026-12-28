@@ -61,7 +61,7 @@ MakeSound("camp-help", GetCurrentLuaPath().."/training.camp.underattack.wav")
 MakeSound("camp-dead", GetCurrentLuaPath().."/sfx_camp.die.wav")
 
 DefineUnitType("unit-camp", {
-    Name = "Training Camp",
+    Name = _("Training Camp"),
     Image = {"file", GetCurrentLuaPath().."/training_camp.png", "size", {224, 224}},
     Offset = {2, -7},
     Shadow = {"file", GetCurrentLuaPath().."/training_camp_s.png", "size", {224, 224}},
