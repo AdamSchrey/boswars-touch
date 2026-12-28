@@ -1268,3 +1268,71 @@ msgstr "Onderzoek basis E418."
 #: campaigns/tutorial/campaign.lua:35
 msgid "-- Incoming transmission from Central Command: --\\n\\nWe've received unconfirmed reports about an enemy attack on our new base E418. We are no longer receiving radio transmissions so we need you to go investigate.\\n\\n-- End transmission --"
 msgstr "-- Inkomende transmissie van het Centrale Commando: --\\n\\nWe hebben onbevestigde berichten ontvangen over een vijandelijke aanval op onze nieuwe basis E418. We ontvangen geen radiotransmissies meer, dus we hebben je nodig om te gaan onderzoeken.\\n\\n-- Einde transmissie --"
+
+#: units (DefineUnitType Name)
+msgid "Vault"
+msgstr "Kluis"
+
+#: units (DefineUnitType Name)
+msgid "Training Camp"
+msgstr "Trainingskamp"
+
+#: units (DefineUnitType Name)
+msgid "Vehicle Factory"
+msgstr "Voertuigfabriek"
+
+#: units (DefineUnitType Name)
+msgid "Shipyard"
+msgstr "Scheepswerf"
+
+#: units (DefineUnitType Name)
+msgid "Aircraft Factory"
+msgstr "Vliegtuigfabriek"
+
+#: units (DefineUnitType Name)
+msgid "Gun Turret"
+msgstr "Geschuttoren"
+
+#: units (DefineUnitType Name)
+msgid "Big gun Turret"
+msgstr "Groot geschut"
+
+#: units (DefineUnitType Name)
+msgid "Nuclear Power Plant"
+msgstr "Kerncentrale"
+
+#: units (DefineUnitType Name)
+msgid "Power Plant"
+msgstr "Energiecentrale"
+
+#: units (DefineUnitType Name)
+msgid "Magma Pump"
+msgstr "Magmapomp"
+
+#: button hint
+msgid "~!MOVE"
+msgstr "~!BEWEEG"
+
+#: button hint
+msgid "~!ATTACK"
+msgstr "~!AANVAL"
+
+#: button hint
+msgid "~!STOP"
+msgstr "~!STOP"
+
+#: button hint
+msgid "~!PATROL"
+msgstr "~!PATR."
+
+#: button hint
+msgid "~!STAND GROUND"
+msgstr "~!STIL"
+
+#: button hint
+msgid "~!HARVEST RESOURCE"
+msgstr "~!OOGST"
+
+#: button hint
+msgid "~!REPAIR BUILDINGS/VEHICLES"
+msgstr "~!HERSTEL"

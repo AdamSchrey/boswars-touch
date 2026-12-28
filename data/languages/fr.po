@@ -384,3 +384,7 @@ msgstr "%s attaqué"
 #: video/sdl.cpp:138
 msgid "esc"
 msgstr "Échap"
+
+#: engine/ui label
+msgid "Hit Points: "
+msgstr "Points de vie: "

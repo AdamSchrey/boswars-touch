@@ -348,3 +348,11 @@ msgstr "esc"
 
 #~ msgid "You have ~<%d~> %s(s)"
 #~ msgstr "Você tem ~<%d~> %s(s)"
+
+#: engine/ui label
+msgid "Hit Points: "
+msgstr "Pontos de vida: "
+
+#: engine/ui label
+msgid "Charge: "
+msgstr "Carga: "

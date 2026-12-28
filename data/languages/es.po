@@ -387,3 +387,11 @@ msgstr "esc"
 
 #~ msgid "Magma"
 #~ msgstr "Magma"
+
+#: engine/ui label
+msgid "Hit Points: "
+msgstr "Puntos de vida: "
+
+#: engine/ui label
+msgid "Charge: "
+msgstr "Carga: "

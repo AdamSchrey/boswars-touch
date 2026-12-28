@@ -1348,3 +1348,31 @@ msgstr "Kraftwerk"
 #: units (DefineUnitType Name)
 msgid "Magma Pump"
 msgstr "Magmapumpe"
+
+#: button hint
+msgid "~!MOVE"
+msgstr "~!BEWEGEN"
+
+#: button hint
+msgid "~!ATTACK"
+msgstr "~!ANGRIFF"
+
+#: button hint
+msgid "~!STOP"
+msgstr "~!STOPP"
+
+#: button hint
+msgid "~!PATROL"
+msgstr "~!PATROUILLE"
+
+#: button hint
+msgid "~!STAND GROUND"
+msgstr "~!HALTEN"
+
+#: button hint
+msgid "~!HARVEST RESOURCE"
+msgstr "~!SAMMELN"
+
+#: button hint
+msgid "~!REPAIR BUILDINGS/VEHICLES"
+msgstr "~!REPARATUR"

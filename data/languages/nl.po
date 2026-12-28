@@ -380,3 +380,11 @@ msgstr "%s aangevallen"
 #: video/sdl.cpp:285
 msgid "esc"
 msgstr "esc"
+
+#: engine/ui label
+msgid "Hit Points: "
+msgstr "Levenspunten: "
+
+#: engine/ui label
+msgid "Charge: "
+msgstr "Lading: "

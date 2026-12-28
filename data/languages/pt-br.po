@@ -273,27 +273,27 @@ msgstr "Capitura de tela realizada."
 
 #: ui/mainscr.cpp:170
 msgid "Armor: "
-msgstr ""
+msgstr "Armadura: "
 
 #: ui/mainscr.cpp:176
 msgid "Radar Range: "
-msgstr ""
+msgstr "Alcance do radar: "
 
 #: ui/mainscr.cpp:181
 msgid "Sight Range: "
-msgstr ""
+msgstr "Alcance visual: "
 
 #: ui/mainscr.cpp:188
 msgid "Kills: "
-msgstr ""
+msgstr "Abates: "
 
 #: ui/mainscr.cpp:193
 msgid "Attack Range: "
-msgstr ""
+msgstr "Alcance de ataque: "
 
 #: ui/mainscr.cpp:200
 msgid "Damage: "
-msgstr ""
+msgstr "Dano: "
 
 #: ui/mainscr.cpp:205
 msgid "Mana: "
@@ -345,3 +345,11 @@ msgstr ""
 
 #~ msgid "Magma"
 #~ msgstr "Magma"
+
+#: engine/ui label
+msgid "Hit Points: "
+msgstr "Pontos de vida: "
+
+#: engine/ui label
+msgid "Charge: "
+msgstr "Carga: "

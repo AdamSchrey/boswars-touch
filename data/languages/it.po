@@ -338,3 +338,11 @@ msgstr "esci"
 
 #~ msgid "Magma"
 #~ msgstr "Magma"
+
+#: engine/ui label
+msgid "Hit Points: "
+msgstr "Punti vita: "
+
+#: engine/ui label
+msgid "Charge: "
+msgstr "Carica: "

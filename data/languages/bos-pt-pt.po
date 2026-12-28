@@ -1244,3 +1244,71 @@ msgstr "Investigar a base E418."
 #: campaigns/tutorial/campaign.lua:35
 msgid "-- Incoming transmission from Central Command: --\\n\\nWe've received unconfirmed reports about an enemy attack on our new base E418. We are no longer receiving radio transmissions so we need you to go investigate.\\n\\n-- End transmission --"
 msgstr "-- Transmissão recebida do Comando Central: --\\n\\nRecebemos relatos não confirmados sobre um ataque inimigo à nossa nova base E418. Já não recebemos transmissões de rádio, pelo que precisamos que vá investigar.\\n\\n-- Fim da transmissão --"
+
+#: units (DefineUnitType Name)
+msgid "Vault"
+msgstr "Cofre"
+
+#: units (DefineUnitType Name)
+msgid "Training Camp"
+msgstr "Campo de treino"
+
+#: units (DefineUnitType Name)
+msgid "Vehicle Factory"
+msgstr "Fábrica de veículos"
+
+#: units (DefineUnitType Name)
+msgid "Shipyard"
+msgstr "Estaleiro"
+
+#: units (DefineUnitType Name)
+msgid "Aircraft Factory"
+msgstr "Fábrica de aeronaves"
+
+#: units (DefineUnitType Name)
+msgid "Gun Turret"
+msgstr "Torre de tiro"
+
+#: units (DefineUnitType Name)
+msgid "Big gun Turret"
+msgstr "Torre grande"
+
+#: units (DefineUnitType Name)
+msgid "Nuclear Power Plant"
+msgstr "Usina nuclear"
+
+#: units (DefineUnitType Name)
+msgid "Power Plant"
+msgstr "Usina de energia"
+
+#: units (DefineUnitType Name)
+msgid "Magma Pump"
+msgstr "Bomba de magma"
+
+#: button hint
+msgid "~!MOVE"
+msgstr "~!MOVER"
+
+#: button hint
+msgid "~!ATTACK"
+msgstr "~!ATACAR"
+
+#: button hint
+msgid "~!STOP"
+msgstr "~!PARAR"
+
+#: button hint
+msgid "~!PATROL"
+msgstr "~!PATRULHAR"
+
+#: button hint
+msgid "~!STAND GROUND"
+msgstr "~!PARADO"
+
+#: button hint
+msgid "~!HARVEST RESOURCE"
+msgstr "~!COLETAR"
+
+#: button hint
+msgid "~!REPAIR BUILDINGS/VEHICLES"
+msgstr "~!REPARAR"
