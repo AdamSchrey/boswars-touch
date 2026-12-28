@@ -458,8 +458,12 @@ CSample *LoadVorbis(const std::string &name, int flags)
 		sample->Buffer = new unsigned char[total];
 		pos = 0;
 
-		while ((ret = VorbisStreamRead(sample, &((CSampleVorbis *)sample)->Data,
-				sample->Buffer + pos, 8192))) {
+		while (pos < total) {
+			ret = VorbisProcessData(&((CSampleVorbis *)sample)->Data,
+				(char *)sample->Buffer + pos, total - pos);
+			if (ret <= 0) {
+				break;
+			}
 			pos += ret;
 		}
 
