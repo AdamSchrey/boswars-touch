@@ -216,7 +216,9 @@ function SinglePlayerTriggers()
   AddTrigger(
     function() return GetNumOpponents(ThisPlayer.Index) == 0 end,
     function() return StopGame(GameVictory) end)
+end
 
+function SinglePlayerMusicTriggers()
   -- Start the normal random music when a unit producing building is selected
   MusicStarted = false
   -- Use GameCycle, not GetTimer(): nothing calls ActionStartTimer in this
@@ -232,8 +234,11 @@ function SinglePlayerTriggers()
     function() return not MusicStarted and GameCycle >= NextFallbackMusicCycle end,
     function()
       NextFallbackMusicCycle = GameCycle + FallbackMusicDelay
+      print("AUDIO fallback music cycle=" .. GameCycle .. " next=" .. NextFallbackMusicCycle .. " file=" .. FallbackMusicFile)
       PlayMusic(FallbackMusicFile)
+      return true
     end)
+  print("AUDIO music triggers initialized cycle=" .. GameCycle .. " next=" .. NextFallbackMusicCycle)
 end
 
 -------------------------------------------------------------------------------

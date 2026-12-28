@@ -665,6 +665,8 @@ function GameStarting()
   local i
   local factor
 
+  SinglePlayerMusicTriggers()
+
   if (SavedGame) then
     -- GameSettings is not part of the savegame; after a restart it
     -- holds the startup default (-1), which the AI scripts would use
