@@ -1236,3 +1236,11 @@ msgstr "Depois de selecionar o engenheiro, aparece uma seta verde no painel à d
 #: campaigns/tutorial/level01.sms
 msgid "Use the mini map at the top right to move the camera, or tap the eye button at the bottom left to center the camera on the selected unit."
 msgstr "Use o minimapa no topo à direita para mover a câmara, ou toque no botão de olho no canto inferior esquerdo para centrar a câmara na unidade selecionada."
+
+#: campaigns/tutorial/campaign.lua:34
+msgid "Investigate base E418."
+msgstr "Investigar a base E418."
+
+#: campaigns/tutorial/campaign.lua:35
+msgid "-- Incoming transmission from Central Command: --\\n\\nWe've received unconfirmed reports about an enemy attack on our new base E418. We are no longer receiving radio transmissions so we need you to go investigate.\\n\\n-- End transmission --"
+msgstr "-- Transmissão recebida do Comando Central: --\\n\\nRecebemos relatos não confirmados sobre um ataque inimigo à nossa nova base E418. Já não recebemos transmissões de rádio, pelo que precisamos que vá investigar.\\n\\n-- Fim da transmissão --"

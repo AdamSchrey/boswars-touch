@@ -1260,3 +1260,11 @@ msgstr "Zodra je de engineer hebt geselecteerd, verschijnt er een groene pijl in
 #: campaigns/tutorial/level01.sms
 msgid "Use the mini map at the top right to move the camera, or tap the eye button at the bottom left to center the camera on the selected unit."
 msgstr "Gebruik de minimap rechtsboven om de camera te verplaatsen, of tik op de oogknop linksonder om de camera op de geselecteerde eenheid te centreren."
+
+#: campaigns/tutorial/campaign.lua:34
+msgid "Investigate base E418."
+msgstr "Onderzoek basis E418."
+
+#: campaigns/tutorial/campaign.lua:35
+msgid "-- Incoming transmission from Central Command: --\\n\\nWe've received unconfirmed reports about an enemy attack on our new base E418. We are no longer receiving radio transmissions so we need you to go investigate.\\n\\n-- End transmission --"
+msgstr "-- Inkomende transmissie van het Centrale Commando: --\\n\\nWe hebben onbevestigde berichten ontvangen over een vijandelijke aanval op onze nieuwe basis E418. We ontvangen geen radiotransmissies meer, dus we hebben je nodig om te gaan onderzoeken.\\n\\n-- Einde transmissie --"

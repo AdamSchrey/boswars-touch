@@ -31,12 +31,8 @@
 
 campaign_steps = {
   CreateMapStep("campaigns/tutorial/level01.smp",
-    {"Investigate base E418."},
-    "-- Incoming transmission from Central Command: --\n\n"..
-    "We've received unconfirmed reports about an enemy attack on our "..
-    "new base E418. We are no longer receiving radio transmissions so "..
-    "we need you to go investigate.\n\n"..
-    "-- End transmission --",
+    {_("Investigate base E418.")},
+    _("-- Incoming transmission from Central Command: --\n\nWe've received unconfirmed reports about an enemy attack on our new base E418. We are no longer receiving radio transmissions so we need you to go investigate.\n\n-- End transmission --"),
     "campaigns/tutorial/level01.wav"),
 --[[
   CreateMapStep("campaigns/tutorial/level02.smp",
