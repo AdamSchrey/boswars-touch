@@ -32,7 +32,7 @@ local briefingtext01 = _("Chapter One\nLahen, a failing and broken inventor, man
 
 local briefingtext02 = _("Chapter Two\nLahen escaped in the mountains and arrives in a small valley.\nThere he founds some abandoned resources and makes a few friends. He builds a small army to defend himself since there is a small outpost of the Obersims very near...")
 
- local briefingtext03 = _("Chapter Three\nLahen beat the small group of Obersims, with some friends.\nBut they are all scared of the main force of the Obersims, so they decide  to run. Now they have to cross a desert. To increase their chances, they decide to split. Someone thinks there are oasis in the desert with resources - who knows he is right?\nFrom now on, it is everybody fighting for his own...")
+ local briefingtext03 = _("Chapter Three\nLahen beat the small group of Obersims, with some friends.\nBut they are all scared of the main force of the Obersims, so they decide to run. Now they have to cross a desert. To increase their chances, they decide to split. Someone thinks there are oasis in the desert with resources - who knows he is right?\nFrom now on, it is everybody fighting for his own...")
 
  local briefingtext04 = _("Chapter Four\nLahen survived the fights with the tribes in the desert, and even gained many resources.\nAt the other side of the desert, he has to pass some lowlands, close to the sea. This is the only way to pass - but it is Tubbies territory. The Tubbies want him dead, since he massacred their allies, one of the desert tribes. And they have a strong army...")
 
@@ -66,7 +66,7 @@ campaign_steps = {
       nil,
       "campaigns/swindler/swindler.png"),
   CreateMapStep("campaigns/swindler/level03.smp",
-      { _("Split up, find resources, dig in and defend your self.") },
+      { _("Split up, find resources, dig in and defend yourself.") },
       briefingtext03,
       nil,
       "campaigns/swindler/swindler.png"),

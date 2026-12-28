@@ -1393,15 +1393,15 @@ msgid "Level One: First Strike\\nJune 21st, Year 8\\nAs part of the ongoing Vesp
 msgstr ""
 
 #: campaigns
-msgid "Level Two: Sabotage\\nJuly 4th, Year 8\\nYour second assignment is another relatively easy sabotage mission. You've been given an elite sabotage team to eliminate all enemy forces on Grendi Island, so our forces can begin harvesting  resources from the resource rich island. The enemy is not yet aware of your presence. Use this to your advantage."
+msgid "Level Two: Sabotage\\nJuly 4th, Year 8\\nYour second assignment is another relatively easy sabotage mission. You've been given an elite sabotage team to eliminate all enemy forces on Grendi Island, so our forces can begin harvesting resources from the resource rich island. The enemy is not yet aware of your presence. Use this to your advantage."
 msgstr ""
 
 #: campaigns
-msgid "Level Three: Sprekt Assault\\nNovember 30th, Year 8\\nAll available troops have been recalled to Korla for a massive invasion to retake the city. We can only offer you the men you need to train your own troops for this assault. Sprekt Island is a heavily fortified complex. Scouts report several gun turrets and plenty of armour. The island's commander, your old rival Commander Petch, is  not present for some reason though, so his troops will be in disarray, and will likely only work to defend themselves."
+msgid "Level Three: Sprekt Assault\\nNovember 30th, Year 8\\nAll available troops have been recalled to Korla for a massive invasion to retake the city. We can only offer you the men you need to train your own troops for this assault. Sprekt Island is a heavily fortified complex. Scouts report several gun turrets and plenty of armour. The island's commander, your old rival Commander Petch, is not present for some reason though, so his troops will be in disarray, and will likely only work to defend themselves."
 msgstr ""
 
 #: campaigns
-msgid "Level Four: Assault on Aether\\nJanuary 5th, Year 9\\nThe invasion of Korla was a resounding success, and now we can put our entire military might into conquering the Vespollan Ilses. Your fourth assignment is to conquer Aether island, a large base supporting the enemy on the main islands. You now have control of a large invasion force. Our aim is to use Aether island as a base of operations for when we invade the larger islands. But first we need to capture it."
+msgid "Level Four: Assault on Aether\\nJanuary 5th, Year 9\\nThe invasion of Korla was a resounding success, and now we can put our entire military might into conquering the Vespollan Isles. Your fourth assignment is to conquer Aether island, a large base supporting the enemy on the main islands. You now have control of a large invasion force. Our aim is to use Aether island as a base of operations for when we invade the larger islands. But first we need to capture it."
 msgstr ""
 
 #: campaigns
@@ -1477,7 +1477,7 @@ msgid "Chapter Two\\nLahen escaped in the mountains and arrives in a small valle
 msgstr ""
 
 #: campaigns
-msgid "Chapter Three\\nLahen beat the small group of Obersims, with some friends.\\nBut they are all scared of the main force of the Obersims, so they decide  to run. Now they have to cross a desert. To increase their chances, they decide to split. Someone thinks there are oasis in the desert with resources - who knows he is right?\\nFrom now on, it is everybody fighting for his own..."
+msgid "Chapter Three\\nLahen beat the small group of Obersims, with some friends.\\nBut they are all scared of the main force of the Obersims, so they decide to run. Now they have to cross a desert. To increase their chances, they decide to split. Someone thinks there are oasis in the desert with resources - who knows he is right?\\nFrom now on, it is everybody fighting for his own..."
 msgstr ""
 
 #: campaigns
@@ -1486,4 +1486,8 @@ msgstr ""
 
 #: campaigns
 msgid "Chapter Five\\nThe Tubbies are decimated and will leave you alone for now.\\nYou reached the waterside. You better build some defenses, since there are some places where you can cross the water, and nobody knows who lives across this rough terrain...\\nOr maybe you should plan a surprise attack?"
+msgstr ""
+
+#: units (DefineUnitType Name)
+msgid "Bazoo"
 msgstr ""

@@ -59,7 +59,7 @@ MakeSound("bazoo-die", GetCurrentLuaPath().."/bazoo_die.wav")
 MakeSound("bazoo-attack", GetCurrentLuaPath().."/bazoo_attack.wav")
 
 DefineUnitType("unit-bazoo", {
-    Name = "Bazoo",
+    Name = _("Bazoo"),
     Image = {"file", GetCurrentLuaPath().."/unit_bazoo.png", "size", {64, 64}},
     Shadow = {"file", GetCurrentLuaPath().."/unit_bazoo_s.png", "size", {64, 64}},
     Animations = "animations-bazoo",

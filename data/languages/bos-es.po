@@ -1371,7 +1371,7 @@ msgid "Medic"
 msgstr "Médico"
 
 msgid "Harvester"
-msgstr "Cosechadora"
+msgstr "Taladora"
 
 msgid "Tank"
 msgstr "Tanque"
@@ -1455,7 +1455,7 @@ msgid "Clear the way for the supply ships, eliminate all enemy forces."
 msgstr "Abre el paso a los barcos de suministro y elimina todas las fuerzas enemigas."
 
 #: campaigns objective
-msgid "Destroy the SRBM silos, clear the rest the island."
+msgid "Destroy the SRBM silos, clear the rest of the island."
 msgstr "Destruye los silos SRBM y limpia el resto de la isla."
 
 #: campaigns objective
@@ -1519,7 +1519,7 @@ msgid "Find some abandoned resources in a small valley, build some troops and de
 msgstr "Encuentra recursos abandonados en un pequeño valle, recluta tropas y defiéndete."
 
 #: campaigns objective
-msgid "Split up, find resources, dig in and defend your self."
+msgid "Split up, find resources, dig in and defend yourself."
 msgstr "Separaos, buscad recursos, atrincheraos y defendedos."
 
 #: campaigns objective
@@ -1535,15 +1535,15 @@ msgid "Level One: First Strike\\nJune 21st, Year 8\\nAs part of the ongoing Vesp
 msgstr "Nivel Uno: Primer golpe\\n21 de junio, Año 8\\nComo parte de la campaña en curso en Vespollan, has sido reasignado. Tu primera misión es sabotear la base aérea enemiga en la Isla Roja. Aunque pequeña y relativamente desguarnecida, la base ha resultado ser un problema para nuestras fuerzas. Se te ha asignado una pequeña fuerza de ataque. Debes neutralizar todas las unidades y posiciones enemigas."
 
 #: campaigns briefing
-msgid "Level Two: Sabotage\\nJuly 4th, Year 8\\nYour second assignment is another relatively easy sabotage mission. You've been given an elite sabotage team to eliminate all enemy forces on Grendi Island, so our forces can begin harvesting  resources from the resource rich island. The enemy is not yet aware of your presence. Use this to your advantage."
+msgid "Level Two: Sabotage\\nJuly 4th, Year 8\\nYour second assignment is another relatively easy sabotage mission. You've been given an elite sabotage team to eliminate all enemy forces on Grendi Island, so our forces can begin harvesting resources from the resource rich island. The enemy is not yet aware of your presence. Use this to your advantage."
 msgstr "Nivel Dos: Sabotaje\\n4 de julio, Año 8\\nTu segunda misión es otra misión de sabotaje relativamente fácil. Se te ha dado un equipo de sabotaje de élite para eliminar todas las fuerzas enemigas en la isla Grendi, para que nuestras fuerzas puedan comenzar a extraer recursos de esta isla rica en recursos. El enemigo aún no sabe de tu presencia. Aprovéchalo."
 
 #: campaigns briefing
-msgid "Level Three: Sprekt Assault\\nNovember 30th, Year 8\\nAll available troops have been recalled to Korla for a massive invasion to retake the city. We can only offer you the men you need to train your own troops for this assault. Sprekt Island is a heavily fortified complex. Scouts report several gun turrets and plenty of armour. The island's commander, your old rival Commander Petch, is  not present for some reason though, so his troops will be in disarray, and will likely only work to defend themselves."
+msgid "Level Three: Sprekt Assault\\nNovember 30th, Year 8\\nAll available troops have been recalled to Korla for a massive invasion to retake the city. We can only offer you the men you need to train your own troops for this assault. Sprekt Island is a heavily fortified complex. Scouts report several gun turrets and plenty of armour. The island's commander, your old rival Commander Petch, is not present for some reason though, so his troops will be in disarray, and will likely only work to defend themselves."
 msgstr "Nivel Tres: Asalto a Sprekt\\n30 de noviembre, Año 8\\nTodas las tropas disponibles han sido retiradas a Korla para una invasión masiva destinada a retomar la ciudad. Solo podemos ofrecerte los hombres que necesitas para entrenar tus propias tropas para este asalto. La isla Sprekt es un complejo fuertemente fortificado. Los exploradores informan de varias torretas y mucho blindaje. El comandante de la isla, tu viejo rival el comandante Petch, no está presente por alguna razón, así que sus tropas estarán desorganizadas y probablemente solo se defenderán."
 
 #: campaigns briefing
-msgid "Level Four: Assault on Aether\\nJanuary 5th, Year 9\\nThe invasion of Korla was a resounding success, and now we can put our entire military might into conquering the Vespollan Ilses. Your fourth assignment is to conquer Aether island, a large base supporting the enemy on the main islands. You now have control of a large invasion force. Our aim is to use Aether island as a base of operations for when we invade the larger islands. But first we need to capture it."
+msgid "Level Four: Assault on Aether\\nJanuary 5th, Year 9\\nThe invasion of Korla was a resounding success, and now we can put our entire military might into conquering the Vespollan Isles. Your fourth assignment is to conquer Aether island, a large base supporting the enemy on the main islands. You now have control of a large invasion force. Our aim is to use Aether island as a base of operations for when we invade the larger islands. But first we need to capture it."
 msgstr "Nivel Cuatro: Asalto a Aether\\n5 de enero, Año 9\\nLa invasión de Korla fue un éxito rotundo, y ahora podemos volcar todo nuestro poder militar en conquistar las islas Vespollan. Tu cuarta misión es conquistar la isla Aether, una gran base que apoya al enemigo en las islas principales. Ahora comandas una gran fuerza de invasión. Nuestro objetivo es usar la isla Aether como base de operaciones para invadir las islas más grandes. Pero primero debemos capturarla."
 
 #: campaigns briefing
@@ -1619,7 +1619,7 @@ msgid "Chapter Two\\nLahen escaped in the mountains and arrives in a small valle
 msgstr "Capítulo Dos\\nLahen escapó a las montañas y llega a un pequeño valle.\\nAllí encontró algunos recursos abandonados y hace unos pocos amigos. Construye un pequeño ejército para defenderse, ya que hay un pequeño puesto avanzado de los Obersims muy cerca..."
 
 #: campaigns briefing
-msgid "Chapter Three\\nLahen beat the small group of Obersims, with some friends.\\nBut they are all scared of the main force of the Obersims, so they decide  to run. Now they have to cross a desert. To increase their chances, they decide to split. Someone thinks there are oasis in the desert with resources - who knows he is right?\\nFrom now on, it is everybody fighting for his own..."
+msgid "Chapter Three\\nLahen beat the small group of Obersims, with some friends.\\nBut they are all scared of the main force of the Obersims, so they decide to run. Now they have to cross a desert. To increase their chances, they decide to split. Someone thinks there are oasis in the desert with resources - who knows he is right?\\nFrom now on, it is everybody fighting for his own..."
 msgstr "Capítulo Tres\\nLahen venció al pequeño grupo de Obersims, con algunos amigos.\\nPero todos tienen miedo de la fuerza principal de los Obersims, así que deciden huir. Ahora deben cruzar un desierto. Para aumentar sus posibilidades, deciden dividirse. Alguien cree que hay oasis en el desierto con recursos - ¿quién sabe si tiene razón?\\nA partir de ahora, cada uno lucha por sí solo..."
 
 #: campaigns briefing
@@ -1629,3 +1629,7 @@ msgstr "Capítulo Cuatro\\nLahen sobrevivió a los combates con las tribus del d
 #: campaigns briefing
 msgid "Chapter Five\\nThe Tubbies are decimated and will leave you alone for now.\\nYou reached the waterside. You better build some defenses, since there are some places where you can cross the water, and nobody knows who lives across this rough terrain...\\nOr maybe you should plan a surprise attack?"
 msgstr "Capítulo Cinco\\nLos Tubbies están diezmados y te dejarán en paz por ahora.\\nHas llegado a la orilla del agua. Sería mejor que construyeras algunas defensas, ya que hay lugares donde puedes cruzar el agua, y nadie sabe quién vive al otro lado de este terreno difícil...\\n¿O quizás deberías planear un ataque sorpresa?"
+
+#: units (DefineUnitType Name)
+msgid "Bazoo"
+msgstr "Lanzacohetes"

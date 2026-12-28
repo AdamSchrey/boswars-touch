@@ -1309,7 +1309,7 @@ msgid "Medic"
 msgstr "Medico"
 
 msgid "Harvester"
-msgstr "Raccoglitrice"
+msgstr "Taglialegna"
 
 msgid "Tank"
 msgstr "Carro armato"
@@ -1393,7 +1393,7 @@ msgid "Clear the way for the supply ships, eliminate all enemy forces."
 msgstr "Libera la strada per le navi da rifornimento ed elimina tutte le forze nemiche."
 
 #: campaigns objective
-msgid "Destroy the SRBM silos, clear the rest the island."
+msgid "Destroy the SRBM silos, clear the rest of the island."
 msgstr "Distruggi i silos SRBM e sgombra il resto dell'isola."
 
 #: campaigns objective
@@ -1457,7 +1457,7 @@ msgid "Find some abandoned resources in a small valley, build some troops and de
 msgstr "Trova risorse abbandonate in una piccola valle, arruola truppe e difenditi."
 
 #: campaigns objective
-msgid "Split up, find resources, dig in and defend your self."
+msgid "Split up, find resources, dig in and defend yourself."
 msgstr "Dividetevi, trovate risorse, trinceratevi e difendetevi."
 
 #: campaigns objective
@@ -1473,15 +1473,15 @@ msgid "Level One: First Strike\\nJune 21st, Year 8\\nAs part of the ongoing Vesp
 msgstr "Livello Uno: Primo colpo\\n21 giugno, Anno 8\\nNell'ambito della campagna in corso a Vespollan, sei stato riassegnato. La tua prima missione è sabotare la base aerea nemica sull'Isola Rossa. Sebbene piccola e relativamente indifesa, la base si è rivelata un problema per le nostre forze. Ti è stata assegnata una piccola forza d'urto. Devi neutralizzare tutte le unità e le postazioni nemiche."
 
 #: campaigns briefing
-msgid "Level Two: Sabotage\\nJuly 4th, Year 8\\nYour second assignment is another relatively easy sabotage mission. You've been given an elite sabotage team to eliminate all enemy forces on Grendi Island, so our forces can begin harvesting  resources from the resource rich island. The enemy is not yet aware of your presence. Use this to your advantage."
+msgid "Level Two: Sabotage\\nJuly 4th, Year 8\\nYour second assignment is another relatively easy sabotage mission. You've been given an elite sabotage team to eliminate all enemy forces on Grendi Island, so our forces can begin harvesting resources from the resource rich island. The enemy is not yet aware of your presence. Use this to your advantage."
 msgstr "Livello Due: Sabotaggio\\n4 luglio, Anno 8\\nLa tua seconda missione è un'altra missione di sabotaggio relativamente facile. Ti è stata data una squadra d'elite per eliminare tutte le forze nemiche sull'isola Grendi, così le nostre forze possono iniziare a raccogliere risorse da quest'isola ricca di risorse. Il nemico non sa ancora della tua presenza. Sfruttalo a tuo vantaggio."
 
 #: campaigns briefing
-msgid "Level Three: Sprekt Assault\\nNovember 30th, Year 8\\nAll available troops have been recalled to Korla for a massive invasion to retake the city. We can only offer you the men you need to train your own troops for this assault. Sprekt Island is a heavily fortified complex. Scouts report several gun turrets and plenty of armour. The island's commander, your old rival Commander Petch, is  not present for some reason though, so his troops will be in disarray, and will likely only work to defend themselves."
+msgid "Level Three: Sprekt Assault\\nNovember 30th, Year 8\\nAll available troops have been recalled to Korla for a massive invasion to retake the city. We can only offer you the men you need to train your own troops for this assault. Sprekt Island is a heavily fortified complex. Scouts report several gun turrets and plenty of armour. The island's commander, your old rival Commander Petch, is not present for some reason though, so his troops will be in disarray, and will likely only work to defend themselves."
 msgstr "Livello Tre: Assalto a Sprekt\\n30 novembre, Anno 8\\nTutte le truppe disponibili sono state richiamate a Korla per una massiccia invasione per riprendere la città. Possiamo offrirti solo gli uomini necessari per addestrare le tue truppe per questo assalto. L'isola Sprekt è un complesso pesantemente fortificato. Le ricognizioni segnalano diverse torrette e molta corazzatura. Il comandante dell'isola, il tuo vecchio rivale comandante Petch, non è presente per qualche motivo, quindi le sue truppe saranno in disordine e probabilmente si difenderanno e basta."
 
 #: campaigns briefing
-msgid "Level Four: Assault on Aether\\nJanuary 5th, Year 9\\nThe invasion of Korla was a resounding success, and now we can put our entire military might into conquering the Vespollan Ilses. Your fourth assignment is to conquer Aether island, a large base supporting the enemy on the main islands. You now have control of a large invasion force. Our aim is to use Aether island as a base of operations for when we invade the larger islands. But first we need to capture it."
+msgid "Level Four: Assault on Aether\\nJanuary 5th, Year 9\\nThe invasion of Korla was a resounding success, and now we can put our entire military might into conquering the Vespollan Isles. Your fourth assignment is to conquer Aether island, a large base supporting the enemy on the main islands. You now have control of a large invasion force. Our aim is to use Aether island as a base of operations for when we invade the larger islands. But first we need to capture it."
 msgstr "Livello Quattro: Assalto ad Aether\\n5 gennaio, Anno 9\\nL'invasione di Korla è stata un successo schiacciante, e ora possiamo impiegare tutta la nostra potenza militare per conquistare le isole Vespollan. La tua quarta missione è conquistare l'isola Aether, una grande base che sostiene il nemico sulle isole principali. Ora comandi una grande forza d'invasione. Il nostro obiettivo è usare l'isola Aether come base operativa per l'invasione delle isole più grandi. Ma prima dobbiamo conquistarla."
 
 #: campaigns briefing
@@ -1557,7 +1557,7 @@ msgid "Chapter Two\\nLahen escaped in the mountains and arrives in a small valle
 msgstr "Capitolo Due\\nLahen è fuggito in montagna e arriva in una piccola valle.\\nLì ha trovato alcune risorse abbandonate e si è fatto qualche amico. Costruisce un piccolo esercito per difendersi, dato che c'è un piccolo avamposto degli Obersims molto vicino..."
 
 #: campaigns briefing
-msgid "Chapter Three\\nLahen beat the small group of Obersims, with some friends.\\nBut they are all scared of the main force of the Obersims, so they decide  to run. Now they have to cross a desert. To increase their chances, they decide to split. Someone thinks there are oasis in the desert with resources - who knows he is right?\\nFrom now on, it is everybody fighting for his own..."
+msgid "Chapter Three\\nLahen beat the small group of Obersims, with some friends.\\nBut they are all scared of the main force of the Obersims, so they decide to run. Now they have to cross a desert. To increase their chances, they decide to split. Someone thinks there are oasis in the desert with resources - who knows he is right?\\nFrom now on, it is everybody fighting for his own..."
 msgstr "Capitolo Tre\\nLahen ha sconfitto il piccolo gruppo di Obersims, con qualche amico.\\nMa hanno tutti paura della forza principale degli Obersims, quindi decidono di fuggire. Ora devono attraversare un deserto. Per aumentare le possibilità, decidono di dividersi. Qualcuno pensa che ci siano oasi nel deserto con risorse - chissà se ha ragione?\\nD'ora in poiognuno combatte per sé..."
 
 #: campaigns briefing
@@ -1567,3 +1567,7 @@ msgstr "Capitolo Quattro\\nLahen è sopravvissuto agli scontri con le tribù del
 #: campaigns briefing
 msgid "Chapter Five\\nThe Tubbies are decimated and will leave you alone for now.\\nYou reached the waterside. You better build some defenses, since there are some places where you can cross the water, and nobody knows who lives across this rough terrain...\\nOr maybe you should plan a surprise attack?"
 msgstr "Capitolo Cinque\\nI Tubbies sono decimati e ti lasceranno in pace per ora.\\nHai raggiunto la riva. Faresti meglio a costruire qualche difesa, dato che ci sono dei punti dove puoi attraversare l'acqua e nessuno sa chi vive al di là di questo terreno impervio...\\nO forse dovresti pianificare un attacco a sorpresa?"
+
+#: units (DefineUnitType Name)
+msgid "Bazoo"
+msgstr "Lanciarazzi"
