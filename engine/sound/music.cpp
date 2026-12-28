@@ -47,8 +47,19 @@ void CheckMusicFinished(bool force)
 	 * thread. In theory, that could cause race conditions. The test
 	 * checks if the music music stopped. It cannot start at the same
 	 * time as starting the music always happens in this thread. */
-	if (IsMusicPlaying())
+	static bool wasPlaying = false;
+	bool playing = IsMusicPlaying();
+
+	/* Fire the callback only on a playing -> stopped transition.
+	 * Otherwise a failed PlayMusic (MusicPlaying stays false) would
+	 * call MusicStopped on every frame. */
+	if (playing) {
+		wasPlaying = true;
 		return;
+	}
+	if (!wasPlaying)
+		return;
+	wasPlaying = false;
 
 	if (SoundEnabled() && IsMusicEnabled() && CallbackMusic) {
 		lua_pushstring(Lua, "MusicStopped");

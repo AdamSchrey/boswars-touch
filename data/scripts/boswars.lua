@@ -190,8 +190,8 @@ end
 function AnyUnitProducerSelected()
   local selected = GetSelectedUnits()
   for i, slot in ipairs(selected) do
-    local u = Unit(slot)
-    if (u ~= nil and u.Type ~= nil and IsUnitProducerIdent(u.Type.Ident)) then
+    local ident = GetUnitIdent(slot)
+    if (ident ~= nil and IsUnitProducerIdent(ident)) then
       return true
     end
   end

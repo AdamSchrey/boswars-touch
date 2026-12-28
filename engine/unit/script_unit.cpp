@@ -1029,6 +1029,25 @@ static int CclGetSelectedUnits(lua_State *l)
 }
 
 /**
+**  Get the type ident of the unit in a slot
+**
+**  @param l  Lua state.
+**
+**  @return   Ident string, or nil if the slot is empty.
+*/
+static int CclGetUnitIdent(lua_State *l)
+{
+	int slot = (int)LuaToNumber(l, 1);
+
+	if (slot < 0 || slot >= MAX_UNIT_SLOTS || !UnitSlots[slot] || !UnitSlots[slot]->Type) {
+		lua_pushnil(l);
+	} else {
+		lua_pushstring(l, UnitSlots[slot]->Type->Ident.c_str());
+	}
+	return 1;
+}
+
+/**
 **  Get the value of the unit variable.
 **
 **  @param l  Lua state.
@@ -1160,6 +1179,7 @@ void UnitCclRegister(void)
 
 	lua_register(Lua, "GetUnits", CclGetUnits);
 	lua_register(Lua, "GetSelectedUnits", CclGetSelectedUnits);
+	lua_register(Lua, "GetUnitIdent", CclGetUnitIdent);
 
 	// unit member access functions
 	lua_register(Lua, "GetUnitVariable", CclGetUnitVariable);
