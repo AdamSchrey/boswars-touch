@@ -4,8 +4,25 @@
 # FIRST AUTHOR Simone Rucci <simrucci@hotmail.com>, YEAR. 2010
 #
 #, fuzzy
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR Simone Rucci <simrucci@hotmail.com>, YEAR. 2010
+#
+#, fuzzy
 msgid ""
 msgstr ""
+"Project-Id-Version: bos-sv\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2010-05-02 12:36+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.11.4\n"
+"Plural-Forms:  nplurals=2; plural=(n > 1);\n"
 #: action/action_build.cpp:131
 msgid "You cannot reach building place"
 msgstr "Non puoi raggiungere il punto di costruzione"

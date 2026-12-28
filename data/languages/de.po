@@ -4,8 +4,26 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER.
 # Dirk, 2006.
 #
+# translation of de.po to
+# This file is distributed under the same license as the PACKAGE package.
+# Dirk, 2006.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER.
+# Dirk, 2006.
+#
 msgid ""
 msgstr ""
+"Project-Id-Version: de\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2010-05-02 12:36+0300\n"
+"PO-Revision-Date: 2006-05-05 18:31+0200\n"
+"Last-Translator: Dirk\n"
+"Language-Team:  <de@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-Language: German\n"
+"X-Poedit-Country: GERMAN\n"
+"X-Generator: KBabel 1.10.2\n"
 #: action/action_build.cpp:131
 msgid "You cannot reach building place"
 msgstr "Bauplatz nicht erreichbar"

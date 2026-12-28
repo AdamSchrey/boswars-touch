@@ -2,8 +2,20 @@
 # Copyright (C) 2007 Giovanni Oliveira
 # giovanni.oliveira@gmail.com / http://gio.eti.br
 #
+# Portuguese Translation
+# Copyright (C) 2007 Giovanni Oliveira
+# giovanni.oliveira@gmail.com / http://gio.eti.br
+#
 msgid ""
 msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2010-05-02 12:36+0300\n"
+"PO-Revision-Date: 2006-12-12 21:22-0800\n"
+"Last-Translator: Giovanni Oliveira\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 #: action/action_build.cpp:131
 msgid "You cannot reach building place"
 msgstr "Não é possivel alcançar a zona de construção"
