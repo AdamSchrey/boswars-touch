@@ -87,7 +87,7 @@ int OggGetNextPage(ogg_page *page, ogg_sync_state *sync, CFile *f)
 	return 0;
 }
 
-int VorbisProcessData(OggData *data, char *buffer)
+int VorbisProcessData(OggData *data, char *buffer, int maxlen)
 {
 	int num_samples;
 	float **pcm;
@@ -100,11 +100,11 @@ int VorbisProcessData(OggData *data, char *buffer)
 	len = 0;
 	num_samples = 0;
 
-	while (!len) {
+	while (len < maxlen) {
 		if (ogg_stream_packetout(&data->astream, &packet) != 1) {
 			if (OggGetNextPage(&data->page, &data->sync, data->File)) {
 				// EOF
-				return -1;
+				return len > 0 ? len : -1;
 			}
 
 			ogg_stream_pagein(&data->astream, &data->page);
@@ -114,10 +114,14 @@ int VorbisProcessData(OggData *data, char *buffer)
 			}
 
 			while ((num_samples = vorbis_synthesis_pcmout(&data->vdsp, &pcm)) > 0) {
+				// Never write past the end of the destination buffer: a single
+				// vorbis block can be larger than the remaining space.
+				int space = (maxlen - len) / (2 * data->vinfo.channels);
+				int ns = num_samples < space ? num_samples : space;
 				j = 0;
 				for (i = 0; i < data->vinfo.channels; ++i) {
 					chan = pcm[i];
-					for (j = 0; j < num_samples; ++j) {
+					for (j = 0; j < ns; ++j) {
 						val = static_cast<int>(chan[j] * 32767.f);
 						if (val > 32767) {
 							val = 32767;
@@ -131,8 +135,13 @@ int VorbisProcessData(OggData *data, char *buffer)
 				}
 				len += j * 2 * data->vinfo.channels;
 
-				// we consumed num_samples
-				vorbis_synthesis_read(&data->vdsp, num_samples);
+				// we consumed ns samples (the rest stays in the decoder
+				// and is returned on the next call)
+				vorbis_synthesis_read(&data->vdsp, ns);
+				if (ns < num_samples) {
+					// destination buffer is full
+					return len;
+				}
 			}
 		}
 	}
@@ -317,7 +326,8 @@ int VorbisStreamRead(CSample *sample, OggData *data, void *buf, int len)
 	}
 
 	while (sample->Len < SOUND_BUFFER_SIZE / 4) {
-		bytes = VorbisProcessData(data, (char *)sample->Buffer + sample->Pos + sample->Len);
+		bytes = VorbisProcessData(data, (char *)sample->Buffer + sample->Pos + sample->Len,
+			SOUND_BUFFER_SIZE - sample->Pos - sample->Len);
 		if (bytes > 0) {
 			sample->Len += bytes;
 		} else {
