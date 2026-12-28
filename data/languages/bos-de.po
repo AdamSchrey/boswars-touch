@@ -1222,5 +1222,5 @@ msgid "Once you have selected the engineer, a green arrow appears in the right-h
 msgstr "Sobald du den Engineer ausgewählt hast, erscheint ein grüner Pfeil im rechten Panel. Klicke auf den Pfeil und dann auf die Stelle, zu der der Engineer gehen soll, um ihn dorthin zu bewegen."
 
 #: campaigns/tutorial/level01.sms:140
-msgid "Use the minimap in the top right corner to move the camera, or press ALT+C to center the camera on the selected unit."
-msgstr "Nutze die Minikarte in der oberen rechten Ecke, um die Kamera zu bewegen, oder drücke ALT+C, um die Kamera auf der ausgewählten Einheit zu zentrieren."
+msgid "Use the mini map at the top right to move the camera, or tap the eye button at the bottom left to center the camera on the selected unit."
+msgstr "Nutze die Mini-Karte oben rechts, um die Kamera zu bewegen, oder tippe auf die Auge-Schaltfläche unten links, um die Kamera auf der ausgewählten Einheit zu zentrieren."

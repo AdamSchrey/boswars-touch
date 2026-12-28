@@ -137,5 +137,5 @@ Players[0]:SetStartView(5, 59)
 AddMessage(_("You must first locate the base."))
 AddMessage(_("Start by clicking on your engineer then order it to move to the center of the map."))
 AddMessage(_("Once you have selected the engineer, a green arrow appears in the right-hand panel. Click the arrow and then the place where you want the engineer to go to move it there."))
-AddMessage(_("Use the minimap in the top right corner to move the camera, or press ALT+C to center the camera on the selected unit."))
+AddMessage(_("Use the mini map at the top right to move the camera, or tap the eye button at the bottom left to center the camera on the selected unit."))
 

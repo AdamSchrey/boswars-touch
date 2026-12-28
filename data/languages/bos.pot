@@ -1241,5 +1241,5 @@ msgid "Once you have selected the engineer, a green arrow appears in the right-h
 msgstr ""
 
 #: campaigns/tutorial/level01.sms:140
-msgid "Use the minimap in the top right corner to move the camera, or press ALT+C to center the camera on the selected unit."
+msgid "Use the mini map at the top right to move the camera, or tap the eye button at the bottom left to center the camera on the selected unit."
 msgstr ""
