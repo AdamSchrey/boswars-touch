@@ -71,13 +71,19 @@ function RunSpeedOptionsMenu(s)
   menu:run()
 end
 
+local assaultSoundPreviewActive = false
+
 local function PlayAssaultSoundsSequentially(files, index)
   if (index > table.getn(files)) then
+    assaultSoundPreviewActive = false
     return
   end
-  PlaySoundFile(files[index], function()
+  local channel = PlaySoundFile(files[index], function()
     PlayAssaultSoundsSequentially(files, index + 1)
   end)
+  if (channel == -1) then
+    assaultSoundPreviewActive = false
+  end
 end
 
 function AddSoundOptions(menu, offx, offy, centerx, bottom)
@@ -93,7 +99,8 @@ function AddSoundOptions(menu, offx, offy, centerx, bottom)
   soundslider:setValue(GetEffectsVolume())
   soundslider:setActionCallback(function()
     SetEffectsVolume(soundslider:getValue())
-    if (IsEffectsEnabled()) then
+    if (IsEffectsEnabled() and not assaultSoundPreviewActive) then
+      assaultSoundPreviewActive = true
       local wavs = {}
       for i, f in ipairs(ListFilesInDirectory("units/assault/")) do
         if (string.find(f, ".wav$")) then
