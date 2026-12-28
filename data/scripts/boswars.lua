@@ -173,10 +173,11 @@ UnitProducerIdents = {
 
 MusicStarted = false        -- true once the normal random music was started
 MenuMusicFile = nil         -- music looped outside of the game (options menu)
-NextFallbackMusicCycle = 0  -- game cycle at which the fallback music may play again
+NextFallbackMusicTicks = 0  -- wall-clock time at which the fallback music may play again
 
 FallbackMusicFile = "music/special/bruder_jakob.ogg"
-FallbackMusicDelay = 20 * 30  -- 20 seconds, CYCLES_PER_SECOND is 30
+FallbackMusicFirstDelay = 30 * 1000
+FallbackMusicRepeatDelay = 80 * 1000
 
 function IsUnitProducerIdent(ident)
   for i, v in ipairs(UnitProducerIdents) do
@@ -221,24 +222,24 @@ end
 function SinglePlayerMusicTriggers()
   -- Start the normal random music when a unit producing building is selected
   MusicStarted = false
-  -- Use GameCycle, not GetTimer(): nothing calls ActionStartTimer in this
-  -- game, so the game timer never runs and GetTimer() would stay 0 forever.
-  NextFallbackMusicCycle = GameCycle + FallbackMusicDelay
+  local now = GetTicks()
+  NextFallbackMusicTicks = now + FallbackMusicFirstDelay
   AddTrigger(
     function() return not MusicStarted and AnyUnitProducerSelected() end,
     function() StartRandomMusic() end)
 
   -- If no unit producing building was ever selected, play the fallback
-  -- music once every FallbackMusicDelay seconds
+  -- music once every FallbackMusicRepeatDelay milliseconds
   AddTrigger(
-    function() return not MusicStarted and GameCycle >= NextFallbackMusicCycle end,
+    function() return not MusicStarted and GetTicks() >= NextFallbackMusicTicks end,
     function()
-      NextFallbackMusicCycle = GameCycle + FallbackMusicDelay
-      print("AUDIO fallback music cycle=" .. GameCycle .. " next=" .. NextFallbackMusicCycle .. " file=" .. FallbackMusicFile)
+      local now = GetTicks()
+      NextFallbackMusicTicks = now + FallbackMusicRepeatDelay
+      print("AUDIO fallback music ticks=" .. now .. " next=" .. NextFallbackMusicTicks .. " file=" .. FallbackMusicFile)
       PlayMusic(FallbackMusicFile)
       return true
     end)
-  print("AUDIO music triggers initialized cycle=" .. GameCycle .. " next=" .. NextFallbackMusicCycle)
+  print("AUDIO music triggers initialized ticks=" .. now .. " next=" .. NextFallbackMusicTicks)
 end
 
 -------------------------------------------------------------------------------

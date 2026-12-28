@@ -1,6 +1,6 @@
 /*
 ** Lua binding: stratagus
-** Generated automatically by tolua++-1.0.93 on Mon Aug 17 20:08:12 2026.
+** Generated automatically by tolua++-1.0.93 on Mon Dec 28 23:10:54 2026.
 */
 
 #ifndef __cplusplus
@@ -54,6 +54,7 @@ extern int EnemyUnitRecyclingEfficiency[MaxCosts];
 #include "pathfinder.h"
 int GetNumOpponents(int player);
 int GetTimer();
+unsigned long GetTicks(void);
 void ActionVictory();
 void ActionDefeat();
 void ActionDraw();
@@ -18711,6 +18712,33 @@ static int tolua_stratagus_GetTimer00(lua_State* tolua_S)
 }
 #endif //#ifndef TOLUA_DISABLE
 
+/* function: GetTicks */
+#ifndef TOLUA_DISABLE_tolua_stratagus_GetTicks00
+static int tolua_stratagus_GetTicks00(lua_State* tolua_S)
+{
+#ifndef TOLUA_RELEASE
+ tolua_Error tolua_err;
+ if (
+     !tolua_isnoobj(tolua_S,1,&tolua_err)
+ )
+  goto tolua_lerror;
+ else
+#endif
+ {
+  {
+   unsigned long tolua_ret = (unsigned long)  GetTicks();
+   tolua_pushnumber(tolua_S,(lua_Number)tolua_ret);
+  }
+ }
+ return 1;
+#ifndef TOLUA_RELEASE
+ tolua_lerror:
+ tolua_error(tolua_S,"#ferror in function 'GetTicks'.",&tolua_err);
+ return 0;
+#endif
+}
+#endif //#ifndef TOLUA_DISABLE
+
 /* function: ActionVictory */
 #ifndef TOLUA_DISABLE_tolua_stratagus_ActionVictory00
 static int tolua_stratagus_ActionVictory00(lua_State* tolua_S)
@@ -20937,6 +20965,7 @@ TOLUA_API int tolua_stratagus_open (lua_State* tolua_S)
   tolua_variable(tolua_S,"AStarUnknownTerrainCost",tolua_get_AStarUnknownTerrainCost,tolua_set_AStarUnknownTerrainCost);
   tolua_function(tolua_S,"GetNumOpponents",tolua_stratagus_GetNumOpponents00);
   tolua_function(tolua_S,"GetTimer",tolua_stratagus_GetTimer00);
+  tolua_function(tolua_S,"GetTicks",tolua_stratagus_GetTicks00);
   tolua_function(tolua_S,"ActionVictory",tolua_stratagus_ActionVictory00);
   tolua_function(tolua_S,"ActionDefeat",tolua_stratagus_ActionDefeat00);
   tolua_function(tolua_S,"ActionDraw",tolua_stratagus_ActionDraw00);
