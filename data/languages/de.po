@@ -42,7 +42,7 @@ msgstr "Nicht in der Lage, Gebäude zu errichten %s"
 #: action/action_build.cpp:379
 #, c-format
 msgid "New %s done"
-msgstr "Bauen von %s abgeschlossen"
+msgstr "Bau abgeschlossen: %s"
 #: action/action_spellcast.cpp:170
 #, c-format
 msgid "%s: not enough mana for spell: %s"

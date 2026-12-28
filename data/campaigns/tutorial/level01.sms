@@ -79,7 +79,7 @@ AddTrigger(
            return "magma"
         end
      end
-      AddMessage("Good job. You are now gathering " .. resname() .. " and storing it in the vault to use later.")
+      AddMessage(_("Good job. You are now gathering ") .. resname() .. _(" and storing it in the vault to use later."))
       AddMessage(_("The numbers at the top of the screen indicate the rate you are collecting and using each resource, followed by the amount you have in storage."))
       return false
     end)
