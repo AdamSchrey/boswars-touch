@@ -322,19 +322,19 @@ static void DrawPopup()
 	if (type->CanAttack) {
 		int min_damage = std::max(1, type->Variable[PIERCINGDAMAGE_INDEX].Value / 2);
 		int max_damage = type->Variable[PIERCINGDAMAGE_INDEX].Value + type->Variable[BASICDAMAGE_INDEX].Value;
-		damage << "Damage: " << min_damage << "-" << max_damage;
+		damage << _("Damage: ") << min_damage << "-" << max_damage;
 	}
 	std::ostringstream attackRange;
 	if (type->CanAttack) {
-		attackRange << "Attack Range: " << type->Variable[ATTACKRANGE_INDEX].Value;
+		attackRange << _("Attack Range: ") << type->Variable[ATTACKRANGE_INDEX].Value;
 	}
 	std::ostringstream armor;
-	armor << "Armor: " << type->Variable[ARMOR_INDEX].Value;
+	armor << _("Armor: ") << type->Variable[ARMOR_INDEX].Value;
 	std::ostringstream range;
 	if (type->Variable[RADAR_INDEX].Value) {
-		range << "Radar Range: " << type->Variable[RADAR_INDEX].Value;
+		range << _("Radar Range: ") << type->Variable[RADAR_INDEX].Value;
 	} else {
-		range << "Sight Range: " << type->Variable[SIGHTRANGE_INDEX].Value;
+		range << _("Sight Range: ") << type->Variable[SIGHTRANGE_INDEX].Value;
 	}
 
 	// Size the popup to the widest line

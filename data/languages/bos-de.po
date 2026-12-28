@@ -62,7 +62,7 @@ msgstr "Gebäude"
 
 #: scripts/guichan.lua:413
 msgid "Kills"
-msgstr "Zerstörte Einheiten"
+msgstr "Vernichtete Einheiten"
 
 #: scripts/guichan.lua:414
 msgid "Razings"

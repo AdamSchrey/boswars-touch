@@ -291,7 +291,7 @@ msgstr "Sichtweite: "
 
 #: ui/mainscr.cpp:188
 msgid "Kills: "
-msgstr "Abschüsse: "
+msgstr "Vernichtungen: "
 
 #: ui/mainscr.cpp:193
 msgid "Attack Range: "
@@ -342,7 +342,7 @@ msgstr ""
 
 #: engine/ui label
 msgid "Hit Points: "
-msgstr "Trefferpunkte: "
+msgstr "Lebenspunkte: "
 
 #: engine/ui label
 msgid "Charge: "
