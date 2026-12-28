@@ -219,7 +219,9 @@ function SinglePlayerTriggers()
 
   -- Start the normal random music when a unit producing building is selected
   MusicStarted = false
-  NextFallbackMusicCycle = GetTimer() + FallbackMusicDelay
+  -- Use GameCycle, not GetTimer(): nothing calls ActionStartTimer in this
+  -- game, so the game timer never runs and GetTimer() would stay 0 forever.
+  NextFallbackMusicCycle = GameCycle + FallbackMusicDelay
   AddTrigger(
     function() return not MusicStarted and AnyUnitProducerSelected() end,
     function() StartRandomMusic() end)
@@ -227,9 +229,9 @@ function SinglePlayerTriggers()
   -- If no unit producing building was ever selected, play the fallback
   -- music once every FallbackMusicDelay seconds
   AddTrigger(
-    function() return not MusicStarted and GetTimer() >= NextFallbackMusicCycle end,
+    function() return not MusicStarted and GameCycle >= NextFallbackMusicCycle end,
     function()
-      NextFallbackMusicCycle = GetTimer() + FallbackMusicDelay
+      NextFallbackMusicCycle = GameCycle + FallbackMusicDelay
       PlayMusic(FallbackMusicFile)
     end)
 end
