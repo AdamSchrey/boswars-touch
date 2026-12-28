@@ -34,6 +34,23 @@ for pkg in libsdl2-2.0-0 liblua5.1-0 libpng16-16 libvorbis0a libtheora0 libogg0 
     fi
 done
 
+# Verify that the bundled runtime vorbis/ogg libraries match the build-time
+# dev packages (ABI mismatch corrupts the heap inside libvorbis itself,
+# which shows up as malloc/free invalid size crashes on .ogg playback).
+check_lib_version() {
+    dev_pkg="$1"; run_pkg="$2"
+    dev_ver=$(dpkg-query -W -f='${Version}' "$dev_pkg" 2>/dev/null || echo unknown)
+    run_ver=$(dpkg-query -W -f='${Version}' "$run_pkg" 2>/dev/null || echo unknown)
+    if [ "$dev_ver" != "$run_ver" ]; then
+        echo "WARNING: $dev_pkg ($dev_ver) does not match runtime $run_pkg ($run_ver) - bundled lib may be ABI-incompatible!"
+    else
+        echo "OK: $dev_pkg and $run_pkg both $dev_ver"
+    fi
+}
+check_lib_version libvorbis-dev libvorbis0a
+check_lib_version libvorbis-dev libvorbisfile3
+check_lib_version libogg-dev libogg0
+
 # libc6 is required for dynamic linking of the bundled libraries.
 if ! ls lib/${ARCH_TRIPLET}/libc.so* 1> /dev/null 2>&1; then
     echo "Downloading libc6 for architecture $ARCH..."

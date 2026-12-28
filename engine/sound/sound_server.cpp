@@ -662,17 +662,21 @@ int PlayMusic(const std::string &file)
 
 	DebugPrint("play music %s\n" _C_ name);
 
+	DebugPrint("PlayMusic: loading %s\n" _C_ file.c_str());
 	sample = LoadWav(name, PlayAudioLoadInMemory);
 
 #ifdef USE_VORBIS
 	if (!sample) {
 		// Decode ogg fully in memory: the streaming path is fragile in the
 		// confined click container (heap corruption in the ring buffer).
+		DebugPrint("PlayMusic: decoding ogg %s\n" _C_ file.c_str());
 		sample = LoadVorbis(name, PlayAudioLoadInMemory);
+		DebugPrint("PlayMusic: ogg decode done, sample=%p\n" _C_ sample);
 	}
 #endif
 
 	if (sample) {
+		DebugPrint("PlayMusic: starting %s\n" _C_ file.c_str());
 		StopMusic();
 		MusicChannel.Sample = sample;
 		MusicPlaying = true;

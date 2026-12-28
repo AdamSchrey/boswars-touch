@@ -445,7 +445,9 @@ CSample *LoadVorbis(const std::string &name, int flags)
 		ogg_sync_init(&sync);
 		for (i = 0; ; ++i) {
 			f->seek(-1 * i * 4096, SEEK_END);
-			buf = (unsigned char *)ogg_sync_buffer(&sync, 4096);
+			// the buffer must be as large as the read below, otherwise
+			// f->read writes past the ogg_sync buffer and corrupts the heap
+			buf = (unsigned char *)ogg_sync_buffer(&sync, 8192);
 			f->read(buf, 8192);
 			ogg_sync_wrote(&sync, 8192);
 			if (ogg_sync_pageout(&sync, &pg) == 1 && ogg_page_eos(&pg)) {
