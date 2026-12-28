@@ -1167,3 +1167,79 @@ msgstr ""
 #: scripts/menus/patch.lua:158
 msgid "Select Patch to Edit"
 msgstr ""
+
+#: campaigns/tutorial/level01.sms:55
+msgid "-- Incoming transmission from Central Command: --"
+msgstr ""
+
+#: campaigns/tutorial/level01.sms:56
+msgid "It appears the entire base was destroyed except for this vault."
+msgstr ""
+
+#: campaigns/tutorial/level01.sms:57
+msgid "We need to rebuild this base as quickly as possible before it gets attacked again."
+msgstr ""
+
+#: campaigns/tutorial/level01.sms:58
+msgid "Your new orders are to build 2 power plants and a magma pump."
+msgstr ""
+
+#: campaigns/tutorial/level01.sms:59
+msgid "You'll need to gather some resources first. Use your engineer to harvest some energy from the trees or magma from the rocks."
+msgstr ""
+
+#: campaigns/tutorial/level01.sms:60
+msgid "-- End transmission --"
+msgstr ""
+
+#: campaigns/tutorial/level01.sms:62
+msgid "Build 2 power plants and a magma pump"
+msgstr ""
+
+#: campaigns/tutorial/level01.sms:83
+msgid "The numbers at the top of the screen indicate the rate you are collecting and using each resource, followed by the amount you have in storage."
+msgstr ""
+
+#: campaigns/tutorial/level01.sms:94
+msgid "Nice work. Now that we've got some resources to work with we should concentrate on building some defenses."
+msgstr ""
+
+#: campaigns/tutorial/level01.sms:95
+msgid "Your next objective is to build a training camp then some assault units."
+msgstr ""
+
+#: campaigns/tutorial/level01.sms:98
+msgid "Build a training camp and 3 assault units"
+msgstr ""
+
+#: campaigns/tutorial/level01.sms:110
+msgid "Now that you have a training camp you can start training assault units."
+msgstr ""
+
+#: campaigns/tutorial/level01.sms:111
+msgid "Click on the training camp then train 3 assault units."
+msgstr ""
+
+#: campaigns/tutorial/level01.sms:114
+msgid "Train 3 assault units"
+msgstr ""
+
+#: campaigns/tutorial/level01.sms:123
+msgid "Excellent work. The base is now in good shape and defendable from future attacks."
+msgstr ""
+
+#: campaigns/tutorial/level01.sms:137
+msgid "You must first locate the base."
+msgstr ""
+
+#: campaigns/tutorial/level01.sms:138
+msgid "Start by clicking on your engineer then order it to move to the center of the map."
+msgstr ""
+
+#: campaigns/tutorial/level01.sms:139
+msgid "Once you have selected the engineer, a green arrow appears in the right-hand panel. Click the arrow and then the place where you want the engineer to go to move it there."
+msgstr ""
+
+#: campaigns/tutorial/level01.sms:140
+msgid "Use the minimap in the top right corner to move the camera, or press ALT+C to center the camera on the selected unit."
+msgstr ""
