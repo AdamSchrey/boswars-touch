@@ -36,6 +36,8 @@
 
 #include <stdlib.h>
 #include <string.h>
+#include <limits.h>
+#include <vector>
 
 #include <vorbis/codec.h>
 #include <vorbis/vorbisfile.h>
@@ -79,7 +81,7 @@ int OggGetNextPage(ogg_page *page, ogg_sync_state *sync, CFile *f)
 		// need more bytes
 		buf = ogg_sync_buffer(sync, 4096);
 		bytes = f->read(buf, 4096);
-		if (!bytes || ogg_sync_wrote(sync, bytes)) {
+		if (bytes <= 0 || ogg_sync_wrote(sync, bytes)) {
 			return -1;
 		}
 	}
@@ -96,6 +98,10 @@ int VorbisProcessData(OggData *data, char *buffer, int maxlen)
 	int val;
 	ogg_packet packet;
 	int len;
+
+	if (!data || !buffer || maxlen <= 0 || data->vinfo.channels <= 0) {
+		return -1;
+	}
 
 	len = 0;
 	num_samples = 0;
@@ -321,7 +327,7 @@ int VorbisStreamRead(CSample *sample, OggData *data, void *buf, int len)
 	int bytes;
 
 	if (sample->Pos > SOUND_BUFFER_SIZE / 2) {
-		memcpy(sample->Buffer, sample->Buffer + sample->Pos, sample->Len);
+		memmove(sample->Buffer, sample->Buffer + sample->Pos, sample->Len);
 		sample->Pos = 0;
 	}
 
@@ -395,10 +401,14 @@ CSample *LoadVorbis(const std::string &name, int flags)
 	OggData *data;
 	CFile *f;
 	vorbis_info *info;
+	int initResult;
 
+	fprintf(stderr, "AUDIO LoadVorbis enter file=%s flags=%d\n", name.c_str(), flags);
+	fflush(stderr);
 	f = new CFile;
 	if (f->open(name.c_str(), CL_OPEN_READ) == -1) {
-		fprintf(stderr, "Can't open file `%s'\n", name.c_str());
+		fprintf(stderr, "AUDIO LoadVorbis open failed file=%s\n", name.c_str());
+		fflush(stderr);
 		delete f;
 		return NULL;
 	}
@@ -412,7 +422,11 @@ CSample *LoadVorbis(const std::string &name, int flags)
 	}
 	memset(data, 0, sizeof(*data));
 
-	if (OggInit(f, data) || !data->audio) {
+	initResult = OggInit(f, data);
+	fprintf(stderr, "AUDIO LoadVorbis init file=%s result=%d audio=%d\n",
+		name.c_str(), initResult, (int)(data->audio != 0));
+	fflush(stderr);
+	if (initResult || !data->audio) {
 		delete sample;
 		f->close();
 		delete f;
@@ -428,53 +442,65 @@ CSample *LoadVorbis(const std::string &name, int flags)
 	sample->Len = 0;
 	sample->Pos = 0;
 	data->File = f;
+	fprintf(stderr, "AUDIO LoadVorbis format file=%s channels=%u rate=%u sampleSize=%u\n",
+		name.c_str(), (unsigned)sample->Channels, sample->Frequency, (unsigned)sample->SampleSize);
+	fflush(stderr);
 
 	if (flags & PlayAudioStream) {
 		sample->Buffer = new unsigned char[SOUND_BUFFER_SIZE];
+		fprintf(stderr, "AUDIO LoadVorbis streaming ready file=%s\n", name.c_str());
+		fflush(stderr);
 	} else {
-		unsigned char *buf;
-		int pos;
+		std::vector<unsigned char> decoded;
+		unsigned char chunk[SOUND_BUFFER_SIZE];
+		unsigned int chunks = 0;
 		int ret;
-		int total;
-		ogg_page pg;
-		ogg_sync_state sync;
-		int i;
 
-		// find total size
-		pos = f->tell();
-		ogg_sync_init(&sync);
-		for (i = 0; ; ++i) {
-			f->seek(-1 * i * 4096, SEEK_END);
-			// the buffer must be as large as the read below, otherwise
-			// f->read writes past the ogg_sync buffer and corrupts the heap
-			buf = (unsigned char *)ogg_sync_buffer(&sync, 8192);
-			f->read(buf, 8192);
-			ogg_sync_wrote(&sync, 8192);
-			if (ogg_sync_pageout(&sync, &pg) == 1 && ogg_page_eos(&pg)) {
-				total = (int)(ogg_page_granulepos(&pg) * 2 * sample->Channels);
-				break;
-			}
-		}
-		f->seek(pos, SEEK_SET);
-
-		sample->Buffer = new unsigned char[total];
-		pos = 0;
-
-		while (pos < total) {
-			ret = VorbisProcessData(&((CSampleVorbis *)sample)->Data,
-				(char *)sample->Buffer + pos, total - pos);
+		fprintf(stderr, "AUDIO LoadVorbis decode begin file=%s\n", name.c_str());
+		fflush(stderr);
+		for (;;) {
+			ret = VorbisProcessData(data, (char *)chunk, static_cast<int>(sizeof(chunk)));
 			if (ret <= 0) {
+				fprintf(stderr, "AUDIO LoadVorbis decode stop file=%s ret=%d bytes=%lu chunks=%u\n",
+					name.c_str(), ret, (unsigned long)decoded.size(), chunks);
+				fflush(stderr);
 				break;
 			}
-			pos += ret;
+			decoded.insert(decoded.end(), chunk, chunk + ret);
+			if (chunks < 3 || chunks % 32 == 0) {
+				fprintf(stderr, "AUDIO LoadVorbis decode chunk file=%s ret=%d bytes=%lu chunk=%u\n",
+					name.c_str(), ret, (unsigned long)decoded.size(), chunks);
+				fflush(stderr);
+			}
+			++chunks;
 		}
 
-		sample->Len = total;
+		if (decoded.empty() || decoded.size() > INT_MAX) {
+			fprintf(stderr, "AUDIO LoadVorbis decode invalid file=%s bytes=%lu\n",
+				name.c_str(), (unsigned long)decoded.size());
+			fflush(stderr);
+			f->close();
+			delete f;
+			data->File = NULL;
+			OggFree(data);
+			delete sample;
+			return NULL;
+		}
+
+		sample->Buffer = new unsigned char[decoded.size()];
+		memcpy(sample->Buffer, &decoded[0], decoded.size());
+		sample->Len = static_cast<int>(decoded.size());
 		sample->Pos = 0;
+		fprintf(stderr, "AUDIO LoadVorbis decode done file=%s sample=%p bytes=%d chunks=%u\n",
+			name.c_str(), (void *)sample, sample->Len, chunks);
+		fflush(stderr);
 
 		f->close();
 		delete f;
+		data->File = NULL;
 		OggFree(data);
+		fprintf(stderr, "AUDIO LoadVorbis cleanup done file=%s\n", name.c_str());
+		fflush(stderr);
 	}
 
 	return sample;

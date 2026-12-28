@@ -32,6 +32,7 @@
 #include <stdio.h>
 #include "SDL.h"
 #include "sound_server.h"
+#include "sound.h"
 #include "script.h"
 
 
@@ -43,6 +44,8 @@ bool CallbackMusic = true;                /// flag true callback ccl if stops
 */
 void CheckMusicFinished(bool force)
 {
+	ProcessPendingSoundCallbacks();
+
 	/* IsMusicPlaying() relies on a variable which is changed in another
 	 * thread. In theory, that could cause race conditions. The test
 	 * checks if the music music stopped. It cannot start at the same

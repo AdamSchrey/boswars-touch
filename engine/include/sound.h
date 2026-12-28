@@ -137,6 +137,7 @@ extern void PlayGameSound(CSound *sound, unsigned char volume);
 
 /// Play a sound file
 extern int PlayFile(const std::string &name, LuaActionListener *listener = NULL);
+extern void ProcessPendingSoundCallbacks(void);
 
 /// Modify the range of a given sound.
 extern void SetSoundRange(CSound *sound, unsigned char range);

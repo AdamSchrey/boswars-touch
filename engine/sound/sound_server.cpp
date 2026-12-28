@@ -33,6 +33,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <limits.h>
 
 #include "stratagus.h"
 
@@ -80,6 +81,8 @@ static void ChannelFinished(int channel);
 
 static int *MixerBuffer;
 static int MixerBufferSize;
+static int MusicDebugCallbackCount;
+static int ConvertDebugCount;
 
 
 /*----------------------------------------------------------------------------
@@ -98,25 +101,74 @@ static int MixerBufferSize;
 **
 **  @return           Number of bytes written in 'dest'
 */
-static int ConvertToStereo32(const char *src, char *dest, int frequency,
+static int ConvertToStereo32(const char *src, char **dest, int frequency,
 	int chansize, int channels, int bytes)
 {
 	SDL_AudioCVT acvt;
 	Uint16 format;
+	int buildResult;
+	int convertResult;
+	int capacity;
+	int debugConvert;
+	char *buffer;
 
+	if (!dest) {
+		return -1;
+	}
+	*dest = NULL;
+	if (bytes <= 0) {
+		return 0;
+	}
+	debugConvert = ConvertDebugCount++;
+	memset(&acvt, 0, sizeof(acvt));
 	if (chansize == 1) {
 		format = AUDIO_U8;
 	} else {
 		format = AUDIO_S16SYS;
 	}
-	SDL_BuildAudioCVT(&acvt, format, channels, frequency, AUDIO_S16SYS, 2, 44100);
+	buildResult = SDL_BuildAudioCVT(&acvt, format, channels, frequency, AUDIO_S16SYS, 2, 44100);
+	if (buildResult < 0) {
+		fprintf(stderr, "AUDIO ConvertToStereo32 build failed frequency=%d channels=%d bytes=%d\n",
+			frequency, channels, bytes);
+		fflush(stderr);
+		return -1;
+	}
+	if (buildResult == 0) {
+		capacity = bytes;
+	} else {
+		if (acvt.len_mult <= 0 || bytes > INT_MAX / acvt.len_mult) {
+			fprintf(stderr, "AUDIO ConvertToStereo32 invalid capacity bytes=%d mult=%d\n",
+				bytes, acvt.len_mult);
+			fflush(stderr);
+			return -1;
+		}
+		capacity = bytes * acvt.len_mult;
+	}
 
-	acvt.buf = (Uint8 *)dest;
-	memcpy(dest, src, bytes);
+	buffer = new char[capacity];
+	memcpy(buffer, src, bytes);
+	if (buildResult == 0) {
+		*dest = buffer;
+		return bytes;
+	}
+
+	acvt.buf = (Uint8 *)buffer;
 	acvt.len = bytes;
+	convertResult = SDL_ConvertAudio(&acvt);
+	if (convertResult < 0) {
+		fprintf(stderr, "AUDIO ConvertToStereo32 convert failed frequency=%d channels=%d bytes=%d\n",
+			frequency, channels, bytes);
+		fflush(stderr);
+		delete[] buffer;
+		return -1;
+	}
 
-	SDL_ConvertAudio(&acvt);
-
+	if (debugConvert < 4 || debugConvert % 64 == 0) {
+		fprintf(stderr, "AUDIO ConvertToStereo32 callback=%d frequency=%d channels=%d input=%d mult=%d capacity=%d output=%d\n",
+			debugConvert, frequency, channels, bytes, acvt.len_mult, capacity, acvt.len_cvt);
+		fflush(stderr);
+	}
+	*dest = buffer;
 	return acvt.len_cvt;
 }
 
@@ -134,39 +186,92 @@ static void MixMusicToStereo32(int *buffer, int size)
 	int i;
 	int n;
 	int len;
+	int readSize;
+	int mixSamples;
 	short *buf;
+	char *convertedBuf;
 	char *tmp;
 	int div;
+	int debugCallback;
 
 	if (MusicPlaying) {
 		Assert(MusicChannel.Sample);
+		if (!MusicChannel.Sample || size <= 0) {
+			fprintf(stderr, "AUDIO mix invalid state sample=%p size=%d\n",
+				(void *)MusicChannel.Sample, size);
+			fflush(stderr);
+			MusicPlaying = false;
+			return;
+		}
 
+		debugCallback = MusicDebugCallbackCount++;
 		len = size * sizeof(*buf);
-		tmp = new char[len];
-		buf = new short[len];
-
+		if (MusicChannel.Sample->Frequency == 0 || MusicChannel.Sample->SampleSize < 8 ||
+			MusicChannel.Sample->Channels == 0) {
+			fprintf(stderr, "AUDIO mix invalid format frequency=%u sampleSize=%u channels=%u\n",
+				MusicChannel.Sample->Frequency, (unsigned)MusicChannel.Sample->SampleSize,
+				(unsigned)MusicChannel.Sample->Channels);
+			fflush(stderr);
+			MusicPlaying = false;
+			return;
+		}
 		div = 176400 / (MusicChannel.Sample->Frequency * (MusicChannel.Sample->SampleSize / 8)
 				* MusicChannel.Sample->Channels);
+		if (div <= 0) {
+			fprintf(stderr, "AUDIO mix invalid ratio frequency=%u sampleSize=%u channels=%u\n",
+				MusicChannel.Sample->Frequency, (unsigned)MusicChannel.Sample->SampleSize,
+				(unsigned)MusicChannel.Sample->Channels);
+			fflush(stderr);
+			MusicPlaying = false;
+			return;
+		}
 
-		size = MusicChannel.Sample->Read(tmp, len / div);
+		tmp = new char[len];
+		convertedBuf = NULL;
+		if (debugCallback < 3) {
+			fprintf(stderr, "AUDIO mix begin callback=%d size=%d len=%d div=%d frequency=%u channels=%u sampleSize=%u pos=%d remaining=%d\n",
+				debugCallback, size, len, div, MusicChannel.Sample->Frequency,
+				(unsigned)MusicChannel.Sample->Channels, (unsigned)MusicChannel.Sample->SampleSize,
+				MusicChannel.Sample->Pos, MusicChannel.Sample->Len);
+			fflush(stderr);
+		}
 
-		n = ConvertToStereo32((char *)(tmp), (char *)buf, MusicChannel.Sample->Frequency,
-			MusicChannel.Sample->SampleSize / 8, MusicChannel.Sample->Channels, size);
+		readSize = MusicChannel.Sample->Read(tmp, len / div);
+		if (debugCallback < 3) {
+			fprintf(stderr, "AUDIO mix read callback=%d requested=%d actual=%d pos=%d remaining=%d\n",
+				debugCallback, len / div, readSize, MusicChannel.Sample->Pos, MusicChannel.Sample->Len);
+			fflush(stderr);
+		}
+		n = ConvertToStereo32((char *)(tmp), &convertedBuf, MusicChannel.Sample->Frequency,
+			MusicChannel.Sample->SampleSize / 8, MusicChannel.Sample->Channels, readSize);
+		buf = (short *)convertedBuf;
+		if (n < 0) {
+			n = 0;
+		}
+		if (debugCallback < 3 || n < len) {
+			fprintf(stderr, "AUDIO mix convert callback=%d input=%d output=%d expected=%d\n",
+				debugCallback, readSize, n, len);
+			fflush(stderr);
+		}
 
-		for (i = 0; i < n / (int)sizeof(*buf); ++i) {
-			// Add to our samples
-			// FIXME: why taking out '/ 2' leads to distortion
+		mixSamples = n / (int)sizeof(*buf);
+		if (mixSamples > size) {
+			fprintf(stderr, "AUDIO mix clamp callback=%d outputSamples=%d capacity=%d\n",
+				debugCallback, mixSamples, size);
+			fflush(stderr);
+			mixSamples = size;
+		}
+		for (i = 0; i < mixSamples; ++i) {
 			buffer[i] += buf[i] * MusicVolume / MaxVolume / 2;
 		}
 
 		delete[] tmp;
-		delete[] buf;
+		delete[] convertedBuf;
 
-		if (n < len) { // End reached
-			// Do not delete MusicChannel.Sample here: this runs in the audio
-			// callback without the audio lock and races PlayMusic/StopMusic
-			// on the main thread, causing an invalid free. The main thread
-			// frees the sample in StopMusic() under SDL_LockAudio().
+		if (n < len) {
+			fprintf(stderr, "AUDIO mix end callback=%d output=%d expected=%d sample=%p\n",
+				debugCallback, n, len, (void *)MusicChannel.Sample);
+			fflush(stderr);
 			MusicPlaying = false;
 
 			if (MusicChannel.FinishedCallback) {
@@ -200,11 +305,25 @@ static int MixSampleToStereo32(CSample *sample, int index, unsigned char volume,
 	unsigned char left;
 	unsigned char right;
 	int i;
-	static int buf[SOUND_BUFFER_SIZE / 2];
+	char *convertedBuf;
 	int div;
+	int remaining;
+	int inputSize;
+	int converted;
+	int capacity;
+	int mixSamples;
 
+	if (!sample || size <= 0 || index < 0 || index > sample->Len ||
+		sample->Frequency == 0 || sample->SampleSize < 8 || sample->Channels == 0) {
+		return 0;
+	}
+	capacity = size;
+	remaining = sample->Len - index;
 	div = 176400 / (sample->Frequency * (sample->SampleSize / 8)
 			* sample->Channels);
+	if (div <= 0) {
+		return remaining;
+	}
 
 	local_volume = (int)volume * EffectsVolume / MaxVolume;
 
@@ -218,22 +337,33 @@ static int MixSampleToStereo32(CSample *sample, int index, unsigned char volume,
 
 	Assert(!(index & 1));
 
-	if (size >= (sample->Len - index) * div / 2) {
-		size = (sample->Len - index) * div / 2;
+	if (size >= remaining * div / 2) {
+		size = remaining * div / 2;
+	}
+	inputSize = size * 2 / div;
+	if (inputSize > remaining) {
+		inputSize = remaining;
+	}
+	convertedBuf = NULL;
+	converted = ConvertToStereo32((char *)(sample->Buffer + index), &convertedBuf, sample->Frequency,
+			sample->SampleSize / 8, sample->Channels, inputSize);
+	if (converted < 0) {
+		delete[] convertedBuf;
+		return remaining;
 	}
 
-	size = ConvertToStereo32((char *)(sample->Buffer + index), (char *)buf, sample->Frequency,
-			sample->SampleSize / 8, sample->Channels,
-			size * 2 / div);
-
-	size /= 2;
-	for (i = 0; i < size; i += 2) {
-		// FIXME: why taking out '/ 2' leads to distortion
-		buffer[i] += ((short *)buf)[i] * local_volume * left / 128 / MaxVolume / 2;
-		buffer[i + 1] += ((short *)buf)[i + 1] * local_volume * right / 128 / MaxVolume / 2;
+	mixSamples = converted / 2;
+	if (mixSamples > capacity) {
+		mixSamples = capacity;
 	}
+	mixSamples &= ~1;
+	for (i = 0; i < mixSamples; i += 2) {
+		buffer[i] += ((short *)convertedBuf)[i] * local_volume * left / 128 / MaxVolume / 2;
+		buffer[i + 1] += ((short *)convertedBuf)[i + 1] * local_volume * right / 128 / MaxVolume / 2;
+	}
+	delete[] convertedBuf;
 
-	return 2 * size / div;
+	return 2 * mixSamples / div;
 }
 
 /**
@@ -629,15 +759,41 @@ void SetMusicFinishedCallback(void (*callback)(void))
 **
 **  @return        0 if music is playing, -1 if not.
 */
+static void StopMusicLocked(void)
+{
+	MusicPlaying = false;
+	MusicDebugCallbackCount = 0;
+	if (MusicChannel.Sample) {
+		fprintf(stderr, "AUDIO StopMusic locked sample=%p\n", (void *)MusicChannel.Sample);
+		fflush(stderr);
+		delete MusicChannel.Sample;
+		MusicChannel.Sample = NULL;
+	}
+}
+
 int PlayMusic(CSample *sample)
 {
 	if (sample) {
-		StopMusic();
+		fprintf(stderr, "AUDIO PlayMusic sample enter sample=%p\n", (void *)sample);
+		fflush(stderr);
+		SDL_LockAudio();
+		if (MusicChannel.Sample == sample) {
+			SDL_UnlockAudio();
+			fprintf(stderr, "AUDIO PlayMusic sample rejected already-current sample=%p\n", (void *)sample);
+			fflush(stderr);
+			return -1;
+		}
+		StopMusicLocked();
 		MusicChannel.Sample = sample;
 		MusicPlaying = true;
+		MusicDebugCallbackCount = 0;
+		SDL_UnlockAudio();
+		fprintf(stderr, "AUDIO PlayMusic sample started sample=%p\n", (void *)sample);
+		fflush(stderr);
 		return 0;
 	} else {
-		DebugPrint("Could not play sample\n");
+		fprintf(stderr, "AUDIO PlayMusic sample rejected null sample\n");
+		fflush(stderr);
 		return -1;
 	}
 }
@@ -655,34 +811,46 @@ int PlayMusic(const std::string &file)
 	CSample *sample;
 
 	if (!SoundEnabled() || !IsMusicEnabled()) {
+		fprintf(stderr, "AUDIO PlayMusic disabled file=%s sound=%d music=%d\n",
+			file.c_str(), (int)SoundEnabled(), (int)IsMusicEnabled());
+		fflush(stderr);
 		return -1;
 	}
 
 	LibraryFileName(file.c_str(), name, sizeof(name));
-
-	DebugPrint("play music %s\n" _C_ name);
-
-	DebugPrint("PlayMusic: loading %s\n" _C_ file.c_str());
+	fprintf(stderr, "AUDIO PlayMusic loading file=%s resolved=%s\n", file.c_str(), name);
+	fflush(stderr);
 	sample = LoadWav(name, PlayAudioLoadInMemory);
+	fprintf(stderr, "AUDIO PlayMusic wav result file=%s sample=%p\n", file.c_str(), (void *)sample);
+	fflush(stderr);
 
 #ifdef USE_VORBIS
 	if (!sample) {
-		// Decode ogg fully in memory: the streaming path is fragile in the
-		// confined click container (heap corruption in the ring buffer).
-		DebugPrint("PlayMusic: decoding ogg %s\n" _C_ file.c_str());
+		fprintf(stderr, "AUDIO PlayMusic vorbis begin file=%s\n", file.c_str());
+		fflush(stderr);
 		sample = LoadVorbis(name, PlayAudioLoadInMemory);
-		DebugPrint("PlayMusic: ogg decode done, sample=%p\n" _C_ sample);
+		fprintf(stderr, "AUDIO PlayMusic vorbis result file=%s sample=%p\n", file.c_str(), (void *)sample);
+		fflush(stderr);
 	}
 #endif
 
 	if (sample) {
-		DebugPrint("PlayMusic: starting %s\n" _C_ file.c_str());
-		StopMusic();
+		fprintf(stderr, "AUDIO PlayMusic loaded file=%s sample=%p channels=%u rate=%u sampleSize=%u bytes=%d pos=%d\n",
+			file.c_str(), (void *)sample, (unsigned)sample->Channels, sample->Frequency,
+			(unsigned)sample->SampleSize, sample->Len, sample->Pos);
+		fflush(stderr);
+		SDL_LockAudio();
+		StopMusicLocked();
 		MusicChannel.Sample = sample;
 		MusicPlaying = true;
+		MusicDebugCallbackCount = 0;
+		SDL_UnlockAudio();
+		fprintf(stderr, "AUDIO PlayMusic started file=%s sample=%p\n", file.c_str(), (void *)sample);
+		fflush(stderr);
 		return 0;
 	} else {
-		DebugPrint("Could not play %s\n" _C_ file.c_str());
+		fprintf(stderr, "AUDIO PlayMusic failed file=%s\n", file.c_str());
+		fflush(stderr);
 		return -1;
 	}
 }
@@ -693,11 +861,7 @@ int PlayMusic(const std::string &file)
 void StopMusic(void)
 {
 	SDL_LockAudio();
-	MusicPlaying = false;
-	if (MusicChannel.Sample) {
-		delete MusicChannel.Sample;
-		MusicChannel.Sample = NULL;
-	}
+	StopMusicLocked();
 	SDL_UnlockAudio();
 }
 
@@ -751,7 +915,12 @@ bool IsMusicEnabled(void)
 */
 bool IsMusicPlaying(void)
 {
-	return MusicPlaying;
+	bool playing;
+
+	SDL_LockAudio();
+	playing = MusicPlaying;
+	SDL_UnlockAudio();
+	return playing;
 }
 
 /**
