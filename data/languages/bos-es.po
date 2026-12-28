@@ -908,7 +908,7 @@ msgstr "Explora tus alrededores rápidamente."
 
 #: scripts/menus/ingame/game.lua:473
 msgid "Keep all engineers working. Use ALT-I to find idle engineers."
-msgstr ""
+msgstr "Mantén a todos los ingenieros trabajando. Usa ALT-I para encontrar ingenieros inactivos."
 "Mantén todos los trabajadores trabajando. Usa ALT-I para encontrar a los "
 "trabajadores inactivos."
 
@@ -1205,3 +1205,79 @@ msgstr "Elegir Tesela a Editar"
 
 #~ msgid "Start"
 #~ msgstr "Comenzar"
+
+#: campaigns/tutorial/level01.sms
+msgid "-- Incoming transmission from Central Command: --"
+msgstr "-- Transmisión entrante del Comando Central: --"
+
+#: campaigns/tutorial/level01.sms
+msgid "It appears the entire base was destroyed except for this vault."
+msgstr "Parece que toda la base fue destruida excepto este vault."
+
+#: campaigns/tutorial/level01.sms
+msgid "We need to rebuild this base as quickly as possible before it gets attacked again."
+msgstr "Debemos reconstruir esta base lo antes posible antes de que sea atacada de nuevo."
+
+#: campaigns/tutorial/level01.sms
+msgid "Your new orders are to build 2 power plants and a magma pump."
+msgstr "Tus nuevas órdenes son construir 2 plantas de energía y una bomba de magma."
+
+#: campaigns/tutorial/level01.sms
+msgid "You'll need to gather some resources first. Use your engineer to harvest some energy from the trees or magma from the rocks."
+msgstr "Primero necesitarás reunir algunos recursos. Usa tu ingeniero para recolectar energía de los árboles o magma de las rocas."
+
+#: campaigns/tutorial/level01.sms
+msgid "-- End transmission --"
+msgstr "-- Fin de la transmisión --"
+
+#: campaigns/tutorial/level01.sms
+msgid "Build 2 power plants and a magma pump"
+msgstr "Construir 2 plantas de energía y una bomba de magma"
+
+#: campaigns/tutorial/level01.sms
+msgid "The numbers at the top of the screen indicate the rate you are collecting and using each resource, followed by the amount you have in storage."
+msgstr "Los números en la parte superior de la pantalla indican la tasa a la que recolectas y usas cada recurso, seguidos de la cantidad almacenada."
+
+#: campaigns/tutorial/level01.sms
+msgid "Nice work. Now that we've got some resources to work with we should concentrate on building some defenses."
+msgstr "Buen trabajo. Ahora que tenemos algunos recursos, deberíamos concentrarnos en construir defensas."
+
+#: campaigns/tutorial/level01.sms
+msgid "Your next objective is to build a training camp then some assault units."
+msgstr "Tu próximo objetivo es construir un campamento de entrenamiento y luego algunas unidades de asalto."
+
+#: campaigns/tutorial/level01.sms
+msgid "Build a training camp and 3 assault units"
+msgstr "Construir un campamento de entrenamiento y 3 unidades de asalto"
+
+#: campaigns/tutorial/level01.sms
+msgid "Now that you have a training camp you can start training assault units."
+msgstr "Ahora que tienes un campamento de entrenamiento puedes empezar a entrenar unidades de asalto."
+
+#: campaigns/tutorial/level01.sms
+msgid "Click on the training camp then train 3 assault units."
+msgstr "Haz clic en el campamento de entrenamiento y entrena 3 unidades de asalto."
+
+#: campaigns/tutorial/level01.sms
+msgid "Train 3 assault units"
+msgstr "Entrenar 3 unidades de asalto"
+
+#: campaigns/tutorial/level01.sms
+msgid "Excellent work. The base is now in good shape and defendable from future attacks."
+msgstr "Excelente trabajo. La base ahora está en buen estado y es defendible contra futuros ataques."
+
+#: campaigns/tutorial/level01.sms
+msgid "You must first locate the base."
+msgstr "Primero debes encontrar la base."
+
+#: campaigns/tutorial/level01.sms
+msgid "Start by clicking on your engineer then order it to move to the center of the map."
+msgstr "Empieza haciendo clic en tu ingeniero y ordénale moverse al centro del mapa."
+
+#: campaigns/tutorial/level01.sms
+msgid "Once you have selected the engineer, a green arrow appears in the right-hand panel. Click the arrow and then the place where you want the engineer to go to move it there."
+msgstr "Una vez seleccionado el ingeniero, aparece una flecha verde en el panel derecho. Haz clic en la flecha y luego en el lugar adonde quieres que vaya el ingeniero."
+
+#: campaigns/tutorial/level01.sms
+msgid "Use the mini map at the top right to move the camera, or tap the eye button at the bottom left to center the camera on the selected unit."
+msgstr "Usa el minimapa de arriba a la derecha para mover la cámara, o toca el botón del ojo abajo a la izquierda para centrar la cámara en la unidad seleccionada."

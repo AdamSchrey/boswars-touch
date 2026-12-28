@@ -904,7 +904,7 @@ msgstr "Verken je omgeving vroegtijdig in het spel."
 
 #: scripts/menus/ingame/game.lua:473
 msgid "Keep all engineers working. Use ALT-I to find idle engineers."
-msgstr ""
+msgstr "Houd alle engineers aan het werk. Gebruik ALT-I om inactieve engineers te vinden."
 "Houdt alle engineers aan het werk. Gebruik ALT-I om inactieve engineers te "
 "vinden."
 
@@ -1184,3 +1184,79 @@ msgstr "Het beeld %q is al in gebruik in grondvlak type %q."
 #: scripts/menus/patch.lua:158
 msgid "Select Patch to Edit"
 msgstr "Selecteer Grondvlak om te bewerken"
+
+#: campaigns/tutorial/level01.sms
+msgid "-- Incoming transmission from Central Command: --"
+msgstr "-- Inkomende transmissie van het Centrale Commando: --"
+
+#: campaigns/tutorial/level01.sms
+msgid "It appears the entire base was destroyed except for this vault."
+msgstr "Blijkbaar is de hele basis vernietigd, behalve deze kluis."
+
+#: campaigns/tutorial/level01.sms
+msgid "We need to rebuild this base as quickly as possible before it gets attacked again."
+msgstr "We moeten deze basis zo snel mogelijk herbouwen voordat deze opnieuw wordt aangevallen."
+
+#: campaigns/tutorial/level01.sms
+msgid "Your new orders are to build 2 power plants and a magma pump."
+msgstr "Je nieuwe orders zijn om 2 energiecentrales en een magmapomp te bouwen."
+
+#: campaigns/tutorial/level01.sms
+msgid "You'll need to gather some resources first. Use your engineer to harvest some energy from the trees or magma from the rocks."
+msgstr "Je moet eerst wat grondstoffen verzamelen. Gebruik je engineer om energie uit de bomen of magma uit de rotsen te halen."
+
+#: campaigns/tutorial/level01.sms
+msgid "-- End transmission --"
+msgstr "-- Einde transmissie --"
+
+#: campaigns/tutorial/level01.sms
+msgid "Build 2 power plants and a magma pump"
+msgstr "Bouw 2 energiecentrales en een magmapomp"
+
+#: campaigns/tutorial/level01.sms
+msgid "The numbers at the top of the screen indicate the rate you are collecting and using each resource, followed by the amount you have in storage."
+msgstr "De nummers bovenaan het scherm geven het tempo aan waarmee je elke grondstof verzamelt en gebruikt, gevolgd door de opgeslagen hoeveelheid."
+
+#: campaigns/tutorial/level01.sms
+msgid "Nice work. Now that we've got some resources to work with we should concentrate on building some defenses."
+msgstr "Goed werk. Nu we wat grondstoffen hebben, moeten we ons concentreren op het bouwen van verdediging."
+
+#: campaigns/tutorial/level01.sms
+msgid "Your next objective is to build a training camp then some assault units."
+msgstr "Je volgende doel is om een trainingskamp te bouwen en daarna enkele aanvalseenheden."
+
+#: campaigns/tutorial/level01.sms
+msgid "Build a training camp and 3 assault units"
+msgstr "Bouw een trainingskamp en 3 aanvalseenheden"
+
+#: campaigns/tutorial/level01.sms
+msgid "Now that you have a training camp you can start training assault units."
+msgstr "Nu je een trainingskamp hebt, kun je beginnen met het trainen van aanvalseenheden."
+
+#: campaigns/tutorial/level01.sms
+msgid "Click on the training camp then train 3 assault units."
+msgstr "Klik op het trainingskamp en train 3 aanvalseenheden."
+
+#: campaigns/tutorial/level01.sms
+msgid "Train 3 assault units"
+msgstr "Train 3 aanvalseenheden"
+
+#: campaigns/tutorial/level01.sms
+msgid "Excellent work. The base is now in good shape and defendable from future attacks."
+msgstr "Uitstekend werk. De basis is nu in goede staat en verdedigbaar tegen toekomstige aanvallen."
+
+#: campaigns/tutorial/level01.sms
+msgid "You must first locate the base."
+msgstr "Je moet eerst de basis vinden."
+
+#: campaigns/tutorial/level01.sms
+msgid "Start by clicking on your engineer then order it to move to the center of the map."
+msgstr "Begin door op je engineer te klikken en geef hem de opdracht om naar het midden van de kaart te gaan."
+
+#: campaigns/tutorial/level01.sms
+msgid "Once you have selected the engineer, a green arrow appears in the right-hand panel. Click the arrow and then the place where you want the engineer to go to move it there."
+msgstr "Zodra je de engineer hebt geselecteerd, verschijnt er een groene pijl in het rechterpaneel. Klik op de pijl en dan op de plek waarheen je de engineer wilt sturen."
+
+#: campaigns/tutorial/level01.sms
+msgid "Use the mini map at the top right to move the camera, or tap the eye button at the bottom left to center the camera on the selected unit."
+msgstr "Gebruik de minimap rechtsboven om de camera te verplaatsen, of tik op de oogknop linksonder om de camera op de geselecteerde eenheid te centreren."

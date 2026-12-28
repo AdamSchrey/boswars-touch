@@ -22,7 +22,7 @@ msgstr "Energie"
 
 #: scripts/boswars.lua:127 scripts/menus/ingame/editor.lua:207
 msgid "Magma"
-msgstr ""
+msgstr "Magma"
 
 #: scripts/boswars.lua:247
 msgid "Eliminate your enemies."
@@ -42,7 +42,7 @@ msgstr "Niederlage !"
 
 #: scripts/guichan.lua:401
 msgid "Cheater"
-msgstr ""
+msgstr "Schummler"
 
 #: scripts/guichan.lua:404
 msgid "Results"
@@ -568,7 +568,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:387
 msgid "- toggle grab mouse"
-msgstr ""
+msgstr "- Mauszeiger einfangen umschalten"
 
 #: scripts/menus/ingame/game.lua:388
 msgid "Ctrl-S"
@@ -576,7 +576,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:388
 msgid "- mute sound"
-msgstr ""
+msgstr "- Ton stummschalten"
 
 #: scripts/menus/ingame/game.lua:389
 msgid "Ctrl-M"
@@ -584,7 +584,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:389
 msgid "- mute music"
-msgstr ""
+msgstr "- Musik stummschalten"
 
 #: scripts/menus/ingame/game.lua:390
 msgid "+"
@@ -592,7 +592,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:390
 msgid "- increase game speed"
-msgstr ""
+msgstr "- Spielgeschwindigkeit erhöhen"
 
 #: scripts/menus/ingame/game.lua:391
 msgid "-"
@@ -600,7 +600,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:391
 msgid "- decrease game speed"
-msgstr ""
+msgstr "- Spielgeschwindigkeit verringern"
 
 #: scripts/menus/ingame/game.lua:392
 msgid "Ctrl-P"
@@ -608,7 +608,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:392 scripts/menus/ingame/game.lua:393
 msgid "- pause game"
-msgstr ""
+msgstr "- Spiel pausieren"
 
 #: scripts/menus/ingame/game.lua:393
 msgid "PAUSE"
@@ -620,7 +620,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:394
 msgid "- make screen shot"
-msgstr ""
+msgstr "- Bildschirmfoto erstellen"
 
 #: scripts/menus/ingame/game.lua:395
 msgid "Alt-H"
@@ -655,7 +655,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:398
 msgid "- quit game"
-msgstr ""
+msgstr "- Spiel beenden"
 
 #: scripts/menus/ingame/game.lua:399
 msgid "Alt-B"
@@ -663,7 +663,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:399
 msgid "- toggle expand map"
-msgstr ""
+msgstr "- Karte ein-/ausklappen umschalten"
 
 #: scripts/menus/ingame/game.lua:400
 msgid "Alt-M"
@@ -680,7 +680,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:401
 msgid "- write a message"
-msgstr ""
+msgstr "- Nachricht schreiben"
 
 #: scripts/menus/ingame/game.lua:402
 msgid "SPACE"
@@ -688,7 +688,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:402
 msgid "- goto last event"
-msgstr ""
+msgstr "- zum letzten Ereignis springen"
 
 #: scripts/menus/ingame/game.lua:403
 msgid "TAB"
@@ -696,7 +696,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:403
 msgid "- hide/unhide terrain"
-msgstr ""
+msgstr "- Gelände ein-/ausblenden"
 
 #: scripts/menus/ingame/game.lua:404
 msgid "Ctrl-T"
@@ -704,7 +704,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:404
 msgid "- track unit"
-msgstr ""
+msgstr "- Einheit verfolgen"
 
 #: scripts/menus/ingame/game.lua:405
 msgid "Alt-I"
@@ -712,7 +712,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:405
 msgid "- find idle peon"
-msgstr ""
+msgstr "- unbeschäftigten Arbeiter finden"
 
 #: scripts/menus/ingame/game.lua:406
 msgid "Alt-C"
@@ -720,7 +720,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:406
 msgid "- center on selected unit"
-msgstr ""
+msgstr "- Kamera auf ausgewählte Einheit zentrieren"
 
 #: scripts/menus/ingame/game.lua:407
 msgid "Alt-V"
@@ -728,7 +728,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:407
 msgid "- next view port"
-msgstr ""
+msgstr "- nächster Bildausschnitt"
 
 #: scripts/menus/ingame/game.lua:408
 msgid "Ctrl-V"
@@ -736,7 +736,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:408
 msgid "- previous view port"
-msgstr ""
+msgstr "- vorheriger Bildausschnitt"
 
 #: scripts/menus/ingame/game.lua:409
 msgid "^"
@@ -744,7 +744,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:409
 msgid "- select nothing"
-msgstr ""
+msgstr "- nichts auswählen"
 
 #: scripts/menus/ingame/game.lua:410
 msgid "#"
@@ -752,7 +752,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:410
 msgid "- select group"
-msgstr ""
+msgstr "- Gruppe auswählen"
 
 #: scripts/menus/ingame/game.lua:411
 msgid "##"
@@ -760,7 +760,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:411
 msgid "- center on group"
-msgstr ""
+msgstr "- Kamera auf Gruppe zentrieren"
 
 #: scripts/menus/ingame/game.lua:412
 msgid "Ctrl-#"
@@ -768,7 +768,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:412
 msgid "- define group"
-msgstr ""
+msgstr "- Gruppe festlegen"
 
 #: scripts/menus/ingame/game.lua:413
 msgid "Shift-#"
@@ -776,7 +776,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:413
 msgid "- add to group"
-msgstr ""
+msgstr "- zur Gruppe hinzufügen"
 
 #: scripts/menus/ingame/game.lua:414
 msgid "Alt-#"
@@ -784,7 +784,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:414
 msgid "- add to alternate group"
-msgstr ""
+msgstr "- zur alternativen Gruppe hinzufügen"
 
 #: scripts/menus/ingame/game.lua:415
 msgid "F2-F4"
@@ -792,7 +792,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:415
 msgid "- recall map position"
-msgstr ""
+msgstr "- Kartenposition wiederherstellen"
 
 #: scripts/menus/ingame/game.lua:416
 msgid "Shift F2-F4"
@@ -800,7 +800,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:416
 msgid "- save map position"
-msgstr ""
+msgstr "- Kartenposition speichern"
 
 #: scripts/menus/ingame/game.lua:417
 msgid "F5"
@@ -835,7 +835,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:420
 msgid "- preferences"
-msgstr ""
+msgstr "- Einstellungen"
 
 #: scripts/menus/ingame/game.lua:421
 msgid "F10"
@@ -878,7 +878,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:469
 msgid "Use your engineers to repair damaged buildings."
-msgstr ""
+msgstr "Nutze deine Engineer, um beschädigte Gebäude zu reparieren."
 
 #: scripts/menus/ingame/game.lua:470
 #, fuzzy
@@ -887,7 +887,7 @@ msgstr "Bist Du sicher, dass Du das Spiel neu starten willst?"
 
 #: scripts/menus/ingame/game.lua:473
 msgid "Keep all engineers working. Use ALT-I to find idle engineers."
-msgstr ""
+msgstr "Lass alle Engineer arbeiten. Nutze ALT-I, um unbeschäftigte Engineer zu finden."
 
 #: scripts/menus/ingame/game.lua:474
 msgid ""
@@ -928,7 +928,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:484
 msgid "Know a useful tip?  Then add it here!"
-msgstr ""
+msgstr "Kennst du einen nützlichen Tipp? Dann füge ihn hier hinzu!"
 
 #: scripts/menus/ingame/game.lua:496
 msgid "Bos Wars Tips"
@@ -1069,7 +1069,7 @@ msgstr "Vollbild"
 
 #: scripts/menus/options.lua:226
 msgid "Use OpenGL (restart required)"
-msgstr ""
+msgstr "OpenGL verwenden (Neustart erforderlich)"
 
 #: scripts/menus/options.lua:239
 msgid "Video Options"
@@ -1112,7 +1112,7 @@ msgstr "Spitzname :"
 
 #: scripts/menus/patch.lua:47
 msgid "Image:"
-msgstr ""
+msgstr "Bild:"
 
 #: scripts/menus/patch.lua:56
 msgid "x"
@@ -1125,7 +1125,7 @@ msgstr "Spiel erstellen (~!G)"
 
 #: scripts/menus/patch.lua:111
 msgid "Load ~!Patch"
-msgstr ""
+msgstr "~!Patch laden"
 
 #: scripts/menus/patch.lua:132
 #, fuzzy
@@ -1222,5 +1222,81 @@ msgid "Once you have selected the engineer, a green arrow appears in the right-h
 msgstr "Sobald du den Engineer ausgewählt hast, erscheint ein grüner Pfeil im rechten Panel. Klicke auf den Pfeil und dann auf die Stelle, zu der der Engineer gehen soll, um ihn dorthin zu bewegen."
 
 #: campaigns/tutorial/level01.sms:140
+msgid "Use the mini map at the top right to move the camera, or tap the eye button at the bottom left to center the camera on the selected unit."
+msgstr "Nutze die Mini-Karte oben rechts, um die Kamera zu bewegen, oder tippe auf die Auge-Schaltfläche unten links, um die Kamera auf der ausgewählten Einheit zu zentrieren."
+
+#: campaigns/tutorial/level01.sms
+msgid "-- Incoming transmission from Central Command: --"
+msgstr "-- Eingehende Übertragung vom Zentralkommando: --"
+
+#: campaigns/tutorial/level01.sms
+msgid "It appears the entire base was destroyed except for this vault."
+msgstr "Offenbar wurde die gesamte Basis zerstört, außer diesem Vault."
+
+#: campaigns/tutorial/level01.sms
+msgid "We need to rebuild this base as quickly as possible before it gets attacked again."
+msgstr "Wir müssen diese Basis so schnell wie möglich wieder aufbauen, bevor sie erneut angegriffen wird."
+
+#: campaigns/tutorial/level01.sms
+msgid "Your new orders are to build 2 power plants and a magma pump."
+msgstr "Dein neuer Befehl lautet: Baue 2 Kraftwerke und eine Magmapumpe."
+
+#: campaigns/tutorial/level01.sms
+msgid "You'll need to gather some resources first. Use your engineer to harvest some energy from the trees or magma from the rocks."
+msgstr "Zuerst musst du einige Ressourcen sammeln. Nutze deinen Engineer, um Energie aus den Bäumen oder Magma aus den Felsen zu gewinnen."
+
+#: campaigns/tutorial/level01.sms
+msgid "-- End transmission --"
+msgstr "-- Ende der Übertragung --"
+
+#: campaigns/tutorial/level01.sms
+msgid "Build 2 power plants and a magma pump"
+msgstr "Baue 2 Kraftwerke und eine Magmapumpe"
+
+#: campaigns/tutorial/level01.sms
+msgid "The numbers at the top of the screen indicate the rate you are collecting and using each resource, followed by the amount you have in storage."
+msgstr "Die Zahlen oben auf dem Bildschirm zeigen die Rate, mit der du jede Ressource sammelst und verbrauchst, gefolgt von dem Betrag in deinem Lager."
+
+#: campaigns/tutorial/level01.sms
+msgid "Nice work. Now that we've got some resources to work with we should concentrate on building some defenses."
+msgstr "Gute Arbeit. Jetzt, da wir einige Ressourcen haben, sollten wir uns auf den Bau von Verteidigungsanlagen konzentrieren."
+
+#: campaigns/tutorial/level01.sms
+msgid "Your next objective is to build a training camp then some assault units."
+msgstr "Dein nächstes Ziel ist es, ein Ausbildungslager zu bauen und dann einige Sturmtruppen auszubilden."
+
+#: campaigns/tutorial/level01.sms
+msgid "Build a training camp and 3 assault units"
+msgstr "Baue ein Ausbildungslager und 3 Sturmtruppen"
+
+#: campaigns/tutorial/level01.sms
+msgid "Now that you have a training camp you can start training assault units."
+msgstr "Jetzt, da du ein Ausbildungslager hast, kannst du mit der Ausbildung von Sturmtruppen beginnen."
+
+#: campaigns/tutorial/level01.sms
+msgid "Click on the training camp then train 3 assault units."
+msgstr "Klicke auf das Ausbildungslager und bilde dann 3 Sturmtruppen aus."
+
+#: campaigns/tutorial/level01.sms
+msgid "Train 3 assault units"
+msgstr "Bilde 3 Sturmtruppen aus"
+
+#: campaigns/tutorial/level01.sms
+msgid "Excellent work. The base is now in good shape and defendable from future attacks."
+msgstr "Ausgezeichnete Arbeit. Die Basis ist jetzt in gutem Zustand und gegen zukünftige Angriffe verteidigbar."
+
+#: campaigns/tutorial/level01.sms
+msgid "You must first locate the base."
+msgstr "Du musst zuerst die Basis finden."
+
+#: campaigns/tutorial/level01.sms
+msgid "Start by clicking on your engineer then order it to move to the center of the map."
+msgstr "Beginne damit, auf deinen Engineer zu klicken, und befiehl ihm dann, in die Mitte der Karte zu gehen."
+
+#: campaigns/tutorial/level01.sms
+msgid "Once you have selected the engineer, a green arrow appears in the right-hand panel. Click the arrow and then the place where you want the engineer to go to move it there."
+msgstr "Sobald du den Engineer ausgewählt hast, erscheint ein grüner Pfeil im rechten Panel. Klicke auf den Pfeil und dann auf die Stelle, zu der der Engineer gehen soll, um ihn dorthin zu bewegen."
+
+#: campaigns/tutorial/level01.sms
 msgid "Use the mini map at the top right to move the camera, or tap the eye button at the bottom left to center the camera on the selected unit."
 msgstr "Nutze die Mini-Karte oben rechts, um die Kamera zu bewegen, oder tippe auf die Auge-Schaltfläche unten links, um die Kamera auf der ausgewählten Einheit zu zentrieren."
