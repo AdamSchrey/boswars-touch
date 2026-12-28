@@ -352,7 +352,12 @@ static void PlaySoundFileCallback(int channel)
 		listener->action("");
 		ChannelMap[channel] = NULL;
 	}
-	delete GetChannelSample(channel);
+	/* Do not free the sample if it is the music channel's sample:
+	 * StopMusic() owns and deletes that one. */
+	CSample *sample = GetChannelSample(channel);
+	if (sample != NULL && sample != GetMusicSample()) {
+		delete sample;
+	}
 }
 
 /**

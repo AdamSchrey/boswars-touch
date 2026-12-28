@@ -74,6 +74,8 @@ static struct {
 	void (*FinishedCallback)(); /// Callback for when music finishes playing
 } MusicChannel;
 
+CSample *GetMusicSample(void);
+
 static void ChannelFinished(int channel);
 
 static int *MixerBuffer;
@@ -744,6 +746,14 @@ bool IsMusicEnabled(void)
 bool IsMusicPlaying(void)
 {
 	return MusicPlaying;
+}
+
+/**
+**  Get the currently playing music sample (NULL if none).
+*/
+CSample *GetMusicSample(void)
+{
+	return MusicChannel.Sample;
 }
 
 /*----------------------------------------------------------------------------
