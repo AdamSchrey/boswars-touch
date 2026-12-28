@@ -62,7 +62,7 @@ MakeSound("engineer-repair", GetCurrentLuaPath().."/engineer_attack.wav")
 MakeSound("engineer-harvest", GetCurrentLuaPath().."/engineer_attack.wav")
 
 DefineUnitType("unit-engineer", {
-    Name = "Engineer",
+    Name = _("Engineer"),
     Image = {"file", GetCurrentLuaPath().."/unit_engineer.png", "size", {56, 56}},
     Shadow = {"file", GetCurrentLuaPath().."/unit_engineer_s.png", "size", {56, 56}},
     Animations = "animations-engineer",

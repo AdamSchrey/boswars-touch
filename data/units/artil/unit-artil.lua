@@ -67,7 +67,7 @@ MakeSound("artil-ready", GetCurrentLuaPath().."/artil.ready.wav")
 MakeSound("artil-help", GetCurrentLuaPath().."/artil.underattack.wav")
 
 DefineUnitType("unit-artil", {
-    Name = "Artil",
+    Name = _("Artil"),
     Image = {"file", "units/artil/unit_artil.png", "size", {160, 160}},
     Offset = {0, -10},
     Shadow = {"file", "units/artil/unit_artil_s.png", "size", {160, 160}},

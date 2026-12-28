@@ -55,7 +55,7 @@ MakeSound("tank-ready", GetCurrentLuaPath().."/tank.ready.wav")
 MakeSound("tank-help", GetCurrentLuaPath().."/tank.underattack.wav")
 
 DefineUnitType("unit-tank", {
-    Name = "Tank",
+    Name = _("Tank"),
     Image = {"file", "units/tank/unit_tank.png", "size", {96, 96}},
     Shadow = {"file", "units/tank/unit_tank_s.png", "size", {96, 96}},
     Animations = "animations-tank",

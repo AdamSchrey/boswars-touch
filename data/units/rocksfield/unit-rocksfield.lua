@@ -39,7 +39,7 @@ DefineConstruction("construction-rocksfield", {
 })
 
 DefineUnitType("unit-rocksfield", {
-    Name = "Rocks Field",
+    Name = _("Rocks Field"),
     Image = {"file", "units/rocksfield/rocks_field.png", "size", {128, 128}},
     Shadow = {"file", "units/rocksfield/rocks_field_s.png", "size", {128, 128}, "offset", {0, 0}},
     Animations = "animations-building",

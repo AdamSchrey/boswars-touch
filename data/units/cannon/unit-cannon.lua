@@ -74,7 +74,7 @@ MakeSound("cannon-help", GetCurrentLuaPath().."/cannon.underattack.wav")
 MakeSound("cannon-selected", GetCurrentLuaPath().."/cannon_selected.wav")
 
 DefineUnitType("unit-cannon", {
-    Name = "Cannon",
+    Name = _("Cannon"),
     Image = {"file", "units/cannon/cannon.png", "size", {128, 128},},
     Offset = {0, -20},
     Shadow = {"file", "units/cannon/cannon_s.png", "size", {128, 128}},

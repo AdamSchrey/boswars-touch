@@ -86,7 +86,7 @@ DefineUnitType("buggy_destroyed", {
 })
 
 DefineUnitType("unit-buggy", {
-    Name = "Buggy",
+    Name = _("Buggy"),
     Image = {"file", "units/buggy/unit_buggy.png", "size", {64, 64}},
     Shadow = {"file", "units/buggy/unit_buggy_s.png", "size", {64, 64}},
     Animations = "animations-buggy",

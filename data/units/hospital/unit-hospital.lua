@@ -58,7 +58,7 @@ MakeSound("hosp-help", GetCurrentLuaPath().."/hospital.underattack.wav")
 MakeSound("hosp-dead", GetCurrentLuaPath().."/sfx_hosp.die.wav")
 
 DefineUnitType("unit-hosp", {
-    Name = "Hospital",
+    Name = _("Hospital"),
     Image = {"file", GetCurrentLuaPath().."/hospital.png", "size", {256, 256}},
     Shadow = {"file", GetCurrentLuaPath().."/hospital_s.png", "size", {256, 256}},
     Animations = "animations-hosp",

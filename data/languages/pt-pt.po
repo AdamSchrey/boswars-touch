@@ -356,3 +356,23 @@ msgstr "Pontos de vida: "
 #: engine/ui label
 msgid "Charge: "
 msgstr "Carga: "
+
+#: engine string
+msgid "Player"
+msgstr "Jogador"
+
+#: engine string
+msgid "Neutral"
+msgstr "Neutro"
+
+#: engine string
+msgid "Nobody"
+msgstr "Ninguém"
+
+#: engine string
+msgid "Save"
+msgstr "Guardar"
+
+#: engine string
+msgid "Exit"
+msgstr "Sair"

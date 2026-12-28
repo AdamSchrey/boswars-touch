@@ -353,3 +353,43 @@ msgstr "Pontos de vida: "
 #: engine/ui label
 msgid "Charge: "
 msgstr "Carga: "
+
+#: engine string
+msgid "Player"
+msgstr "Jogador"
+
+#: engine string
+msgid "Neutral"
+msgstr "Neutro"
+
+#: engine string
+msgid "Nobody"
+msgstr "Ninguém"
+
+#: engine string
+msgid "Save"
+msgstr "Salvar"
+
+#: engine string
+msgid "Exit"
+msgstr "Sair"
+
+#: engine string
+msgid "Building Limit Reached"
+msgstr "Limite de construções atingido"
+
+#: engine string
+msgid "Unit Limit Reached"
+msgstr "Limite de unidades atingido"
+
+#: engine string
+msgid "Total Unit Limit Reached"
+msgstr "Limite total de unidades atingido"
+
+#: engine string
+msgid "Mana: "
+msgstr "Mana: "
+
+#: engine string
+msgid "esc"
+msgstr "esc"

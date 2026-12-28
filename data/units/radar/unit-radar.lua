@@ -58,7 +58,7 @@ DefineConstruction("construction-radar", {
 })
 
 DefineUnitType("unit-radar", {
-    Name = "Radar",
+    Name = _("Radar"),
     Image = {"file", "units/radar/radar.png", "size", {64, 64}},
     Offset = {12, -16},
     Shadow = {"file", "units/radar/radar_s.png", "size", {64, 64}},

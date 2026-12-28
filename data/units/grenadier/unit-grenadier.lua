@@ -59,7 +59,7 @@ MakeSound("grenadier-die", GetCurrentLuaPath().."/grenadier_die.wav")
 MakeSound("grenadier-attack", GetCurrentLuaPath().."/grenadier_attack.wav")
 
 DefineUnitType("unit-grenadier", {
-    Name = "Grenadier",
+    Name = _("Grenadier"),
     Image = {"file", GetCurrentLuaPath().."/unit_grenadier.png", "size", {64, 64}},
     Shadow = {"file", GetCurrentLuaPath().."/unit_grenadier_s.png", "size", {64, 64}},
     Animations = "animations-grenadier",
