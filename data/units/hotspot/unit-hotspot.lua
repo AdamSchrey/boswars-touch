@@ -29,9 +29,18 @@
 --	$Id: unit-tree02.lua 8696 2007-04-07 18:14:35Z feb $
 
 DefineAnimations("animations-hotspot", {
-    Still = {"frame 0", "wait 100"},
+    Still = {"frame 0", "wait 10", "frame 1", "wait 10", "frame 2", "wait 10",
+        "frame 3", "wait 10", "frame 4", "wait 10", "frame 5", "wait 10",
+        "frame 6", "wait 10", "frame 7", "wait 10", "frame 8", "wait 10",
+        "frame 9", "wait 10", "frame 10", "wait 10", "frame 11", "wait 10",
+        "frame 12", "wait 10", "frame 13", "wait 10", "frame 14", "wait 10",
+        "frame 15", "wait 10",
+        "frame 14", "wait 10", "frame 13", "wait 10", "frame 12", "wait 10", "frame 11", "wait 10",
+        "frame 10", "wait 10", "frame 9", "wait 10", "frame 8", "wait 10", "frame 7", "wait 10", "frame 6", "wait 10",
+		"frame 5", "wait 10", "frame 4", "wait 10", "frame 3", "wait 10", "frame 2", "wait 10", "frame 1", "wait 10",
+	},
     Death = {"unbreakable begin", "frame 0", "unbreakable end", "wait 1", },
-    })
+})
 
 DefineIcon({
         Name = "icon-hotspot",
