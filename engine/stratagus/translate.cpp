@@ -194,6 +194,7 @@ void LoadPO(const std::string &file)
 */
 void SetTranslationsFiles(const std::string &stratagusfile, const std::string &gamefile)
 {
+	Entries.clear();
 	LoadPO(stratagusfile);
 	LoadPO(gamefile);
 	StratagusTranslation = stratagusfile;

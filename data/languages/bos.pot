@@ -1388,6 +1388,106 @@ msgstr ""
 msgid "Tree02"
 msgstr ""
 
+#: campaigns objective
+msgid "Sabotage the enemy's undefended airbase. Kill all enemy units."
+msgstr ""
+
+#: campaigns objective
+msgid "Clear the island of enemy units and emplacements."
+msgstr ""
+
+#: campaigns objective
+msgid "Build your base and destroy the enemy's military presence."
+msgstr ""
+
+#: campaigns objective
+msgid "Wipe the enemy off of Aether Island."
+msgstr ""
+
+#: campaigns objective
+msgid "Defend Aether Island at all costs. Kill all enemy units."
+msgstr ""
+
+#: campaigns objective
+msgid "Clear the way for the supply ships, eliminate all enemy forces."
+msgstr ""
+
+#: campaigns objective
+msgid "Destroy the SRBM silos, clear the rest of the island."
+msgstr ""
+
+#: campaigns objective
+msgid "Retake the base, eliminate all enemies."
+msgstr ""
+
+#: campaigns objective
+msgid "Eliminate the occupying battalion, retake Red Island."
+msgstr ""
+
+#: campaigns objective
+msgid "Annihilate enemy fortifications, clear all enemies off the beach."
+msgstr ""
+
+#: campaigns objective
+msgid "Build your base at Lake Manticore, eliminate the enemy presence."
+msgstr ""
+
+#: campaigns objective
+msgid "Build your base, kill all enemies."
+msgstr ""
+
+#: campaigns objective
+msgid "Neutralise the enemy strike force."
+msgstr ""
+
+#: campaigns objective
+msgid "Destroy the air base and all enemy units."
+msgstr ""
+
+#: campaigns objective
+msgid "Rescue the POWs, destroy the POW camp, build your base, and destroy the enemy's base."
+msgstr ""
+
+#: campaigns objective
+msgid "Defeat the enemy's armoured battalion with just infantry."
+msgstr ""
+
+#: campaigns objective
+msgid "Defeat Commander Petch once and for all."
+msgstr ""
+
+#: campaigns objective
+msgid "Rescue the tank battalion, destroy the Lake Elixer base."
+msgstr ""
+
+#: campaigns objective
+msgid "Destroy the enemy's missile silos, clear the way for the final assault."
+msgstr ""
+
+#: campaigns objective
+msgid "Annihilate the enemy's last stronghold. Leave no survivors."
+msgstr ""
+
+#: campaigns objective
+msgid "Help Lahen to get to the upper mountains without being seen."
+msgstr ""
+
+#: campaigns objective
+msgid "Find some abandoned resources in a small valley, build some troops and defend yourself."
+msgstr ""
+
+#: campaigns objective
+msgid "Split up, find resources, dig in and defend yourself."
+msgstr ""
+
+#: campaigns objective
+msgid "Train many soldiers, go east, attack the Tubbies in their trenches, you have to pass or die."
+msgstr ""
+
+#: campaigns objective
+msgid "Take your time to build an attack force and then go east, cross the water."
+msgstr ""
+
 #: campaigns
 msgid "Level One: First Strike\nJune 21st, Year 8\nAs part of the ongoing Vespollan campaign, you've been reassigned. Your first mission is to sabotage the enemy's air base on Red Island. Though small and relatively undefended, the base has proven to be a problem for our forces. We have allotted you a small strike force. You are to neutralise all enemy units and emplacements."
 msgstr ""
