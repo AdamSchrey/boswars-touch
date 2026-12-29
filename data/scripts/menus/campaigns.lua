@@ -113,6 +113,19 @@ function CreateMapStep(map, objectivestext, briefingtext, briefingsound, briefin
 end
 
 
+local function campaignName(campaign)
+  local name = string.gsub(campaign, "^campaigns/", "")
+  return (string.gsub(name, "/campaign.lua$", ""))
+end
+
+local function playableLevelCount()
+  local total = table.getn(campaign_steps)
+  if (total > 0 and campaign_steps[total] == DisplayEnding) then
+    total = total - 1
+  end
+  return total
+end
+
 function RunCampaign(campaign)
   Load(campaign)
   currentCampaign = campaign
@@ -123,7 +136,14 @@ function RunCampaign(campaign)
   -- that is loaded after a restart restores the same AI pacing.
   GameDifficulty = GameSettings.Difficulty or 3
   if position == nil then
+    local name = campaignName(campaign)
+    local progress = preferences.CampaignProgress and
+      preferences.CampaignProgress[name] or 0
+    local total = playableLevelCount()
     position = 1
+    if (total > 0 and progress < total) then
+      position = progress + 1
+    end
   end
   while position <= table.getn(campaign_steps) do
     -- The ending step is not a playable level: show it but never
@@ -138,10 +158,9 @@ function RunCampaign(campaign)
         -- Record the campaign progress (highest level won) so the
         -- List of Campaigns can show how far the player got.
         local progress = preferences.CampaignProgress or {}
-        local campaignName = string.gsub(string.gsub(campaign, "^campaigns/", ""),
-                                        "/campaign.lua$", "")
-        if ((progress[campaignName] or 0) < position) then
-          progress[campaignName] = position
+        local name = campaignName(campaign)
+        if ((progress[name] or 0) < position) then
+          progress[name] = position
           preferences.CampaignProgress = progress
           SavePreferences()
         end
@@ -177,11 +196,8 @@ function RunCampaignsMenu(s)
         local total = 0
         local loaded = pcall(Load, path .. name .. "/campaign.lua")
         if (loaded and campaign_steps ~= nil) then
-          total = table.getn(campaign_steps)
           -- The ending step is not a playable level.
-          if (total > 0 and campaign_steps[total] == DisplayEnding) then
-            total = total - 1
-          end
+          total = playableLevelCount()
         end
         campaign_steps = nil
         local progress = preferences.CampaignProgress and
