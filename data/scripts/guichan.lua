@@ -628,6 +628,11 @@ function RunMap(map, objectives, fow, revealmap)
   local loop = true
   while (loop) do
     InitGameVariables()
+    if currentCampaign then
+      AllowDefaultUnits()
+    else
+      AllowAllUnits()
+    end
     if fow ~= nil then
       SetFogOfWar(fow)
     end
