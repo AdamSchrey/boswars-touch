@@ -21,20 +21,8 @@ local briefingtext20 = _("Level Twenty: Battle of Survival\nJanuary 1st, Year 10
 
 
 function DisplayEnding()
-  t = 
-   "Looking at the smoking wreckage that once was your most hated enemy's "..
-   "civilisation, you finally, after ten long years, relax a bit. "..
-   "You recall the early years of the war, when your people fought "..
-   "for their very survival amidst the radioactive wreckage of their "..
-   "cities; which are still uninhabitable years later.\n".. 
-   "You can't remember why the war started, and can hardly even "..
-   "remember what the enemy had called themselves now, having known them "..
-   "as simply 'the enemy' for as long as you can recall. "..
-   "Already your people, escaping their nuked out cities, are moving "..
-   "into territory their mortal foes once held.\n"..
-   "You have proved to the world that, when their very survival "..
-   "is at stake, your nation will win the battle."
-obj = {_("nil")}
+  t = _("Looking at the smoking wreckage that once was your most hated enemy's civilisation, you finally, after ten long years, relax a bit. You recall the early years of the war, when your people fought for their very survival amidst the radioactive wreckage of their cities; which are still uninhabitable years later.\nYou can't remember why the war started, and can hardly even remember what the enemy had called themselves now, having known them as simply 'the enemy' for as long as you can recall. Already your people, escaping their nuked out cities, are moving into territory their mortal foes once held.\nYou have proved to the world that, when their very survival is at stake, your nation will win the battle.")
+  obj = {_("Campaign completed.")}
   RunBriefingMenu(obj, t, nil, "campaigns/islands/crescents.png")
 end
 

@@ -1582,7 +1582,7 @@ msgstr "Niveau Seize : Anti-blindage\n7 novembre, année 9\nÀ la lisière de la
 
 #: campaigns briefing
 msgid "Level Seventeen: Black Forest\nNovember 21st, Year 9\nDespite huge losses on our side, the enemy's hold on the island is finally starting to weaken. They're on the retreat and our troops are closing in on their capital in the heart of Vespollan island. Governments around the world are calling for an end to hostilities; our enemy's nation is on the verge of total annihilation. But neither side is willing to give up. The horrors both sides have experienced in this long war have steeled their resolve to win or die trying. At last you have Commander Petch backed into a corner with no escape. Recalling vividly the destruction of the nuclear strikes he ordered on your home town several years ago, you can see your revenge is finally within your grasp. Between you two however is the sprawling Black Forest. The thick trees will make it difficult to build a base, so it may be necessary to clear them first. Just be careful Commander Petch doesn't take you out before you build your fortifications."
-msgstr "Niveau Dix-sept : Forêt Noire\n21 novembre, année 9\nMalgré d'énormes pertes de notre côté, l'emprise de l'ennemi sur l'île commence enfin à faiblir. Il est en repli et nos troupes se rapprochent de sa capitale au cœur de l'île Vespollan. Les gouvernements du monde entier appellent à la fin des hostilités ; la nation ennemie est au bord de l'anéantissement total. Mais aucun côté ne veut abandonner. Les horreurs vécues des deux côtés dans cette longue guerre ont trempé leur résolution à vaincre ou mourir. Enfin, vous avez le commandant Petch acculé, sans échappatoire. En vous souvenant vividly des frappes nucléaires qu'il a ordonnées sur votre ville il y a plusieurs années, vous voyez votre vengeance enfin à portée de main. Entre vous deux s'étend la vaste Forêt Noire. Les arbres épais rendront difficile la construction d'une base, il faudra peut-être les défricher d'abord. Attention que le commandant Petch ne vous élimine pas avant que vous ayez construit vos fortifications."
+msgstr "Niveau Dix-sept : Forêt Noire\n21 novembre, année 9\nMalgré d'énormes pertes de notre côté, l'emprise de l'ennemi sur l'île commence enfin à faiblir. Il est en repli et nos troupes se rapprochent de sa capitale au cœur de l'île Vespollan. Les gouvernements du monde entier appellent à la fin des hostilités ; la nation ennemie est au bord de l'anéantissement total. Mais aucun côté ne veut abandonner. Les horreurs vécues des deux côtés dans cette longue guerre ont trempé leur résolution à vaincre ou mourir. Enfin, vous avez le commandant Petch acculé, sans échappatoire. En vous souvenant vivamente des frappes nucléaires qu'il a ordonnées sur votre ville il y a plusieurs années, vous voyez votre vengeance enfin à portée de main. Entre vous deux s'étend la vaste Forêt Noire. Les arbres épais rendront difficile la construction d'une base, il faudra peut-être les défricher d'abord. Attention que le commandant Petch ne vous élimine pas avant que vous ayez construit vos fortifications."
 
 #: campaigns briefing
 msgid "Level Eighteen: Liberation\nDecember 19th, Year 9\nCommander Petch is dead. But you aren't done yet.\nRight now our troops are pushing towards the enemy's capital. Though enduring intense fighting, they are making huge gains. However, a few days ago, we lost contact with a large tank battalion, among them some of our best tank crews. They were to take part in the final push to the capital. It is likely they were captured and are being held in an internment camp on the far shore of Lake Elixer. The fastest way to rescue them is via air, so that's the way we've decided to go. We can only spare one chopper for the rescue, so be careful. After the tanks are liberated, move west and you should find an enemy base. This base is the largest for several dozen kilometers around, and was the tank battalion's initial target. Destroy it."
@@ -1597,8 +1597,8 @@ msgid "Level Twenty: Battle of Survival\nJanuary 1st, Year 10\nWe've crushed the
 msgstr "Niveau Vingt : Bataille de la survie\n1er janvier, année 10\nNous avons écrasé l'armée ennemie, détruit leur nation et leur culture. Il ne leur reste que leur capitale, entourée des ruines de leur civilisation. Leurs tentatives de défense sont fanatiques, mais ils perdent déjà la bataille. Votre objectif final est de détruire complètement leur plus grande base, située juste à l'extérieur de la capitale, pour l'empêcher d'envoyer des renforts à sa ville mourante. Accomplissez cela, et après une décennie de combats, nous aurons enfin gagné la guerre. Nous vous fournissons une énorme force d'attaque, mais leur base est immense, et vous devrez peut-être entraîner plus de troupes avant de pouvoir raser les derniers restes de leur armée."
 
 #: campaigns briefing
-msgid "Chapter One\nLahen, a failing and broken inventor, managed to sell his rubbish solar panels to the Obersims at an enormous price. After having paid, the Obersims discovered how much they had been cheated. The proud Obersims could not allow this and cried for revenge:\n   Lahen wanted ! Dead!\n\nLahen knows of the danger and now tries to escape in the mountains."
-msgstr "Chapitre Un\nLahen, un inventeur raté et brisé, a réussi à vendre ses panneaux solaires de pacotille aux Obersims à un prix énorme. Après avoir payé, les Obersims découvrirent combien ils avaient été trompés. Les fiers Obersims ne pouvaient pas le tolérer et réclamaient vengeance :\n   Lahen wanted ! Dead!\n\nLahen connaît le danger et tente maintenant de s'échapper dans les montagnes."
+msgid "Chapter One\nLahen, a failing and broken inventor, managed to sell his rubbish solar panels to the Obersims at an enormous price. After having paid, the Obersims discovered how much they had been cheated. The proud Obersims could not allow this and cried for revenge:\n   Lahen wanted ! Dead !\n\nLahen knows of the danger and now tries to escape in the mountains."
+msgstr "Chapitre Un\nLahen, un inventeur raté et brisé, a réussi à vendre ses panneaux solaires de pacotille aux Obersims à un prix énorme. Après avoir payé, les Obersims découvrirent combien ils avaient été trompés. Les fiers Obersims ne pouvaient pas le tolérer et réclamaient vengeance :\n   Avis de recherche : Lahen ! Mort !\n\nLahen connaît le danger et tente maintenant de s'échapper dans les montagnes."
 
 #: campaigns briefing
 msgid "Chapter Two\nLahen escaped in the mountains and arrives in a small valley.\nThere he founds some abandoned resources and makes a few friends. He builds a small army to defend himself since there is a small outpost of the Obersims very near..."
@@ -1627,3 +1627,67 @@ msgstr "Bon travail. Vous récoltez maintenant "
 #: campaigns/tutorial/level01.sms
 msgid " and storing it in the vault to use later."
 msgstr " et la stockez dans le coffre pour plus tard."
+
+#: campaigns ending
+msgid "Looking at the smoking wreckage that once was your most hated enemy's civilisation, you finally, after ten long years, relax a bit. You recall the early years of the war, when your people fought for their very survival amidst the radioactive wreckage of their cities; which are still uninhabitable years later.\nYou can't remember why the war started, and can hardly even remember what the enemy had called themselves now, having known them as simply 'the enemy' for as long as you can recall. Already your people, escaping their nuked out cities, are moving into territory their mortal foes once held.\nYou have proved to the world that, when their very survival is at stake, your nation will win the battle."
+msgstr "Devant les ruines fumantes de la civilisation de votre ennemi d'autrefois, vous pouvez enfin souffler après dix longues années. Vous vous rappelez les premières années de la guerre, où votre peuple luttait pour sa survie au milieu des ruines radioactives de ses villes, encore inhabitables des années plus tard.\nVous pouvez à peine vous souvenir pourquoi la guerre a commencé, ni comment l'ennemi s'appelait, lui que vous avez si longtemps connu simplement comme « l'ennemi ». Déjà, les survivants de votre peuple fuient les villes dévastées par les armes nucléaires pour gagner des territoires autrefois tenus par leurs ennemis mortels.\nVous avez prouvé au monde que, lorsque la survie de votre nation est en jeu, elle remporte la bataille."
+
+#: campaigns ending objective
+msgid "Campaign completed."
+msgstr "Campagne terminée."
+
+#: campaigns ending
+msgid "The End ?\nLahen managed to escape so far.\nBut the Obersims are still searching him.\nAnd the Tubbies are now decimated, but remain dangerous.\n\nHow will this end ? Will the Obersims find Lahen ? How will the Tubbies react ?\nTo find out and to play the rest of the campaign, help us finish it. There is a big need for new maps."
+msgstr "La fin ?\nLahen a réussi à s'échapper jusqu'ici.\nMais les Obersims le recherchent toujours.\nEt les Tubbies sont maintenant décimés, mais restent dangereux.\n\nComment cela finira-t-il ? Les Obersims trouveront-ils Lahen ? Comment les Tubbies réagiront-ils ?\nPour le savoir et pouvoir jouer le reste de la campagne, aidez-nous à la terminer. Nous avons grandement besoin de nouvelles cartes."
+
+#: campaigns conquest
+msgid "I. Outpost 31"
+msgstr "I. Avant-poste 31"
+
+#: campaigns conquest
+msgid "Establish Outpost 31"
+msgstr "Établir l'avant-poste 31"
+
+#: campaigns conquest
+msgid "Construction has begun on Outpost 31 near the border of the sinister Talius empire."
+msgstr "La construction de l'avant-poste 31 à la frontière du sinistre empire Talius a commencé."
+
+#: campaigns conquest
+msgid "This new outpost will serve as a crucial lookout point for monitoring enemy troop movements and gathering intelligence."
+msgstr "Ce nouvel avant-poste servira de point d'observation stratégique pour surveiller les mouvements des troupes ennemies et recueillir des renseignements."
+
+#: campaigns conquest
+msgid "Because of its strategic importance, you have been assigned to oversee its completion."
+msgstr "En raison de son importance stratégique, vous êtes chargé d'en superviser l'achèvement."
+
+#: campaigns conquest
+msgid "You are to lead a small group of soldiers to the outpost and get it fully operational."
+msgstr "Vous devez conduire un petit groupe de soldats à l'avant-poste et le rendre pleinement opérationnel."
+
+#: campaigns conquest
+msgid "Stay alert, there could be enemy forces in the vicinity."
+msgstr "Restez vigilant, des forces ennemies pourraient se trouver dans les environs."
+
+#: campaigns conquest triggers
+msgid "The outpost is now under your control."
+msgstr "L'avant-poste est maintenant sous votre contrôle."
+
+#: campaigns conquest triggers
+msgid "You must finish constructing the base by building a gun turret and a training camp."
+msgstr "Vous devez achever la construction de la base en construisant une tourelle et un camp d'entraînement."
+
+#: campaigns conquest triggers
+msgid "Build a gun turret"
+msgstr "Construire une tourelle"
+
+#: campaigns conquest triggers
+msgid "Build a training camp"
+msgstr "Construire un camp d'entraînement"
+
+#: campaigns conquest triggers
+msgid "Well done, the base is now operational."
+msgstr "Bien joué, la base est maintenant opérationnelle."
+
+#: campaigns conquest triggers
+msgid "Lead your forces to the outpost and take control of it"
+msgstr "Conduisez vos forces à l'avant-poste et prenez-en le contrôle."

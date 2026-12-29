@@ -1611,8 +1611,8 @@ msgid "Level Twenty: Battle of Survival\nJanuary 1st, Year 10\nWe've crushed the
 msgstr "Nivel Veinte: Batalla por la supervivencia\n1 de enero, Año 10\nHemos aplastado el ejército enemigo, destruido su nación y su cultura. Lo único que queda de ellos es su capital, rodeada de los escombros de lo que fue su civilización. Sus intentos de defenderla son fanáticos, pero ya están perdiendo la batalla. Tu objetivo final es destruir por completo su base más grande, situada justo fuera de la capital, para evitar que envíe refuerzos a su ciudad moribunda. Completa esto y, tras una década de lucha, habremos ganado finalmente la guerra. Te suministramos una enorme fuerza de ataque, pero su base es enorme y quizás necesites entrenar más tropas antes de arrasar los últimos restos de su ejército."
 
 #: campaigns briefing
-msgid "Chapter One\nLahen, a failing and broken inventor, managed to sell his rubbish solar panels to the Obersims at an enormous price. After having paid, the Obersims discovered how much they had been cheated. The proud Obersims could not allow this and cried for revenge:\n   Lahen wanted ! Dead!\n\nLahen knows of the danger and now tries to escape in the mountains."
-msgstr "Capítulo Uno\nLahen, un inventor fracasado y roto, logró vender sus paneles solares de pacotilla a los Obersims a un precio enorme. Después de pagar, los Obersims descubrieron cuánto habían sido estafados. Los orgullosos Obersims no podían permitirlo y clamaron venganza:\n   ¡Lahen querían! ¡Muerto!\n\nLahen conoce el peligro y ahora intenta escapar a las montañas."
+msgid "Chapter One\nLahen, a failing and broken inventor, managed to sell his rubbish solar panels to the Obersims at an enormous price. After having paid, the Obersims discovered how much they had been cheated. The proud Obersims could not allow this and cried for revenge:\n   Lahen wanted ! Dead !\n\nLahen knows of the danger and now tries to escape in the mountains."
+msgstr "Capítulo Uno\nLahen, un inventor fracasado y roto, logró vender sus paneles solares de pacotilla a los Obersims a un precio enorme. Después de pagar, los Obersims descubrieron cuánto habían sido estafados. Los orgullosos Obersims no podían permitirlo y clamaron venganza:\n   Se busca: ¡Lahen! ¡Muerto!\n\nLahen conoce el peligro y ahora intenta escapar a las montañas."
 
 #: campaigns briefing
 msgid "Chapter Two\nLahen escaped in the mountains and arrives in a small valley.\nThere he founds some abandoned resources and makes a few friends. He builds a small army to defend himself since there is a small outpost of the Obersims very near..."
@@ -1641,3 +1641,67 @@ msgstr "Buen trabajo. Ahora estás recolectando "
 #: campaigns/tutorial/level01.sms
 msgid " and storing it in the vault to use later."
 msgstr " y la almacenas en la bóveda para usarla después."
+
+#: campaigns ending
+msgid "Looking at the smoking wreckage that once was your most hated enemy's civilisation, you finally, after ten long years, relax a bit. You recall the early years of the war, when your people fought for their very survival amidst the radioactive wreckage of their cities; which are still uninhabitable years later.\nYou can't remember why the war started, and can hardly even remember what the enemy had called themselves now, having known them as simply 'the enemy' for as long as you can recall. Already your people, escaping their nuked out cities, are moving into territory their mortal foes once held.\nYou have proved to the world that, when their very survival is at stake, your nation will win the battle."
+msgstr "Ante las ruinas humeantes de la civilización de tu enemigo más odiado, por fin puedes relajarte tras diez largos años. Recuerdas los primeros años de la guerra, cuando tu pueblo luchaba por sobrevivir entre las ruinas radiactivas de sus ciudades, que siguen inhabitables años después.\nApenas puedes recordar por qué comenzó la guerra ni cómo se llamaba el enemigo, al que durante tanto tiempo conociste simplemente como «el enemigo». Ya, los supervivientes de tu pueblo huyen de las ciudades devastadas por las armas nucleares y se dirigen a territorios que antaño estuvieron en manos de sus enemigos mortales.\nHas demostrado al mundo que, cuando la supervivencia de tu nación está en juego, esta ganará la batalla."
+
+#: campaigns ending objective
+msgid "Campaign completed."
+msgstr "Campaña completada."
+
+#: campaigns ending
+msgid "The End ?\nLahen managed to escape so far.\nBut the Obersims are still searching him.\nAnd the Tubbies are now decimated, but remain dangerous.\n\nHow will this end ? Will the Obersims find Lahen ? How will the Tubbies react ?\nTo find out and to play the rest of the campaign, help us finish it. There is a big need for new maps."
+msgstr "¿El final?\nLahen ha conseguido escapar hasta ahora.\nPero los Obersims todavía lo buscan.\nY los Tubbies ahora están diezmados, pero siguen siendo peligrosos.\n\n¿Cómo terminará esto? ¿Encontrarán los Obersims a Lahen? ¿Cómo reaccionarán los Tubbies?\nPara averiguarlo y poder jugar el resto de la campaña, ayúdanos a terminarla. Necesitamos muchos mapas nuevos."
+
+#: campaigns conquest
+msgid "I. Outpost 31"
+msgstr "I. Puesto avanzado 31"
+
+#: campaigns conquest
+msgid "Establish Outpost 31"
+msgstr "Establecer el puesto avanzado 31"
+
+#: campaigns conquest
+msgid "Construction has begun on Outpost 31 near the border of the sinister Talius empire."
+msgstr "Ha comenzado la construcción del puesto avanzado 31 en la frontera del siniestro imperio Talius."
+
+#: campaigns conquest
+msgid "This new outpost will serve as a crucial lookout point for monitoring enemy troop movements and gathering intelligence."
+msgstr "Este nuevo puesto avanzado servirá como un punto de observación clave para supervisar los movimientos de las tropas enemigas y recopilar información."
+
+#: campaigns conquest
+msgid "Because of its strategic importance, you have been assigned to oversee its completion."
+msgstr "Debido a su importancia estratégica, se te ha asignado supervisar su finalización."
+
+#: campaigns conquest
+msgid "You are to lead a small group of soldiers to the outpost and get it fully operational."
+msgstr "Debes liderar un pequeño grupo de soldados hasta el puesto avanzado y ponerlo completamente operativo."
+
+#: campaigns conquest
+msgid "Stay alert, there could be enemy forces in the vicinity."
+msgstr "Mantente alerta, podría haber fuerzas enemigas en los alrededores."
+
+#: campaigns conquest triggers
+msgid "The outpost is now under your control."
+msgstr "El puesto avanzado ahora está bajo tu control."
+
+#: campaigns conquest triggers
+msgid "You must finish constructing the base by building a gun turret and a training camp."
+msgstr "Debes terminar de construir la base edificando una torreta y un campamento de entrenamiento."
+
+#: campaigns conquest triggers
+msgid "Build a gun turret"
+msgstr "Construir una torreta"
+
+#: campaigns conquest triggers
+msgid "Build a training camp"
+msgstr "Construir un campamento de entrenamiento"
+
+#: campaigns conquest triggers
+msgid "Well done, the base is now operational."
+msgstr "Bien hecho, la base ahora está operativa."
+
+#: campaigns conquest triggers
+msgid "Lead your forces to the outpost and take control of it"
+msgstr "Dirige tus fuerzas al puesto avanzado y toma el control de él."

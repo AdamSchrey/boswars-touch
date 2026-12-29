@@ -27,7 +27,7 @@
 --
 
 
-local briefingtext01 = _("Chapter One\nLahen, a failing and broken inventor, managed to sell his rubbish solar panels to the Obersims at an enormous price. After having paid, the Obersims discovered how much they had been cheated. The proud Obersims could not allow this and cried for revenge:\n   Lahen wanted ! Dead!\n\nLahen knows of the danger and now tries to escape in the mountains.")
+local briefingtext01 = _("Chapter One\nLahen, a failing and broken inventor, managed to sell his rubbish solar panels to the Obersims at an enormous price. After having paid, the Obersims discovered how much they had been cheated. The proud Obersims could not allow this and cried for revenge:\n   Lahen wanted ! Dead !\n\nLahen knows of the danger and now tries to escape in the mountains.")
 
 
 local briefingtext02 = _("Chapter Two\nLahen escaped in the mountains and arrives in a small valley.\nThere he founds some abandoned resources and makes a few friends. He builds a small army to defend himself since there is a small outpost of the Obersims very near...")
@@ -41,15 +41,7 @@ local briefingtext02 = _("Chapter Two\nLahen escaped in the mountains and arrive
 
 
 function DisplayEnding()
-  t =
-   "The End ?\n"..
-   "Lahen managed to escape so far.\n"..
-   "But the Obersims are still searching him.\n"..
-   "And the Tubbies are now decimated, but remain dangerous.\n\n"..
-   "How will this end ? Will the Obersims find Lahen ? "..
-   "How will the Tubbies react ?\n"..
-   "To find out and to play the rest of the campaign, "..
-   "help us finish it. There is a big need for new maps."
+  t = _("The End ?\nLahen managed to escape so far.\nBut the Obersims are still searching him.\nAnd the Tubbies are now decimated, but remain dangerous.\n\nHow will this end ? Will the Obersims find Lahen ? How will the Tubbies react ?\nTo find out and to play the rest of the campaign, help us finish it. There is a big need for new maps.")
   obj = {_("Go to boswars.org and contact us to help on the campaign.")}
   RunBriefingMenu(obj, t, nil, "campaigns/swindler/swindler.png")
 end

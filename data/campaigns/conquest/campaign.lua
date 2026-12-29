@@ -67,7 +67,7 @@ function ConquestBriefingMenu(data)
   local objContainer = Container()
   objContainer:setSize(225, 110)
   objContainer:setBaseColor(dark)
-  local objText = "Objectives:\n"
+  local objText = _("Objectives:") .. "\n"
   for i,f in ipairs(data.Objectives) do
     objText = objText .. "- " .. f .. "\n"
   end
@@ -113,16 +113,16 @@ end
 campaign_steps = {
   CreateMapStep({
     Map = "campaigns/conquest/01/presentation.smp",
-    Title = "I. Outpost 31",
+    Title = _("I. Outpost 31"),
     Objectives = {
-      "Establish Outpost 31"
+      _("Establish Outpost 31")
     },
     Briefing = {
-      "Construction has begun on Outpost 31 near the border of the sinister Talius empire.",
-      "This new outpost will serve as a crucial lookout point for monitoring enemy troop movements and gathering intelligence.",
-      "Because of its strategic importance, you have been assigned to oversee its completion.",
-      "You are to lead a small group of soldiers to the outpost and get it fully operational.",
-      "Stay alert, there could be enemy forces in the vicinity.",
+      _("Construction has begun on Outpost 31 near the border of the sinister Talius empire."),
+      _("This new outpost will serve as a crucial lookout point for monitoring enemy troop movements and gathering intelligence."),
+      _("Because of its strategic importance, you have been assigned to oversee its completion."),
+      _("You are to lead a small group of soldiers to the outpost and get it fully operational."),
+      _("Stay alert, there could be enemy forces in the vicinity."),
     },
     Sound = nil,
     Background = "campaigns/conquest/conquest.png",

@@ -1411,7 +1411,7 @@ msgstr "Boom 2"
 
 #: campaigns objective
 msgid "Sabotage the enemy's undefended airbase. Kill all enemy units."
-msgstr "Saboteer de.onbewaakte vliegbasis van de vijand. Dood alle vijandelijke eenheden."
+msgstr "Saboteer de onbewaakte vliegbasis van de vijand. Dood alle vijandelijke eenheden."
 
 #: campaigns objective
 msgid "Clear the island of enemy units and emplacements."
@@ -1590,8 +1590,8 @@ msgid "Level Twenty: Battle of Survival\nJanuary 1st, Year 10\nWe've crushed the
 msgstr "Level Twintig: Slag om het bestaan\n1 januari, Jaar 10\nWe hebben het leger van de vijand verpletterd, hun natie en cultuur vernietigd. Het enige dat van hen rest is hun hoofdstad, omringd door het puin van wat ooit hun beschaving was. Hun pogingen om die te verdedigen zijn fanatiek, maar zelfs nu verliezen ze de slag al. Je laatste doel is de grootste basis van de vijand, net buiten de hoofdstad, volledig te vernietigen, zodat deze geen versterkingen kan sturen naar hun stervende stad. Voltooi dit, en na een decennium vechten hebben we eindelijk de oorlog gewonnen. We leveren je een enorme aanvalsmacht, maar hun basis is enorm, en je zult mogelijk meer troepen moeten trainen voordat je de laatste restanten van hun leger definitief kunt vernietigen."
 
 #: campaigns briefing
-msgid "Chapter One\nLahen, a failing and broken inventor, managed to sell his rubbish solar panels to the Obersims at an enormous price. After having paid, the Obersims discovered how much they had been cheated. The proud Obersims could not allow this and cried for revenge:\n   Lahen wanted ! Dead!\n\nLahen knows of the danger and now tries to escape in the mountains."
-msgstr "Hoofdstuk Een\nLahen, een mislukte en gebroken uitvinder, slaagde erin zijn waardeloze zonnepanelen aan de Obersims te verkopen voor een enorme prijs.Nadat ze hadden betaald, ontdekten de Obersims hoeveel ze waren bedrogen. De trotse Obersims konden dit niet dulden en riepen om wraak:\n   Lahen wanted! Dead!\n\nLahen kent het gevaar en probeert nu te ontsnappen naar de bergen."
+msgid "Chapter One\nLahen, a failing and broken inventor, managed to sell his rubbish solar panels to the Obersims at an enormous price. After having paid, the Obersims discovered how much they had been cheated. The proud Obersims could not allow this and cried for revenge:\n   Lahen wanted ! Dead !\n\nLahen knows of the danger and now tries to escape in the mountains."
+msgstr "Hoofdstuk Een\nLahen, een mislukte en gebroken uitvinder, slaagde erin zijn waardeloze zonnepanelen aan de Obersims te verkopen voor een enorme prijs. Nadat ze hadden betaald, ontdekten de Obersims hoezeer ze waren bedrogen. De trotse Obersims konden dit niet dulden en riepen om wraak:\n   Gezocht: Lahen! Dood!\n\nLahen kent het gevaar en probeert nu te ontsnappen naar de bergen."
 
 #: campaigns briefing
 msgid "Chapter Two\nLahen escaped in the mountains and arrives in a small valley.\nThere he founds some abandoned resources and makes a few friends. He builds a small army to defend himself since there is a small outpost of the Obersims very near..."
@@ -1620,3 +1620,71 @@ msgstr "Goed werk. Je bent nu aan het verzamelen "
 #: campaigns/tutorial/level01.sms
 msgid " and storing it in the vault to use later."
 msgstr " en bewaart het in de kluis voor later."
+
+#: campaigns ending
+msgid "Looking at the smoking wreckage that once was your most hated enemy's civilisation, you finally, after ten long years, relax a bit. You recall the early years of the war, when your people fought for their very survival amidst the radioactive wreckage of their cities; which are still uninhabitable years later.\nYou can't remember why the war started, and can hardly even remember what the enemy had called themselves now, having known them as simply 'the enemy' for as long as you can recall. Already your people, escaping their nuked out cities, are moving into territory their mortal foes once held.\nYou have proved to the world that, when their very survival is at stake, your nation will win the battle."
+msgstr "Bij het zien van de rokende puinhopen van de beschaving van je meest gehaate vijand kun je na tien lange jaren eindelijk even ontspannen. Je herinnert je de eerste jaren van de oorlog, waarin je volk midden in de radioactieve puinhopen van zijn steden vocht om te overleven; die steden zijn nog steeds onbewoonbaar.\nJe kunt je nauwelijks herinneren waarom de oorlog begon of hoe de vijand heette, die je zo lang gewoon de vijand noemde. Al trekken de overlevenden van je volk weg uit de door kernwapens verwoeste steden naar gebieden die ooit door hun doodsvijanden werden beheerst.\nJe hebt aan de wereld bewezen dat je natie de strijd wint wanneer haar overleven op het spel staat."
+
+#: campaigns ending objective
+msgid "Campaign completed."
+msgstr "Campagne voltooid."
+
+#: campaigns ending
+msgid "The End ?\nLahen managed to escape so far.\nBut the Obersims are still searching him.\nAnd the Tubbies are now decimated, but remain dangerous.\n\nHow will this end ? Will the Obersims find Lahen ? How will the Tubbies react ?\nTo find out and to play the rest of the campaign, help us finish it. There is a big need for new maps."
+msgstr "Het einde?\nLahen is tot nu toe ontsnapt.\nMaar de Obersims zijn nog steeds naar hem op zoek.\nEn de Tubbies zijn nu gedecimeerd, maar blijven gevaarlijk.\n\nHoe zal dit aflopen? Zullen de Obersims Lahen vinden? Hoe zullen de Tubbies reageren?\nOm daarachter te komen en de rest van de campagne te kunnen spelen, help ons die af te maken. We hebben heel erg nieuwe kaarten nodig."
+
+#: campaigns ending objective
+msgid "Go to boswars.org and contact us to help on the campaign."
+msgstr "Ga naar boswars.org en neem contact met ons op om de campagne te helpen afmaken."
+
+#: campaigns conquest
+msgid "I. Outpost 31"
+msgstr "I. Voorpost 31"
+
+#: campaigns conquest
+msgid "Establish Outpost 31"
+msgstr "Voorpost 31 vestigen"
+
+#: campaigns conquest
+msgid "Construction has begun on Outpost 31 near the border of the sinister Talius empire."
+msgstr "De bouw van voorpost 31 aan de grens van het sinistere Talius-rijk is begonnen."
+
+#: campaigns conquest
+msgid "This new outpost will serve as a crucial lookout point for monitoring enemy troop movements and gathering intelligence."
+msgstr "Deze nieuwe voorpost zal dienen als een belangrijke observatiepost om vijandelijke troepenbewegingen te volgen en inlichtingen te verzamelen."
+
+#: campaigns conquest
+msgid "Because of its strategic importance, you have been assigned to oversee its completion."
+msgstr "Vanwege het strategisch belang ervan is jou de taak toegewezen om toe te zien op de voltooiing ervan."
+
+#: campaigns conquest
+msgid "You are to lead a small group of soldiers to the outpost and get it fully operational."
+msgstr "Je moet een kleine groep soldaten naar de voorpost leiden en die volledig operationeel maken."
+
+#: campaigns conquest
+msgid "Stay alert, there could be enemy forces in the vicinity."
+msgstr "Blijf alert, er zouden vijandelijke troepen in de buurt kunnen zijn."
+
+#: campaigns conquest triggers
+msgid "The outpost is now under your control."
+msgstr "De voorpost staat nu onder jouw controle."
+
+#: campaigns conquest triggers
+msgid "You must finish constructing the base by building a gun turret and a training camp."
+msgstr "Je moet de bouw van de basis afronden door een geschuttoren en een trainingskamp te bouwen."
+
+#: campaigns conquest triggers
+msgid "Build a gun turret"
+msgstr "Bouw een geschuttoren"
+
+#: campaigns conquest triggers
+msgid "Build a training camp"
+msgstr "Bouw een trainingskamp"
+
+#: campaigns conquest triggers
+msgid "Well done, the base is now operational."
+msgstr "Goed gedaan, de basis is nu operationeel."
+
+#: campaigns conquest triggers
+msgid "Lead your forces to the outpost and take control of it"
+msgstr "Leid je troepen naar de voorpost en neem hem in."
