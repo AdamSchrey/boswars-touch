@@ -274,6 +274,7 @@ static void InitKey2Str()
 void InitVideoSdl(void)
 {
 	Uint32 flags;
+	bool sdlInitializedHere = false;
 
 #if !defined(USE_WIN32)
 	InstallCrashDiagnostics();
@@ -285,10 +286,7 @@ void InitVideoSdl(void)
 			fprintf(stderr, "Couldn't initialize SDL: %s\n", SDL_GetError());
 			exit(1);
 		}
-
-		// Clean up on exit
-
-		atexit(TraceSdlQuit);
+		sdlInitializedHere = true;
 	}
 
 	// Initialize the display
@@ -357,6 +355,10 @@ void InitVideoSdl(void)
 	ColorRed = Video.MapRGB(252, 0, 0);
 	ColorGreen = Video.MapRGB(0, 252, 0);
 	ColorYellow = Video.MapRGB(252, 252, 0);
+
+	if (sdlInitializedHere) {
+		atexit(TraceSdlQuit);
+	}
 
 	UI.MouseWarpX = UI.MouseWarpY = -1;
 }
