@@ -49,8 +49,8 @@ echo "Building boswars (arch=${ARCH}, triplet=${ARCH_TRIPLET})..."
 python3 make.py -j "${NUM_PROCS}" release \
     builddir="${BUILD_DIR}" \
     cc="${ARCH_TRIPLET}-g++" \
-    cflags="-DUSE_VORBIS" \
-    ldflags="-L/usr/lib/${ARCH_TRIPLET} -lvorbisfile -lvorbis -logg"
+    cflags="-DUSE_VORBIS -g -fno-omit-frame-pointer" \
+    ldflags="-L/usr/lib/${ARCH_TRIPLET} -lvorbisfile -lvorbis -logg -rdynamic"
 
 echo "Build complete."
 

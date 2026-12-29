@@ -30,8 +30,9 @@
 
 #include "stratagus.h"
 
-#ifdef DEBUG
+#if !defined(USE_WIN32)
 #include <signal.h>
+#include <execinfo.h>
 #endif
 
 #include <map>
@@ -119,15 +120,51 @@ void SetVideoSync(void)
 --  Video
 ----------------------------------------------------------------------------*/
 
-#if defined(DEBUG) && !defined(USE_WIN32)
-static void CleanExit(int signum)
+static void TraceSdlQuit(void)
 {
-	// Clean SDL
+	fprintf(stderr, "BOSWARS_TRACE SDL_Quit enter\n");
+	fflush(stderr);
 	SDL_Quit();
-	// Reestablish normal behaviour for next abort call
-	signal(SIGABRT, SIG_DFL);
-	// Generates a core dump
-	abort();
+	fprintf(stderr, "BOSWARS_TRACE SDL_Quit leave\n");
+	fflush(stderr);
+}
+
+#if !defined(USE_WIN32)
+static void DebugCrashHandler(int signum)
+{
+	void *frames[64];
+	int count;
+	char message[64];
+	int length;
+
+	signal(signum, SIG_DFL);
+	length = snprintf(message, sizeof(message), "BOSWARS_CRASH signal=%d\n", signum);
+	if (length > 0) {
+		size_t size = (size_t)length;
+		if (size >= sizeof(message)) {
+			size = sizeof(message) - 1;
+		}
+		write(STDERR_FILENO, message, size);
+	}
+	count = backtrace(frames, 64);
+	if (count > 0) {
+		backtrace_symbols_fd(frames, count, STDERR_FILENO);
+	}
+	raise(signum);
+}
+
+static void InstallCrashDiagnostics(void)
+{
+	static bool installed;
+
+	if (installed) {
+		return;
+	}
+	installed = true;
+	signal(SIGSEGV, DebugCrashHandler);
+	signal(SIGABRT, DebugCrashHandler);
+	fprintf(stderr, "BOSWARS_TRACE crash diagnostics installed\n");
+	fflush(stderr);
 }
 #endif
 
@@ -238,6 +275,9 @@ void InitVideoSdl(void)
 {
 	Uint32 flags;
 
+#if !defined(USE_WIN32)
+	InstallCrashDiagnostics();
+#endif
 	if (SDL_WasInit(SDL_INIT_VIDEO) == 0) {
 		if (SDL_Init(
 				SDL_INIT_AUDIO | SDL_INIT_VIDEO |
@@ -248,14 +288,7 @@ void InitVideoSdl(void)
 
 		// Clean up on exit
 
-		atexit(SDL_Quit);
-
-		// If debug is enabled, Stratagus disable SDL Parachute.
-		// So we need gracefully handle segfaults and aborts.
-#if defined(DEBUG) && !defined(USE_WIN32)
-		signal(SIGSEGV, CleanExit);
-		signal(SIGABRT, CleanExit);
-#endif
+		atexit(TraceSdlQuit);
 	}
 
 	// Initialize the display

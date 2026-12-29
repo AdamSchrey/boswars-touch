@@ -470,6 +470,12 @@ static void PrintVersionInfo(void)
 		"Build options: %s\n", CompileOptions.c_str());
 }
 
+static void TraceExit(const char *stage)
+{
+	fprintf(stderr, "BOSWARS_TRACE Exit %s\n", stage);
+	fflush(stderr);
+}
+
 /**
 **  Main1, called from main.
 **
@@ -509,7 +515,9 @@ static int main1(int argc, char **argv)
 	UnitManager.Init(); // Units memory management
 	PreMenuSetup();     // Load everything needed for menus
 
+	TraceExit("before MenuLoop");
 	MenuLoop();
+	TraceExit("after MenuLoop");
 
 	return 0;
 }
@@ -521,19 +529,35 @@ static int main1(int argc, char **argv)
 */
 void Exit(int err)
 {
+	TraceExit("enter");
+	TraceExit("before StopMusic");
 	StopMusic();
+	TraceExit("after StopMusic");
+	TraceExit("before QuitSound");
 	QuitSound();
+	TraceExit("after QuitSound");
+	TraceExit("before NetworkQuit");
 	NetworkQuit();
+	TraceExit("after NetworkQuit");
 
+	TraceExit("before ExitNetwork1");
 	ExitNetwork1();
+	TraceExit("after ExitNetwork1");
 
+	TraceExit("before CleanModules");
 	CleanModules();
+	TraceExit("after CleanModules");
+	TraceExit("before FreeBurningBuildingFrames");
 	FreeBurningBuildingFrames();
+	TraceExit("after FreeBurningBuildingFrames");
 	// FreeGraphics must be called before exit to avoid the static
 	// deinitialization fiasco.
+	TraceExit("before FreeGraphics");
 	FreeGraphics();
+	TraceExit("after FreeGraphics");
 
 #ifdef DEBUG
+	TraceExit("before DEBUG-only cleanup");
 	FreeSounds();
 	FreePlayerColors();
 	FreeButtonStyles();
@@ -546,9 +570,13 @@ void Exit(int err)
 		(SlowFrameCounter * 100) / (FrameCounter ? FrameCounter : 1));
 	lua_settop(Lua, 0);
 	lua_close(Lua);
+	TraceExit("after DEBUG-only cleanup");
 #endif
 
+	TraceExit("before final message");
 	fputs(_("Thanks for playing Bos Wars.\n"), stdout);
+	fflush(stdout);
+	TraceExit("calling exit");
 	exit(err);
 }
 
