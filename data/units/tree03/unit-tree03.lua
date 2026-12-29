@@ -35,7 +35,7 @@ DefineAnimations("animations-tree03", {
     })
 
 DefineUnitType("unit-tree03", {
-    Name = "tree03",
+    Name = _("tree03"),
     Image = {"file", "units/tree03/tree03.png", "size", {128, 128}},
     Offset = {0, -24},
     Shadow = {"file", "units/tree03/tree03_s.png", "size", {128, 128}},

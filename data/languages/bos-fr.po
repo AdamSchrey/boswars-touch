@@ -897,14 +897,11 @@ msgstr ""
 msgid ""
 "The more engineers you have collecting resources, the faster your economy "
 "will grow."
-msgstr ""
-"Plus vous avez d'ingénieurs (engineers) collectant des ressources, plus "
-"votre économie grossiera vite."
+msgstr "Plus vous avez d'ingénieurs collectant des ressources, plus votre économie grossiera vite."
 
 #: scripts/menus/ingame/game.lua:469
 msgid "Use your engineers to repair damaged buildings."
 msgstr "Utilisez vos ingénieurs pour réparer les bâtiments endommagés."
-"Utilisez vos ingénieurs (engineers) pour réparer les bâtiments endommagés."
 
 #: scripts/menus/ingame/game.lua:470
 msgid "Explore your surroundings early in the game."
@@ -913,8 +910,6 @@ msgstr "Explorez les alentours tôt dans la partie."
 #: scripts/menus/ingame/game.lua:473
 msgid "Keep all engineers working. Use ALT-I to find idle engineers."
 msgstr "Gardez tous les ingénieurs au travail. Utilisez ALT-I pour trouver les ingénieurs inactifs."
-"Faites travailler tous vos ingénieurs (engineers). Utilisez ALT-I pour "
-"trouver les ingénieurs inoccupés."
 
 #: scripts/menus/ingame/game.lua:474
 msgid ""
@@ -946,10 +941,7 @@ msgstr ""
 msgid ""
 "You can order an engineer to build one building after the other, if you hold "
 "the SHIFT key, while you place the building."
-msgstr ""
-"Vous pouvez ordonner à un ingénieur (engineer) de construire un bâtiment "
-"après un autre si vous maintenez la touche MAJ lorsque vous placez le "
-"bâtiment."
+msgstr "Vous pouvez ordonner à un ingénieur de construire un bâtiment après un autre si vous maintenez la touche MAJ lorsque vous placez le bâtiment."
 
 #: scripts/menus/ingame/game.lua:480
 msgid ""
@@ -1198,7 +1190,7 @@ msgstr "-- Transmission entrante du Commandement central : --"
 
 #: campaigns/tutorial/level01.sms
 msgid "It appears the entire base was destroyed except for this vault."
-msgstr "Il semble que toute la base ait été détruite, sauf ce vault."
+msgstr "Il semble que toute la base ait été détruite, sauf ce coffre-fort."
 
 #: campaigns/tutorial/level01.sms
 msgid "We need to rebuild this base as quickly as possible before it gets attacked again."
@@ -1416,6 +1408,12 @@ msgstr "Arbre"
 msgid "Tree02"
 msgstr "Arbre 2"
 
+msgid "tree03"
+msgstr "Arbre 3"
+
+msgid "tree04"
+msgstr "Arbre 4"
+
 #: campaigns objective
 msgid "Sabotage the enemy's undefended airbase. Kill all enemy units."
 msgstr "Sabotez la base aérienne ennemie non défendue. Tuez toutes les unités ennemies."
@@ -1626,7 +1624,7 @@ msgstr "Bon travail. Vous récoltez maintenant "
 
 #: campaigns/tutorial/level01.sms
 msgid " and storing it in the vault to use later."
-msgstr " et la stockez dans le coffre pour plus tard."
+msgstr " et la stockez dans le coffre-fort pour plus tard."
 
 #: campaigns ending
 msgid "Looking at the smoking wreckage that once was your most hated enemy's civilisation, you finally, after ten long years, relax a bit. You recall the early years of the war, when your people fought for their very survival amidst the radioactive wreckage of their cities; which are still uninhabitable years later.\nYou can't remember why the war started, and can hardly even remember what the enemy had called themselves now, having known them as simply 'the enemy' for as long as you can recall. Already your people, escaping their nuked out cities, are moving into territory their mortal foes once held.\nYou have proved to the world that, when their very survival is at stake, your nation will win the battle."

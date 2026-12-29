@@ -1312,7 +1312,7 @@ msgid "Medic"
 msgstr "Médico"
 
 msgid "Harvester"
-msgstr "Harvester"
+msgstr "Colhedor"
 
 msgid "Tank"
 msgstr "Tanque"
@@ -1370,6 +1370,12 @@ msgstr "Árvore"
 
 msgid "Tree02"
 msgstr "Árvore 2"
+
+msgid "tree03"
+msgstr "Árvore 3"
+
+msgid "tree04"
+msgstr "Árvore 4"
 
 #: campaigns objective
 msgid "Sabotage the enemy's undefended airbase. Kill all enemy units."

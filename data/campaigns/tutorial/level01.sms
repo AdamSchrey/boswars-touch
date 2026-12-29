@@ -74,9 +74,9 @@ AddTrigger(
     function()
       local function resname()
         if (ThisPlayer.EnergyStored ~= 0) then
-           return "energy"
+           return _("Energy")
         else
-           return "magma"
+           return _("Magma")
         end
      end
       AddMessage(_("Good job. You are now gathering ") .. resname() .. _(" and storing it in the vault to use later."))

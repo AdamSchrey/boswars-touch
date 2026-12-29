@@ -878,7 +878,7 @@ msgstr ""
 
 #: scripts/menus/ingame/game.lua:469
 msgid "Use your engineers to repair damaged buildings."
-msgstr "Nutze deine Engineer, um beschädigte Gebäude zu reparieren."
+msgstr "Nutze deine Ingenieure, um beschädigte Gebäude zu reparieren."
 
 #: scripts/menus/ingame/game.lua:470
 #, fuzzy
@@ -887,7 +887,7 @@ msgstr "Bist Du sicher, dass Du das Spiel neu starten willst?"
 
 #: scripts/menus/ingame/game.lua:473
 msgid "Keep all engineers working. Use ALT-I to find idle engineers."
-msgstr "Lass alle Engineer arbeiten. Nutze ALT-I, um unbeschäftigte Engineer zu finden."
+msgstr "Lass alle Ingenieure arbeiten. Nutze ALT-I, um unbeschäftigte Ingenieure zu finden."
 
 #: scripts/menus/ingame/game.lua:474
 msgid ""
@@ -1167,7 +1167,7 @@ msgstr "Dein neuer Befehl lautet: Baue 2 Kraftwerke und eine Magmapumpe."
 
 #: campaigns/tutorial/level01.sms:59
 msgid "You'll need to gather some resources first. Use your engineer to harvest some energy from the trees or magma from the rocks."
-msgstr "Zuerst musst du einige Ressourcen sammeln. Nutze deinen Engineer, um Energie aus den Bäumen oder Magma aus den Felsen zu gewinnen."
+msgstr "Zuerst musst du einige Ressourcen sammeln. Nutze deinen Ingenieur, um Energie aus den Bäumen oder Magma aus den Felsen zu gewinnen."
 
 #: campaigns/tutorial/level01.sms:60
 msgid "-- End transmission --"
@@ -1215,11 +1215,11 @@ msgstr "Du musst zuerst die Basis finden."
 
 #: campaigns/tutorial/level01.sms:138
 msgid "Start by clicking on your engineer then order it to move to the center of the map."
-msgstr "Beginne damit, auf deinen Engineer zu klicken, und befiehl ihm dann, in die Mitte der Karte zu gehen."
+msgstr "Beginne damit, auf deinen Ingenieur zu klicken, und befiehl ihm dann, in die Mitte der Karte zu gehen."
 
 #: campaigns/tutorial/level01.sms:139
 msgid "Once you have selected the engineer, a green arrow appears in the right-hand panel. Click the arrow and then the place where you want the engineer to go to move it there."
-msgstr "Sobald du den Engineer ausgewählt hast, erscheint ein grüner Pfeil im rechten Panel. Klicke auf den Pfeil und dann auf die Stelle, zu der der Engineer gehen soll, um ihn dorthin zu bewegen."
+msgstr "Sobald du den Ingenieur ausgewählt hast, erscheint ein grüner Pfeil im rechten Panel. Klicke auf den Pfeil und dann auf die Stelle, zu der der Ingenieur gehen soll, um ihn dorthin zu bewegen."
 
 #: campaigns/tutorial/level01.sms:140
 msgid "Use the mini map at the top right to move the camera, or tap the eye icon at the bottom left to center the camera on the selected unit."
@@ -1243,7 +1243,7 @@ msgstr "Dein neuer Befehl lautet: Baue 2 Kraftwerke und eine Magmapumpe."
 
 #: campaigns/tutorial/level01.sms
 msgid "You'll need to gather some resources first. Use your engineer to harvest some energy from the trees or magma from the rocks."
-msgstr "Zuerst musst du einige Ressourcen sammeln. Nutze deinen Engineer, um Energie aus den Bäumen oder Magma aus den Felsen zu gewinnen."
+msgstr "Zuerst musst du einige Ressourcen sammeln. Nutze deinen Ingenieur, um Energie aus den Bäumen oder Magma aus den Felsen zu gewinnen."
 
 #: campaigns/tutorial/level01.sms
 msgid "-- End transmission --"
@@ -1291,11 +1291,11 @@ msgstr "Du musst zuerst die Basis finden."
 
 #: campaigns/tutorial/level01.sms
 msgid "Start by clicking on your engineer then order it to move to the center of the map."
-msgstr "Beginne damit, auf deinen Engineer zu klicken, und befiehl ihm dann, in die Mitte der Karte zu gehen."
+msgstr "Beginne damit, auf deinen Ingenieur zu klicken, und befiehl ihm dann, in die Mitte der Karte zu gehen."
 
 #: campaigns/tutorial/level01.sms
 msgid "Once you have selected the engineer, a green arrow appears in the right-hand panel. Click the arrow and then the place where you want the engineer to go to move it there."
-msgstr "Sobald du den Engineer ausgewählt hast, erscheint ein grüner Pfeil im rechten Panel. Klicke auf den Pfeil und dann auf die Stelle, zu der der Engineer gehen soll, um ihn dorthin zu bewegen."
+msgstr "Sobald du den Ingenieur ausgewählt hast, erscheint ein grüner Pfeil im rechten Panel. Klicke auf den Pfeil und dann auf die Stelle, zu der der Ingenieur gehen soll, um ihn dorthin zu bewegen."
 
 #: campaigns/tutorial/level01.sms
 msgid "Use the mini map at the top right to move the camera, or tap the eye icon at the bottom left to center the camera on the selected unit."
@@ -1448,6 +1448,12 @@ msgstr "Baum"
 
 msgid "Tree02"
 msgstr "Baum 2"
+
+msgid "tree03"
+msgstr "Baum 3"
+
+msgid "tree04"
+msgstr "Baum 4"
 
 #: campaigns objective
 msgid "Sabotage the enemy's undefended airbase. Kill all enemy units."

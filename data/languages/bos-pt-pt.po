@@ -879,8 +879,6 @@ msgstr "Explore todo o mapa no início do jogo."
 #: scripts/menus/ingame/game.lua:473
 msgid "Keep all engineers working. Use ALT-I to find idle engineers."
 msgstr "Mantém todos os engenheiros a trabalhar. Usa ALT-I para encontrar engenheiros inativos."
-"Mantém todos os engenheiros a trabalhar. Utiliza o ALT-I para descobrires "
-"engenheiros sem trabalho."
 
 #: scripts/menus/ingame/game.lua:474
 msgid ""
@@ -1175,7 +1173,7 @@ msgstr "Precisamos de reconstruir esta base o mais rapidamente possível antes q
 
 #: campaigns/tutorial/level01.sms
 msgid "Your new orders are to build 2 power plants and a magma pump."
-msgstr "As suas novas ordens são construir 2 centrais de energia e uma bomba de magma."
+msgstr "As suas novas ordens são construir 2 usinas de energia e uma bomba de magma."
 
 #: campaigns/tutorial/level01.sms
 msgid "You'll need to gather some resources first. Use your engineer to harvest some energy from the trees or magma from the rocks."
@@ -1187,7 +1185,7 @@ msgstr "-- Fim da transmissão --"
 
 #: campaigns/tutorial/level01.sms
 msgid "Build 2 power plants and a magma pump"
-msgstr "Construir 2 centrais de energia e uma bomba de magma"
+msgstr "Construir 2 usinas de energia e uma bomba de magma"
 
 #: campaigns/tutorial/level01.sms
 msgid "The numbers at the top of the screen indicate the rate you are collecting and using each resource, followed by the amount you have in storage."
@@ -1326,7 +1324,7 @@ msgid "Medic"
 msgstr "Médico"
 
 msgid "Harvester"
-msgstr "Harvester"
+msgstr "Colhedor"
 
 msgid "Tank"
 msgstr "Tanque"
@@ -1384,6 +1382,12 @@ msgstr "Árvore"
 
 msgid "Tree02"
 msgstr "Árvore 2"
+
+msgid "tree03"
+msgstr "Árvore 3"
+
+msgid "tree04"
+msgstr "Árvore 4"
 
 #: campaigns objective
 msgid "Sabotage the enemy's undefended airbase. Kill all enemy units."

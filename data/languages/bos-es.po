@@ -909,8 +909,6 @@ msgstr "Explora tus alrededores rápidamente."
 #: scripts/menus/ingame/game.lua:473
 msgid "Keep all engineers working. Use ALT-I to find idle engineers."
 msgstr "Mantén a todos los ingenieros trabajando. Usa ALT-I para encontrar ingenieros inactivos."
-"Mantén todos los trabajadores trabajando. Usa ALT-I para encontrar a los "
-"trabajadores inactivos."
 
 #: scripts/menus/ingame/game.lua:474
 msgid ""
@@ -1212,7 +1210,7 @@ msgstr "-- Transmisión entrante del Comando Central: --"
 
 #: campaigns/tutorial/level01.sms
 msgid "It appears the entire base was destroyed except for this vault."
-msgstr "Parece que toda la base fue destruida excepto este vault."
+msgstr "Parece que toda la base fue destruida excepto esta bóveda."
 
 #: campaigns/tutorial/level01.sms
 msgid "We need to rebuild this base as quickly as possible before it gets attacked again."
@@ -1429,6 +1427,12 @@ msgstr "Árbol"
 
 msgid "Tree02"
 msgstr "Árbol 2"
+
+msgid "tree03"
+msgstr "Árbol 3"
+
+msgid "tree04"
+msgstr "Árbol 4"
 
 #: campaigns objective
 msgid "Sabotage the enemy's undefended airbase. Kill all enemy units."
