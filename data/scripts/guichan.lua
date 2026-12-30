@@ -617,6 +617,7 @@ function RunResultsMenu(map)
                  function() menu:stop() end)
 
   menu:run()
+  StopMusic()
 end
 
 function RunMap(map, objectives, fow, revealmap)
