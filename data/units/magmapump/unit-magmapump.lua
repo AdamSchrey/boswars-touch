@@ -133,5 +133,5 @@ DefineAllow("unit-magmapump", AllowAll)
 DefineButton({
     Pos = 2, Level = 1, Icon = "icon-magmapump_b", Action = "build",
     Value = "unit-magmapump", Hint = "BUILD ~!MAGMA PUMP",
-    ForUnit = {"unit-engineer"}})
+    ForUnit = {"unit-engineer", "unit-lahen"}})
 

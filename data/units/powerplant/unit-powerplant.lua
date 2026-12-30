@@ -126,6 +126,6 @@ DefineAllow("unit-powerplant", AllowAll)
 DefineButton({
     Pos = 6, Level = 1, Icon = "icon-powerplant_b", Action = "build",
     Value = "unit-powerplant", Hint = "BUILD ~!POWER PLANT",
-    ForUnit = {"unit-engineer"}})
+    ForUnit = {"unit-engineer", "unit-lahen"}})
 
 

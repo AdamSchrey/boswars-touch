@@ -140,7 +140,7 @@ DefineAllow("unit-gturret", AllowAll)
 DefineButton({
     Pos = 1, Level = 3, Icon = "icon-gturret_b", Action = "build",
     Value = "unit-gturret", Hint = "BUILD ~!GUN TURRET",
-    ForUnit = {"unit-engineer"}})
+    ForUnit = {"unit-engineer", "unit-lahen"}})
 -- DefineButton for the 'stop' and 'attack' actions are defined in buttons.lua.
 
 
