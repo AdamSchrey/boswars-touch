@@ -284,6 +284,9 @@ void SaveUnit(const CUnit *unit, CFile *file)
 	}
 
 	file->printf("\"player\", %d,\n  ", unit->Player->Index);
+	if (unit->SpecialVaultSprite) {
+		file->printf("\"special-vault-color\", %d,\n  ", unit->SpecialVaultColor);
+	}
 
 	if (unit->Next) {
 		file->printf("\"next\", %d, ", UnitNumber(unit->Next));

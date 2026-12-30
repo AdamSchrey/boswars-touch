@@ -1950,6 +1950,7 @@ void LetUnitDie(CUnit *unit)
 
 	type = unit->Type;
 	unit->SpecialVaultSprite = NULL;
+	unit->SpecialVaultColor = -1;
 
 	// removed units,  just remove.
 	if (unit->Removed) {

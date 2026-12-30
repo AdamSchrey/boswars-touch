@@ -413,6 +413,8 @@ static int CclUnit(lua_State *l)
 			unit->Seen.Type = seentype;
 			unit->Removed = 0;
 			Assert(unit->Slot == slot);
+		} else if (!strcmp(value, "special-vault-color")) {
+			unit->SpecialVaultColor = LuaToNumber(l, j + 1);
 		} else if (!strcmp(value, "next")) {
 			unit->Next = UnitSlots[(int)LuaToNumber(l, j + 1)];
 		} else if (!strcmp(value, "current-sight-range")) {

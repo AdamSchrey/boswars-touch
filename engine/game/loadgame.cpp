@@ -155,6 +155,7 @@ void LoadModules(void)
 	}
 
 	SetPlayersPalette();
+	RestoreSpecialStartingVaults();
 	UI.Minimap.Create();
 
 	SetDefaultTextColors(UI.NormalFontColor, UI.ReverseFontColor);

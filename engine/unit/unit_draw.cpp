@@ -300,17 +300,37 @@ static bool IsSpecialVaultCampaignExcluded(const char *campaign)
 		path.find("/" + marker) != std::string::npos;
 }
 
+static void FreeSpecialStartingVaultSprites(void)
+{
+	for (int i = 0; i < PlayerMax; ++i) {
+		CGraphic::Free(SpecialVaultSprites[i]);
+		SpecialVaultSprites[i] = NULL;
+	}
+}
+
+static void LoadSpecialStartingVaultSprite(int player, const CUnitType *vaultType)
+{
+	std::string file = "units/vault/special/vault_" +
+		PlayerColorNames[player] + ".png";
+	char path[PATH_MAX];
+	LibraryFileName(file.c_str(), path, sizeof(path));
+	CFile image;
+	if (image.open(path, CL_OPEN_READ) != -1) {
+		image.close();
+		SpecialVaultSprites[player] = CGraphic::New(file, vaultType->Width, vaultType->Height);
+		SpecialVaultSprites[player]->Load();
+	}
+}
+
 void CleanSpecialStartingVaults(void)
 {
 	for (int i = 0; i < NumUnits; ++i) {
 		if (Units[i]) {
 			Units[i]->SpecialVaultSprite = NULL;
+			Units[i]->SpecialVaultColor = -1;
 		}
 	}
-	for (int i = 0; i < PlayerMax; ++i) {
-		CGraphic::Free(SpecialVaultSprites[i]);
-		SpecialVaultSprites[i] = NULL;
-	}
+	FreeSpecialStartingVaultSprites();
 }
 
 void InitSpecialStartingVaults(void)
@@ -336,18 +356,41 @@ void InitSpecialStartingVaults(void)
 		int player = unit->Player->Index;
 		if (!checked[player]) {
 			checked[player] = true;
-			std::string file = "units/vault/special/vault_" +
-				PlayerColorNames[player] + ".png";
-			char path[PATH_MAX];
-			LibraryFileName(file.c_str(), path, sizeof(path));
-			CFile image;
-			if (image.open(path, CL_OPEN_READ) != -1) {
-				image.close();
-				SpecialVaultSprites[player] = CGraphic::New(file, vaultType->Width, vaultType->Height);
-				SpecialVaultSprites[player]->Load();
-			}
+			LoadSpecialStartingVaultSprite(player, vaultType);
 		}
 		unit->SpecialVaultSprite = SpecialVaultSprites[player];
+		unit->SpecialVaultColor = unit->SpecialVaultSprite ? player : -1;
+	}
+}
+
+void RestoreSpecialStartingVaults(void)
+{
+	FreeSpecialStartingVaultSprites();
+	CUnitType *vaultType = UnitTypeByIdent("unit-vault");
+	const bool enabled = !IsNetworkGame() &&
+		!IsSpecialVaultCampaignExcluded("tutorial") &&
+		!IsSpecialVaultCampaignExcluded("conquest") && vaultType;
+	bool checked[PlayerMax] = {};
+
+	for (int i = 0; i < NumUnits; ++i) {
+		CUnit *unit = Units[i];
+		if (!unit) {
+			continue;
+		}
+		unit->SpecialVaultSprite = NULL;
+		int player = unit->SpecialVaultColor;
+		if (!enabled || unit->Type != vaultType || player < 0 || player >= PlayerMax) {
+			unit->SpecialVaultColor = -1;
+			continue;
+		}
+		if (!checked[player]) {
+			checked[player] = true;
+			LoadSpecialStartingVaultSprite(player, vaultType);
+		}
+		unit->SpecialVaultSprite = SpecialVaultSprites[player];
+		if (!unit->SpecialVaultSprite) {
+			unit->SpecialVaultColor = -1;
+		}
 	}
 }
 
