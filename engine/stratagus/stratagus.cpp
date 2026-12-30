@@ -420,7 +420,9 @@ void StartMap(const std::string &filename, bool clean)
 void StartSavedGame(const std::string &filename)
 {
 	std::string path;
+	std::string nc, rc;
 
+	GetDefaultTextColors(nc, rc);
 	SaveGameLoading = true;
 	CleanPlayers();
 	ExpandPath(path, filename);
@@ -428,6 +430,7 @@ void StartSavedGame(const std::string &filename)
 
 	// the filename argument of StartMap is unused with saved games
 	StartMap("", false);
+	SetDefaultTextColors(nc, rc);
 }
 
 void StartReplay(const std::string &filename, bool reveal)
