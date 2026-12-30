@@ -691,6 +691,7 @@ void CreateGame(const std::string &filename, CMap *map)
 	InitConstructions();
 	LoadConstructions();
 	LoadUnitTypes();
+	InitSpecialStartingVaults();
 	LoadDecorations();
 
 	InitSelections();

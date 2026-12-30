@@ -2648,6 +2648,8 @@ void CleanUnits(void)
 {
 	CUnit **table;
 
+	CleanSpecialStartingVaults();
+
 	//
 	//  Free memory for all units in unit table.
 	//
