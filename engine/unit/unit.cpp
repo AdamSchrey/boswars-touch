@@ -1949,6 +1949,7 @@ void LetUnitDie(CUnit *unit)
 	unit->Anim.Unbreakable = 0;
 
 	type = unit->Type;
+	unit->SpecialVaultSprite = NULL;
 
 	// removed units,  just remove.
 	if (unit->Removed) {
