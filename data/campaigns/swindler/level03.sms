@@ -1063,7 +1063,7 @@ patch("gosh-10", 124, 120)
 patch("gosh-10", 124, 124)
 
 -- place units
-CreateUnit("unit-engineer", 0, {0, 4})
+LahenSlot = CreateUnit("unit-lahen", 0, {0, 4})
 CreateUnit("unit-engineer", 1, {0, 5})
 CreateUnit("unit-engineer", 2, {0, 6})
 CreateUnit("unit-engineer", 3, {0, 7})
@@ -1195,5 +1195,11 @@ CreateUnit("unit-tree", PlayerNumNeutral, {120, 61})
 CreateUnit("unit-tree02", PlayerNumNeutral, {122, 63})
 CreateUnit("unit-tree03", PlayerNumNeutral, {123, 58})
 CreateUnit("unit-tree04", PlayerNumNeutral, {125, 60})
+
+AddTrigger(
+    function() return GetUnitIdent(LahenSlot) ~= "unit-lahen" or
+        GetUnitVariable(LahenSlot, "HitPoints") <= 0 end,
+    function() return StopGame(GameDefeat) end)
+SinglePlayerTriggers()
 
 

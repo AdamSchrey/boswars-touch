@@ -626,7 +626,7 @@ CreateUnit("unit-rock-6", PlayerNumNeutral, {212, 9})
 CreateUnit("unit-rock-6", PlayerNumNeutral, {204, 14})
 CreateUnit("unit-cam", 0, {43, 11})
 CreateUnit("unit-weakhotspot", PlayerNumNeutral, {12, 32})
-CreateUnit("unit-assault", 0, {9, 7})
+LahenSlot = CreateUnit("unit-lahen", 0, {9, 7})
 CreateUnit("unit-gturret", 1, {42, 4})
 CreateUnit("unit-gturret", 1, {32, 23})
 CreateUnit("unit-gturret", 1, {50, 53})
@@ -713,12 +713,13 @@ CreateUnit("unit-magmapump", 1, {20, 28})
 
 
 AddTrigger(
-   function() return GetNumUnitsAt(ThisPlayer.Index, "unit-assault", 
-                                   {248, 13}, {253, 17}) > 0 end,
-   function() return StopGame(GameVictory) end)
+    function() return GetUnitIdent(LahenSlot) ~= "unit-lahen" or
+        GetUnitVariable(LahenSlot, "HitPoints") <= 0 end,
+    function() return StopGame(GameDefeat) end)
 
 AddTrigger(
-    function() return ThisPlayer.TotalNumUnits == 1 end,
-    function() return StopGame(GameDefeat) end)
+   function() return GetNumUnitsAt(ThisPlayer.Index, "unit-lahen",
+                                   {248, 13}, {253, 17}) > 0 end,
+   function() return StopGame(GameVictory) end)
   
 

@@ -369,7 +369,7 @@ patch("gosh-06", 108, 0)
 
 
 -- place units
-CreateUnit("unit-assault", 0, {23, 11})
+LahenSlot = CreateUnit("unit-lahen", 0, {23, 11})
 CreateUnit("unit-hotspot", PlayerNumNeutral, {0, 8})
 CreateUnit("unit-hotspot", PlayerNumNeutral, {0, 22})
 CreateUnit("unit-weakhotspot", PlayerNumNeutral, {0, 10})
@@ -784,5 +784,11 @@ CreateUnit("unit-magmapump", 1, {147, 27})
 CreateUnit("unit-magmapump", 0, {0, 8})
 CreateUnit("unit-magmapump", 0, {0, 20})
 CreateUnit("unit-magmapump", 0, {0, 22})
+
+AddTrigger(
+    function() return GetUnitIdent(LahenSlot) ~= "unit-lahen" or
+        GetUnitVariable(LahenSlot, "HitPoints") <= 0 end,
+    function() return StopGame(GameDefeat) end)
+SinglePlayerTriggers()
 
 

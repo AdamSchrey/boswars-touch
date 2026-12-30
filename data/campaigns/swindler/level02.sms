@@ -314,8 +314,8 @@ CreateUnit("unit-tree04", PlayerNumNeutral, {42, 29})
 CreateUnit("unit-tree04", PlayerNumNeutral, {42, 28})
 CreateUnit("unit-tree04", PlayerNumNeutral, {42, 27})
 CreateUnit("unit-tree04", PlayerNumNeutral, {46, 25})
-CreateUnit("unit-assault", 0, {0, 2})
-CreateUnit("unit-engineer", 2, {13, 0})
+LahenSlot = CreateUnit("unit-lahen", 0, {0, 2})
+CreateUnit("unit-assault", 2, {13, 0})
 CreateUnit("unit-tree04", PlayerNumNeutral, {35, 28})
 CreateUnit("unit-tree04", PlayerNumNeutral, {35, 30})
 CreateUnit("unit-tree03", PlayerNumNeutral, {34, 30})
@@ -380,3 +380,9 @@ CreateUnit("unit-tree04", PlayerNumNeutral, {36, 16})
 CreateUnit("unit-tree04", PlayerNumNeutral, {38, 16})
 CreateUnit("unit-magmapump", 2, {18, 0})
 CreateUnit("unit-magmapump", 1, {40, 24})
+
+AddTrigger(
+    function() return GetUnitIdent(LahenSlot) ~= "unit-lahen" or
+        GetUnitVariable(LahenSlot, "HitPoints") <= 0 end,
+    function() return StopGame(GameDefeat) end)
+SinglePlayerTriggers()

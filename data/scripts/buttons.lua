@@ -53,7 +53,7 @@ DefineButton({
 DefineButton({
 	Pos = 1, Level = 0, Icon = "icon-move",
 	Action = "move", Hint = "~!MOVE",
-	ForUnit = {"unit-engineer", "unit-harvester", "unit-assault",
+	ForUnit = {"unit-engineer", "unit-lahen", "unit-harvester", "unit-assault",
              "unit-grenadier", "unit-bazoo", "unit-medic",
              "unit-apcs", "unit-buggy",
              "elites-group"}})
@@ -61,7 +61,7 @@ DefineButton({
 DefineButton({
 	Pos = 2, Level = 0, Icon = "icon-stop",
 	Action = "stop", Hint = "~!STOP",
-	ForUnit = {"unit-engineer", "unit-harvester", "unit-assault",
+	ForUnit = {"unit-engineer", "unit-lahen", "unit-harvester", "unit-assault",
              "unit-grenadier", "unit-bazoo", "unit-medic",
              "unit-apcs", "unit-buggy",
              "unit-gturret", "unit-cannon",
@@ -79,7 +79,7 @@ DefineButton({
 	Pos = 4, Level = 0, Icon = "icon-patrol",
 	Action = "patrol", Hint = "~!PATROL",
 	ForUnit = {"unit-assault", "unit-grenadier", "unit-bazoo",
-             "unit-apcs", "unit-buggy", "unit-engineer",
+             "unit-apcs", "unit-buggy", "unit-engineer", "unit-lahen",
              "elites-group",}})
 
 DefineButton({
@@ -94,12 +94,12 @@ DefineButton({
 DefineButton({
 	Pos = 6, Level = 0, Icon = "icon-repair",
 	Action = "repair", Hint = "~!REPAIR BUILDINGS/VEHICLES",
-	ForUnit = {"unit-engineer"}})
+	ForUnit = {"unit-engineer", "unit-lahen"}})
 
 DefineButton({
 	Pos = 5, Level = 0, Icon = "icon-harvest",
 	Action = "harvest", Hint = "~!HARVEST RESOURCE",
-	ForUnit = {"unit-engineer"}})
+	ForUnit = {"unit-engineer", "unit-lahen"}})
 
 -- TODO !!!!!
 DefineButton({
@@ -112,39 +112,39 @@ DefineButton({
 DefineButton({
 	Pos = 7, Level = 0, Icon = "icon-build-lvl1", Action = "button",
 	Value = 1, Hint = "BUILD ~!BASIC STRUCTURES",
-	ForUnit = {"unit-engineer"}})
+	ForUnit = {"unit-engineer", "unit-lahen"}})
 
 DefineButton({
 	Pos = 8, Level = 0, Icon = "icon-build-lvl2", Action = "button",
 	Value = 2, Hint = "BUILD ~!UNIT STRUCTURES",
-	ForUnit = {"unit-engineer"}})
+	ForUnit = {"unit-engineer", "unit-lahen"}})
 
 DefineButton({
 	Pos = 9, Level = 0, Icon = "icon-build-lvl3", Action = "button",
 	Value = 3, Hint = "BUILD ~!DEFENSIVE STRUCTURES",
-	ForUnit = {"unit-engineer"}})
+	ForUnit = {"unit-engineer", "unit-lahen"}})
 
 -- simple buildings elites -----------------------------------------------------
 
 DefineButton({
         Pos = 1, Level = 1, Icon = "icon-vault", Action = "build",
         Value = "unit-vault", Hint = "BUILD ~!VAULT",
-        ForUnit = {"unit-engineer"}})
+        ForUnit = {"unit-engineer", "unit-lahen"}})
 
 DefineButton({
 	Pos = 9, Level = 1, Icon = "icon-cancel", Action = "button",
 	Value = 0, Hint = "~<ESC~> CANCEL",
-	ForUnit = {"unit-engineer"}})
+	ForUnit = {"unit-engineer", "unit-lahen"}})
 
 DefineButton({
 	Pos = 9, Level = 2, Icon = "icon-cancel", Action = "button",
 	Value = 0, Hint = "~<ESC~> CANCEL",
-	ForUnit = {"unit-engineer"}})
+	ForUnit = {"unit-engineer", "unit-lahen"}})
 
 DefineButton({
 	Pos = 9, Level = 3, Icon = "icon-cancel", Action = "button",
 	Value = 0, Hint = "~<ESC~> CANCEL",
-	ForUnit = {"unit-engineer"}})
+	ForUnit = {"unit-engineer", "unit-lahen"}})
 
 -- buildings commands ---------------------------------------------------------
 
