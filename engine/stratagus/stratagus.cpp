@@ -348,6 +348,14 @@ void CleanGame(void)
 	CleanSelections();
 	CleanGroups();
 	CleanMissiles();
+	// Stop tracking units in the viewports.  The tracked unit pointers
+	// refer to units of the game being cleaned up; keeping them would
+	// leave dangling pointers that re-center the viewport on freed
+	// memory in the next game.
+	for (CViewport *vp = UI.Viewports;
+			vp < UI.Viewports + UI.NumViewports; ++vp) {
+		vp->Unit = NULL;
+	}
 	Map.Clean();
 	CleanReplayLog();
 	FreeVisionTable();
@@ -377,6 +385,9 @@ void StartMap(const std::string &filename, bool clean)
 	container->setDimension(gcn::Rectangle(0, 0, Video.Width, Video.Height));
 	container->setOpaque(false);
 	Gui->setTop(container);
+
+	// Touch overlay: camera move buttons and a chat toggle button.
+	CreateIngameTouchOverlay(container);
 
 	NetConnectRunning = 0;
 	InterfaceState = IfaceStateNormal;
@@ -409,7 +420,9 @@ void StartMap(const std::string &filename, bool clean)
 void StartSavedGame(const std::string &filename)
 {
 	std::string path;
+	std::string nc, rc;
 
+	GetDefaultTextColors(nc, rc);
 	SaveGameLoading = true;
 	CleanPlayers();
 	ExpandPath(path, filename);
@@ -417,6 +430,7 @@ void StartSavedGame(const std::string &filename)
 
 	// the filename argument of StartMap is unused with saved games
 	StartMap("", false);
+	SetDefaultTextColors(nc, rc);
 }
 
 void StartReplay(const std::string &filename, bool reveal)
@@ -459,6 +473,12 @@ static void PrintVersionInfo(void)
 		"Build options: %s\n", CompileOptions.c_str());
 }
 
+static void TraceExit(const char *stage)
+{
+	fprintf(stderr, "BOSWARS_TRACE Exit %s\n", stage);
+	fflush(stderr);
+}
+
 /**
 **  Main1, called from main.
 **
@@ -498,7 +518,9 @@ static int main1(int argc, char **argv)
 	UnitManager.Init(); // Units memory management
 	PreMenuSetup();     // Load everything needed for menus
 
+	TraceExit("before MenuLoop");
 	MenuLoop();
+	TraceExit("after MenuLoop");
 
 	return 0;
 }
@@ -510,19 +532,35 @@ static int main1(int argc, char **argv)
 */
 void Exit(int err)
 {
+	TraceExit("enter");
+	TraceExit("before StopMusic");
 	StopMusic();
+	TraceExit("after StopMusic");
+	TraceExit("before QuitSound");
 	QuitSound();
+	TraceExit("after QuitSound");
+	TraceExit("before NetworkQuit");
 	NetworkQuit();
+	TraceExit("after NetworkQuit");
 
+	TraceExit("before ExitNetwork1");
 	ExitNetwork1();
+	TraceExit("after ExitNetwork1");
 
+	TraceExit("before CleanModules");
 	CleanModules();
+	TraceExit("after CleanModules");
+	TraceExit("before FreeBurningBuildingFrames");
 	FreeBurningBuildingFrames();
+	TraceExit("after FreeBurningBuildingFrames");
 	// FreeGraphics must be called before exit to avoid the static
 	// deinitialization fiasco.
+	TraceExit("before FreeGraphics");
 	FreeGraphics();
+	TraceExit("after FreeGraphics");
 
 #ifdef DEBUG
+	TraceExit("before DEBUG-only cleanup");
 	FreeSounds();
 	FreePlayerColors();
 	FreeButtonStyles();
@@ -535,9 +573,13 @@ void Exit(int err)
 		(SlowFrameCounter * 100) / (FrameCounter ? FrameCounter : 1));
 	lua_settop(Lua, 0);
 	lua_close(Lua);
+	TraceExit("after DEBUG-only cleanup");
 #endif
 
+	TraceExit("before final message");
 	fputs(_("Thanks for playing Bos Wars.\n"), stdout);
+	fflush(stdout);
+	TraceExit("calling exit");
 	exit(err);
 }
 

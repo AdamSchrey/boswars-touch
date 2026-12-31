@@ -38,6 +38,7 @@
 #include "netconnect.h"
 #include "editor.h"
 #include "script.h"
+#include "sound.h"
 
 
 // Guichan stuff we need
@@ -1505,6 +1506,7 @@ int MenuScreen::run(bool loop)
 		while (runLoop) {
 			UpdateDisplay();
 			RealizeVideoMemory();
+			CheckMusicFinished();
 			WaitEventsOneFrame();
 		}
 		SetCallbacks(old_callbacks);

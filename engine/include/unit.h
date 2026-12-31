@@ -340,6 +340,7 @@ class CUnitType;
 class CPlayer;
 class SpellType;
 class CUnitColors;
+class CGraphic;
 class CConstructionFrame;
 class CVariable;
 class CBuildRestrictionOnTop;
@@ -490,6 +491,8 @@ public:
 		Player = NULL;
 		CurrentSightRange = 0;
 		Colors = NULL;
+		SpecialVaultSprite = NULL;
+		SpecialVaultColor = -1;
 		IX = 0;
 		IY = 0;
 		Frame = 0;
@@ -553,6 +556,8 @@ public:
 
 // DISPLAY:
 	CUnitColors *Colors;    /// Player colors
+	CGraphic *SpecialVaultSprite;
+	int SpecialVaultColor;
 	signed char IX;         /// X image displacement to map position
 	signed char IY;         /// Y image displacement to map position
 	int         Frame;      /// Image frame: <0 is mirrored
@@ -833,6 +838,8 @@ extern CUnit *FindIdleWorker(const CPlayer *player);
 
 	/// @todo more docu
 extern CUnit *UnitOnScreen(int x, int y);
+	/// Find a harvestable resource whose sprite covers the map pixel (x, y)
+extern CUnit *HarvestableUnitOnScreen(int x, int y);
 	/// Check if a unit should be removed from UnitsConsumingResources
 extern void UnitRemoveConsumingResources(CUnit *unit);
 
@@ -888,6 +895,9 @@ extern void DecorationCclRegister(void);
 extern void LoadDecorations(void);
 	/// Clean the decorations (health,charge) of units
 extern void CleanDecorations(void);
+extern void InitSpecialStartingVaults(void);
+extern void RestoreSpecialStartingVaults(void);
+extern void CleanSpecialStartingVaults(void);
 
 	/// Draw unit's shadow
 extern void DrawShadow(const CUnit *unit, const CUnitType *type,

@@ -4,6 +4,9 @@ int GetNumOpponents(int player);
 $int GetTimer();
 int GetTimer();
 
+$unsigned long GetTicks(void);
+unsigned long GetTicks(void);
+
 $void ActionVictory();
 void ActionVictory();
 $void ActionDefeat();

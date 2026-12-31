@@ -46,6 +46,8 @@
 #include "font.h"
 #include "ui.h"
 #include "script.h"
+#include "network.h"
+#include "iolib.h"
 
 
 /**
@@ -76,6 +78,7 @@ public:
 };
 
 static DecoSpriteType DecoSprite; /// All sprite's infos.
+static CGraphic *SpecialVaultSprites[PlayerMax];
 
 unsigned long ShowOrdersCount;    /// Show orders for some time
 
@@ -281,6 +284,114 @@ void CleanDecorations(void)
 
 	DecoSprite.Name.clear();
 	DecoSprite.SpriteArray.clear();
+}
+
+static bool IsSpecialVaultCampaignExcluded(const char *campaign)
+{
+	std::string path = CurrentMapPath;
+	std::string marker = std::string("campaigns/") + campaign + "/";
+
+	for (size_t i = 0; i < path.size(); ++i) {
+		if (path[i] == '\\') {
+			path[i] = '/';
+		}
+	}
+	return path.compare(0, marker.size(), marker) == 0 ||
+		path.find("/" + marker) != std::string::npos;
+}
+
+static void FreeSpecialStartingVaultSprites(void)
+{
+	for (int i = 0; i < PlayerMax; ++i) {
+		CGraphic::Free(SpecialVaultSprites[i]);
+		SpecialVaultSprites[i] = NULL;
+	}
+}
+
+static void LoadSpecialStartingVaultSprite(int player, const CUnitType *vaultType)
+{
+	std::string file = "units/vault/special/vault_" +
+		PlayerColorNames[player] + ".png";
+	char path[PATH_MAX];
+	LibraryFileName(file.c_str(), path, sizeof(path));
+	CFile image;
+	if (image.open(path, CL_OPEN_READ) != -1) {
+		image.close();
+		SpecialVaultSprites[player] = CGraphic::New(file, vaultType->Width, vaultType->Height);
+		SpecialVaultSprites[player]->Load();
+	}
+}
+
+void CleanSpecialStartingVaults(void)
+{
+	for (int i = 0; i < NumUnits; ++i) {
+		if (Units[i]) {
+			Units[i]->SpecialVaultSprite = NULL;
+			Units[i]->SpecialVaultColor = -1;
+		}
+	}
+	FreeSpecialStartingVaultSprites();
+}
+
+void InitSpecialStartingVaults(void)
+{
+	CleanSpecialStartingVaults();
+	if (IsNetworkGame() || IsSpecialVaultCampaignExcluded("tutorial") ||
+			IsSpecialVaultCampaignExcluded("conquest")) {
+		return;
+	}
+
+	CUnitType *vaultType = UnitTypeByIdent("unit-vault");
+	if (!vaultType) {
+		return;
+	}
+
+	bool checked[PlayerMax] = {};
+	for (int i = 0; i < NumUnits; ++i) {
+		CUnit *unit = Units[i];
+		if (!unit || unit->Type != vaultType) {
+			continue;
+		}
+
+		int player = unit->Player->Index;
+		if (!checked[player]) {
+			checked[player] = true;
+			LoadSpecialStartingVaultSprite(player, vaultType);
+		}
+		unit->SpecialVaultSprite = SpecialVaultSprites[player];
+		unit->SpecialVaultColor = unit->SpecialVaultSprite ? player : -1;
+	}
+}
+
+void RestoreSpecialStartingVaults(void)
+{
+	FreeSpecialStartingVaultSprites();
+	CUnitType *vaultType = UnitTypeByIdent("unit-vault");
+	const bool enabled = !IsNetworkGame() &&
+		!IsSpecialVaultCampaignExcluded("tutorial") &&
+		!IsSpecialVaultCampaignExcluded("conquest") && vaultType;
+	bool checked[PlayerMax] = {};
+
+	for (int i = 0; i < NumUnits; ++i) {
+		CUnit *unit = Units[i];
+		if (!unit) {
+			continue;
+		}
+		unit->SpecialVaultSprite = NULL;
+		int player = unit->SpecialVaultColor;
+		if (!enabled || unit->Type != vaultType || player < 0 || player >= PlayerMax) {
+			unit->SpecialVaultColor = -1;
+			continue;
+		}
+		if (!checked[player]) {
+			checked[player] = true;
+			LoadSpecialStartingVaultSprite(player, vaultType);
+		}
+		unit->SpecialVaultSprite = SpecialVaultSprites[player];
+		if (!unit->SpecialVaultSprite) {
+			unit->SpecialVaultColor = -1;
+		}
+	}
 }
 
 /**
@@ -776,6 +887,7 @@ void CUnit::Draw() const
 	int frame;
 	int state;
 	int constructed;
+	bool specialVault;
 	CConstructionFrame *cframe;
 	CUnitType *type;
 
@@ -813,6 +925,7 @@ void CUnit::Draw() const
 		cframe = this->Seen.CFrame;
 	}
 
+	specialVault = this->SpecialVaultSprite && type == this->Type;
 	if (!this->IsVisible(ThisPlayer) && frame == UnitNotSeen) {
 		DebugPrint("FIXME: Something is wrong, unit %d not seen but drawn time %lu?.\n" _C_
 			this->Slot _C_ GameCycle);
@@ -820,10 +933,12 @@ void CUnit::Draw() const
 	}
 
 
-	if (state == 1 && constructed) {
-		DrawConstructionShadow(this, cframe, frame, x, y);
-	} else {
-		DrawShadow(this, NULL, frame, x, y);
+	if (!specialVault) {
+		if (state == 1 && constructed) {
+			DrawConstructionShadow(this, cframe, frame, x, y);
+		} else {
+			DrawShadow(this, NULL, frame, x, y);
+		}
 	}
 
 	//
@@ -835,7 +950,11 @@ void CUnit::Draw() const
 	// Now draw!
 	// Buildings under construction/upgrade/ready.
 	//
-	if (state == 1) {
+	if (specialVault) {
+		int spriteX = x - (type->Width - type->TileWidth * TileSizeX) / 2 + type->OffsetX;
+		int spriteY = y - (type->Height - type->TileHeight * TileSizeY) / 2 + type->OffsetY;
+		this->SpecialVaultSprite->DrawFrameClip(0, spriteX, spriteY);
+	} else if (state == 1) {
 		if (constructed) {
 			DrawConstruction(this, cframe, type, frame,
 				x + (type->TileWidth * TileSizeX) / 2,

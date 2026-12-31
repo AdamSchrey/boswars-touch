@@ -1949,6 +1949,8 @@ void LetUnitDie(CUnit *unit)
 	unit->Anim.Unbreakable = 0;
 
 	type = unit->Type;
+	unit->SpecialVaultSprite = NULL;
+	unit->SpecialVaultColor = -1;
 
 	// removed units,  just remove.
 	if (unit->Removed) {
@@ -2647,6 +2649,8 @@ void InitUnits(void)
 void CleanUnits(void)
 {
 	CUnit **table;
+
+	CleanSpecialStartingVaults();
 
 	//
 	//  Free memory for all units in unit table.

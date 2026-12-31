@@ -59,7 +59,11 @@ struct CGraphicsModule {
 		GraphicsState = ModuleOK;
 	}
 	~CGraphicsModule() {
+		fprintf(stderr, "BOSWARS_TRACE CGraphicsModule destructor enter\n");
+		fflush(stderr);
 		GraphicsState = ModuleDeinitialized;
+		fprintf(stderr, "BOSWARS_TRACE CGraphicsModule destructor leave\n");
+		fflush(stderr);
 	}
 	static void AssertOK() {
 #ifdef DEBUG
@@ -82,6 +86,7 @@ struct CGraphicsModule {
 };
 
 static CGraphicsModule GraphicsModule;
+static bool GraphicsTrace;
 
 
 /**
@@ -597,13 +602,29 @@ static void FreeSurface(SDL_Surface **surface)
 
 	unsigned char *pixels = NULL;
 
+	if (GraphicsTrace) {
+		fprintf(stderr, "BOSWARS_TRACE FreeSurface enter %p\n", (void *)*surface);
+		fflush(stderr);
+	}
 	if ((*surface)->flags & SDL_PREALLOC) {
 		pixels = (unsigned char *)(*surface)->pixels;
 	}
 
+	if (GraphicsTrace) {
+		fprintf(stderr, "BOSWARS_TRACE FreeSurface before SDL_FreeSurface\n");
+		fflush(stderr);
+	}
 	SDL_FreeSurface(*surface);
+	if (GraphicsTrace) {
+		fprintf(stderr, "BOSWARS_TRACE FreeSurface after SDL_FreeSurface\n");
+		fflush(stderr);
+	}
 	delete[] pixels;
 	*surface = NULL;
+	if (GraphicsTrace) {
+		fprintf(stderr, "BOSWARS_TRACE FreeSurface leave\n");
+		fflush(stderr);
+	}
 }
 
 /**
@@ -617,9 +638,17 @@ void CGraphic::Free(CGraphic *g)
 		return;
 	}
 
+	if (GraphicsTrace) {
+		fprintf(stderr, "BOSWARS_TRACE CGraphic::Free enter %p\n", (void *)g);
+		fflush(stderr);
+	}
 	Assert(g->Refs);
 
 	--g->Refs;
+	if (GraphicsTrace) {
+		fprintf(stderr, "BOSWARS_TRACE CGraphic::Free refs %u\n", (unsigned)g->Refs);
+		fflush(stderr);
+	}
 	if (!g->Refs) {
 		FreeSurface(&g->Surface);
 		FreeSurface(&g->SurfaceFlip);
@@ -629,7 +658,15 @@ void CGraphic::Free(CGraphic *g)
 				GraphicHash.erase(g->HashFile);
 			}
 		}
+		if (GraphicsTrace) {
+			fprintf(stderr, "BOSWARS_TRACE CGraphic::Free before delete %p\n", (void *)g);
+			fflush(stderr);
+		}
 		delete g;
+		if (GraphicsTrace) {
+			fprintf(stderr, "BOSWARS_TRACE CGraphic::Free after delete\n");
+			fflush(stderr);
+		}
 	}
 }
 
@@ -874,21 +911,28 @@ void CGraphic::MakeShadow()
 
 	SDL_SetPaletteColors(Surface->format->palette, colors, 0, 256);
 	SDL_SetSurfaceAlphaMod(Surface, 128);
+	SDL_SetSurfaceBlendMode(Surface, SDL_BLENDMODE_BLEND);
 
 	if (SurfaceFlip) {
 		SDL_SetPaletteColors(SurfaceFlip->format->palette, colors, 0, 256);
 		SDL_SetSurfaceAlphaMod(SurfaceFlip, 128);
+		SDL_SetSurfaceBlendMode(SurfaceFlip, SDL_BLENDMODE_BLEND);
 	}
 }
 
 void FreeGraphics()
 {
+	GraphicsTrace = true;
+	fprintf(stderr, "BOSWARS_TRACE FreeGraphics enter\n");
+	fflush(stderr);
 	CGraphicsModule::AssertOK();
 	std::map<std::string, CGraphic *>::iterator i;
 	while (!GraphicHash.empty()) {
 		i = GraphicHash.begin();
 		CGraphic::Free((*i).second);
 	}
+	fprintf(stderr, "BOSWARS_TRACE FreeGraphics leave\n");
+	fflush(stderr);
 }
 
 //@}

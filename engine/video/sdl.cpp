@@ -30,8 +30,9 @@
 
 #include "stratagus.h"
 
-#ifdef DEBUG
+#if !defined(USE_WIN32)
 #include <signal.h>
+#include <execinfo.h>
 #endif
 
 #include <map>
@@ -55,6 +56,7 @@
 #include "interface.h"
 #include "network.h"
 #include "ui.h"
+#include "cursor.h"
 #include "sound_server.h"
 #include "sound.h"
 #include "interface.h"
@@ -118,15 +120,51 @@ void SetVideoSync(void)
 --  Video
 ----------------------------------------------------------------------------*/
 
-#if defined(DEBUG) && !defined(USE_WIN32)
-static void CleanExit(int signum)
+static void TraceSdlQuit(void)
 {
-	// Clean SDL
+	fprintf(stderr, "BOSWARS_TRACE SDL_Quit enter\n");
+	fflush(stderr);
 	SDL_Quit();
-	// Reestablish normal behaviour for next abort call
-	signal(SIGABRT, SIG_DFL);
-	// Generates a core dump
-	abort();
+	fprintf(stderr, "BOSWARS_TRACE SDL_Quit leave\n");
+	fflush(stderr);
+}
+
+#if !defined(USE_WIN32)
+static void DebugCrashHandler(int signum)
+{
+	void *frames[64];
+	int count;
+	char message[64];
+	int length;
+
+	signal(signum, SIG_DFL);
+	length = snprintf(message, sizeof(message), "BOSWARS_CRASH signal=%d\n", signum);
+	if (length > 0) {
+		size_t size = (size_t)length;
+		if (size >= sizeof(message)) {
+			size = sizeof(message) - 1;
+		}
+		write(STDERR_FILENO, message, size);
+	}
+	count = backtrace(frames, 64);
+	if (count > 0) {
+		backtrace_symbols_fd(frames, count, STDERR_FILENO);
+	}
+	raise(signum);
+}
+
+static void InstallCrashDiagnostics(void)
+{
+	static bool installed;
+
+	if (installed) {
+		return;
+	}
+	installed = true;
+	signal(SIGSEGV, DebugCrashHandler);
+	signal(SIGABRT, DebugCrashHandler);
+	fprintf(stderr, "BOSWARS_TRACE crash diagnostics installed\n");
+	fflush(stderr);
 }
 #endif
 
@@ -236,7 +274,11 @@ static void InitKey2Str()
 void InitVideoSdl(void)
 {
 	Uint32 flags;
+	bool sdlInitializedHere = false;
 
+#if !defined(USE_WIN32)
+	InstallCrashDiagnostics();
+#endif
 	if (SDL_WasInit(SDL_INIT_VIDEO) == 0) {
 		if (SDL_Init(
 				SDL_INIT_AUDIO | SDL_INIT_VIDEO |
@@ -244,17 +286,7 @@ void InitVideoSdl(void)
 			fprintf(stderr, "Couldn't initialize SDL: %s\n", SDL_GetError());
 			exit(1);
 		}
-
-		// Clean up on exit
-
-		atexit(SDL_Quit);
-
-		// If debug is enabled, Stratagus disable SDL Parachute.
-		// So we need gracefully handle segfaults and aborts.
-#if defined(DEBUG) && !defined(USE_WIN32)
-		signal(SIGSEGV, CleanExit);
-		signal(SIGABRT, CleanExit);
-#endif
+		sdlInitializedHere = true;
 	}
 
 	// Initialize the display
@@ -279,9 +311,15 @@ void InitVideoSdl(void)
 			Video.Width, Video.Height, Video.Depth, SDL_GetError());
 		exit(1);
 	}
-
 	if (!TheRenderer)
 		TheRenderer = SDL_CreateRenderer(TheWindow, -1, 0);
+	// Under some compositors (e.g. Lomiri on Ubuntu Touch), creating the
+	// window with SDL_WINDOW_FULLSCREEN_DESKTOP does not actually enter
+	// fullscreen. Request it explicitly after the renderer is created.
+	if (Video.FullScreen) {
+		SDL_SetWindowFullscreen(TheWindow, SDL_WINDOW_FULLSCREEN_DESKTOP);
+		SDL_PumpEvents();
+	}
 	SDL_RenderSetLogicalSize(TheRenderer, Video.Width, Video.Height);
 	SDL_SetRenderDrawColor(TheRenderer, 0, 0, 0, 255);
 	TheScreen = SDL_CreateRGBSurface(0, Video.Width, Video.Height, 32,
@@ -294,7 +332,11 @@ void InitVideoSdl(void)
 									  SDL_TEXTUREACCESS_STREAMING,
 									  Video.Width, Video.Height);
 
-	Video.FullScreen = (SDL_GetWindowFlags(TheWindow) & SDL_WINDOW_FULLSCREEN_DESKTOP) ? 1 : 0;
+	// Don't overwrite Video.FullScreen if it was forced via commandline (-F/-W);
+	// the compositor may report a different state than what was requested.
+	if (!VideoForceFullScreen) {
+		Video.FullScreen = (SDL_GetWindowFlags(TheWindow) & SDL_WINDOW_FULLSCREEN_DESKTOP) ? 1 : 0;
+	}
 	Video.Depth = TheScreen->format->BitsPerPixel;
 
 	// Turn cursor off, we use our own.
@@ -313,6 +355,10 @@ void InitVideoSdl(void)
 	ColorRed = Video.MapRGB(252, 0, 0);
 	ColorGreen = Video.MapRGB(0, 252, 0);
 	ColorYellow = Video.MapRGB(252, 252, 0);
+
+	if (sdlInitializedHere) {
+		atexit(TraceSdlQuit);
+	}
 
 	UI.MouseWarpX = UI.MouseWarpY = -1;
 }
@@ -545,6 +591,24 @@ static void SdlDoEvent(const EventCallback *callbacks, const SDL_Event *event)
 			// FIXME: check if this is only useful for the cursor
 			// FIXME: if this is the case we don't need this.
 		case SDL_MOUSEMOTION:
+			// A physical mouse generates motion events while no button
+			// is pressed (hovering).  Touch input always has a finger
+			// (button) in contact while moving.  Some touch controllers
+			// leak a few button-less motion samples, so a single event is
+			// not enough: accumulate the button-less movement distance
+			// and only reveal the cursor once it exceeds a threshold.
+			// Any motion with a button pressed resets the accumulator.
+			if (CursorHidden) {
+				if (event->motion.state == 0) {
+					MouseHoverDistance += abs(event->motion.xrel)
+						+ abs(event->motion.yrel);
+					if (MouseHoverDistance > 200) {
+						CursorHidden = 0;
+					}
+				} else {
+					MouseHoverDistance = 0;
+				}
+			}
 			InputMouseMove(callbacks, SDL_GetTicks(),
 				event->motion.x, event->motion.y);
 			// FIXME: Same bug fix from X11
@@ -830,6 +894,19 @@ void ToggleGrabMouse(int mode)
 	} else if (mode >= 0 && !grabbed) {
 		SDL_SetWindowGrab(TheWindow, SDL_TRUE);
 	}
+}
+
+/**
+**  Set full screen mode.
+**
+**  @param fullscreen  Whether to enable fullscreen.
+*/
+void SetFullScreen(bool fullscreen)
+{
+#ifndef USE_WIN32
+	SDL_SetWindowFullscreen(TheWindow, fullscreen ? SDL_WINDOW_FULLSCREEN_DESKTOP : 0);
+#endif
+	Video.FullScreen = fullscreen ? 1 : 0;
 }
 
 /**

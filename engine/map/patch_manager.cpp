@@ -29,6 +29,7 @@
 //@{
 
 #include "stratagus.h"
+#include <stdio.h>
 #include "patch_manager.h"
 #include "patch_type.h"
 #include "patch.h"
@@ -50,9 +51,15 @@ CPatchManager::~CPatchManager()
 {
 	std::map<std::string, CPatchType *>::iterator i;
 
+	fprintf(stderr, "BOSWARS_TRACE CPatchManager destructor enter\n");
+	fflush(stderr);
 	for (i = this->patchTypesMap.begin(); i != this->patchTypesMap.end(); ++i) {
+		fprintf(stderr, "BOSWARS_TRACE CPatchManager deleting type %p\n", (void *)i->second);
+		fflush(stderr);
 		delete i->second;
 	}
+	fprintf(stderr, "BOSWARS_TRACE CPatchManager destructor leave\n");
+	fflush(stderr);
 }
 
 

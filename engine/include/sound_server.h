@@ -77,6 +77,7 @@ extern int SetChannelStereo(int channel, int stereo);
 extern void SetChannelFinishedCallback(int channel, void (*callback)(int channel));
 	/// Get the sample playing on a channel
 extern CSample *GetChannelSample(int channel);
+extern CSample *GetMusicSample(void);
 	/// Stop a channel
 extern void StopChannel(int channel);
 	/// Stop all channels

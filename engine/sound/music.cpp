@@ -32,10 +32,11 @@
 #include <stdio.h>
 #include "SDL.h"
 #include "sound_server.h"
+#include "sound.h"
 #include "script.h"
 
 
-bool CallbackMusic;                       /// flag true callback ccl if stops
+bool CallbackMusic = true;                /// flag true callback ccl if stops
 
 
 /**
@@ -43,15 +44,27 @@ bool CallbackMusic;                       /// flag true callback ccl if stops
 */
 void CheckMusicFinished(bool force)
 {
+	ProcessPendingSoundCallbacks();
+
 	/* IsMusicPlaying() relies on a variable which is changed in another
 	 * thread. In theory, that could cause race conditions. The test
 	 * checks if the music music stopped. It cannot start at the same
 	 * time as starting the music always happens in this thread. */
-	if (IsMusicPlaying())
+	static bool wasPlaying = false;
+	bool playing = IsMusicPlaying();
+
+	/* Fire the callback only on a playing -> stopped transition.
+	 * Otherwise a failed PlayMusic (MusicPlaying stays false) would
+	 * call MusicStopped on every frame. */
+	if (playing) {
+		wasPlaying = true;
 		return;
+	}
+	if (!wasPlaying)
+		return;
+	wasPlaying = false;
 
 	if (SoundEnabled() && IsMusicEnabled() && CallbackMusic) {
-		printf("Music stopped\n");
 		lua_pushstring(Lua, "MusicStopped");
 		lua_gettable(Lua, LUA_GLOBALSINDEX);
 		if (!lua_isfunction(Lua, -1)) {

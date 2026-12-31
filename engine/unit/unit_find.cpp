@@ -140,6 +140,65 @@ CUnit *UnitOnMapTile(int tx, int ty, unsigned type)
 }
 
 /**
+**  Find a harvestable neutral resource (tree, morel, rock, ...) whose
+**  sprite covers the given map pixel, even when the pixel is outside the
+**  unit's small selection box. Fallback for touch input, where players
+**  tap the visible image of a resource instead of its ground hitbox.
+**
+**  @param x  X map position in pixels.
+**  @param y  Y map position in pixels.
+**
+**  @return   Harvestable unit whose image covers (x, y), or NoUnitP.
+*/
+CUnit *HarvestableUnitOnScreen(int x, int y)
+{
+	CUnit *bestUnit = NoUnitP;
+
+	for (int i = 0; i < NumUnits; ++i) {
+		CUnit *unit = Units[i];
+		CUnitType *type = unit->Type;
+		int sx, sy;
+
+		if (!type->CanHarvestFrom || type->Decoration) {
+			continue;
+		}
+		if (unit->Removed || unit->Destroyed ||
+				unit->Orders[0]->Action == UnitActionDie) {
+			continue;
+		}
+		// Only neutral resources are harvested by tapping them
+		// (matches the check in DoRightButton).
+		if (unit->Player->Index != PlayerNumNeutral) {
+			continue;
+		}
+		if (!unit->IsVisibleAsGoal(ThisPlayer) && !ReplayRevealMap) {
+			continue;
+		}
+		if (!UnitHoldsResources(unit)) {
+			continue;
+		}
+
+		// Top-left corner of the sprite in map pixels; identical math to
+		// DrawUnitType() in unittype.cpp and IsVisibleInViewport() in unit.cpp.
+		sx = unit->X * TileSizeX + unit->IX
+			- (type->Width - type->TileWidth * TileSizeX) / 2 + type->OffsetX;
+		sy = unit->Y * TileSizeY + unit->IY
+			- (type->Height - type->TileHeight * TileSizeY) / 2 + type->OffsetY;
+
+		if (x < sx || x >= sx + type->Width ||
+				y < sy || y >= sy + type->Height) {
+			continue;
+		}
+
+		// Overlapping sprites: prefer the one drawn on top.
+		if (!bestUnit || type->DrawLevel > bestUnit->Type->DrawLevel) {
+			bestUnit = unit;
+		}
+	}
+	return bestUnit;
+}
+
+/**
 **  Choose target on map area.
 **
 **  @param source  Unit which want to attack.

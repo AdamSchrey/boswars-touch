@@ -32,6 +32,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <vector>
 #include "stratagus.h"
 #include "SDL.h"
 #include "sound.h"
@@ -341,18 +342,80 @@ void PlayGameSound(CSound *sound, unsigned char volume)
 }
 
 static std::map<int, LuaActionListener *> ChannelMap;
+static SDL_mutex *ChannelMapMutex;
+static SDL_mutex *PendingCallbacksMutex;
+static std::vector<LuaActionListener *> PendingCallbacks;
+
+static void InitializeSoundCallbackQueues(void)
+{
+	if (!ChannelMapMutex) {
+		ChannelMapMutex = SDL_CreateMutex();
+	}
+	if (!PendingCallbacksMutex) {
+		PendingCallbacksMutex = SDL_CreateMutex();
+	}
+	if (!ChannelMapMutex || !PendingCallbacksMutex) {
+		fprintf(stderr, "AUDIO callback mutex initialization failed\n");
+		fflush(stderr);
+	}
+}
+
+void ProcessPendingSoundCallbacks(void)
+{
+	std::vector<LuaActionListener *> callbacks;
+	std::vector<LuaActionListener *>::iterator it;
+
+	if (!PendingCallbacksMutex) {
+		return;
+	}
+	SDL_LockMutex(PendingCallbacksMutex);
+	callbacks.swap(PendingCallbacks);
+	SDL_UnlockMutex(PendingCallbacksMutex);
+
+	for (it = callbacks.begin(); it != callbacks.end(); ++it) {
+		if (*it) {
+			fprintf(stderr, "AUDIO Lua callback run thread=%lu listener=%p\n",
+				(unsigned long)SDL_ThreadID(), (void *)*it);
+			fflush(stderr);
+			(*it)->action("");
+		}
+	}
+}
 
 /**
 **  Callback for PlaySoundFile
 */
 static void PlaySoundFileCallback(int channel)
 {
-	LuaActionListener *listener = ChannelMap[channel];
-	if (listener != NULL) {
-		listener->action("");
-		ChannelMap[channel] = NULL;
+	LuaActionListener *listener = NULL;
+	CSample *sample = GetChannelSample(channel);
+	std::map<int, LuaActionListener *>::iterator it;
+
+	if (ChannelMapMutex) {
+		SDL_LockMutex(ChannelMapMutex);
+		it = ChannelMap.find(channel);
+		if (it != ChannelMap.end()) {
+			listener = it->second;
+			it->second = NULL;
+		}
+		SDL_UnlockMutex(ChannelMapMutex);
 	}
-	delete GetChannelSample(channel);
+	if (listener) {
+		fprintf(stderr, "AUDIO Lua callback defer thread=%lu channel=%d listener=%p\n",
+			(unsigned long)SDL_ThreadID(), channel, (void *)listener);
+		fflush(stderr);
+		if (PendingCallbacksMutex) {
+			SDL_LockMutex(PendingCallbacksMutex);
+			PendingCallbacks.push_back(listener);
+			SDL_UnlockMutex(PendingCallbacksMutex);
+		}
+	}
+	fprintf(stderr, "AUDIO PlaySoundFileCallback channel=%d sample=%p musicSample=%p\n",
+		channel, (void *)sample, (void *)GetMusicSample());
+	fflush(stderr);
+	if (sample != NULL && sample != GetMusicSample()) {
+		delete sample;
+	}
 }
 
 /**
@@ -368,13 +431,26 @@ int PlayFile(const std::string &name, LuaActionListener *listener)
 	int channel = -1;
 	CSample *sample;
 
+	InitializeSoundCallbackQueues();
 	sample = LoadSample(name);
 	if (sample) {
+		SDL_LockAudio();
 		channel = PlaySample(sample);
 		if (channel != -1) {
 			SetChannelVolume(channel, MaxVolume);
 			SetChannelFinishedCallback(channel, PlaySoundFileCallback);
-			ChannelMap[channel] = listener;
+			if (ChannelMapMutex) {
+				SDL_LockMutex(ChannelMapMutex);
+				ChannelMap[channel] = listener;
+				SDL_UnlockMutex(ChannelMapMutex);
+			}
+			fprintf(stderr, "AUDIO PlayFile registered file=%s channel=%d listener=%p\n",
+				name.c_str(), channel, (void *)listener);
+			fflush(stderr);
+		}
+		SDL_UnlockAudio();
+		if (channel == -1) {
+			delete sample;
 		}
 	}
 

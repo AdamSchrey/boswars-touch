@@ -413,6 +413,8 @@ static int CclUnit(lua_State *l)
 			unit->Seen.Type = seentype;
 			unit->Removed = 0;
 			Assert(unit->Slot == slot);
+		} else if (!strcmp(value, "special-vault-color")) {
+			unit->SpecialVaultColor = LuaToNumber(l, j + 1);
 		} else if (!strcmp(value, "next")) {
 			unit->Next = UnitSlots[(int)LuaToNumber(l, j + 1)];
 		} else if (!strcmp(value, "current-sight-range")) {
@@ -1010,6 +1012,44 @@ static int CclGetUnits(lua_State *l)
 }
 
 /**
+**  Get the currently selected units
+**
+**  @param l  Lua state.
+**
+**  @return   Array of unit slots.
+*/
+static int CclGetSelectedUnits(lua_State *l)
+{
+	int i;
+
+	lua_newtable(l);
+	for (i = 0; i < NumSelected; ++i) {
+		lua_pushnumber(l, Selected[i]->Slot);
+		lua_rawseti(l, -2, i + 1);
+	}
+	return 1;
+}
+
+/**
+**  Get the type ident of the unit in a slot
+**
+**  @param l  Lua state.
+**
+**  @return   Ident string, or nil if the slot is empty.
+*/
+static int CclGetUnitIdent(lua_State *l)
+{
+	int slot = (int)LuaToNumber(l, 1);
+
+	if (slot < 0 || slot >= MAX_UNIT_SLOTS || !UnitSlots[slot] || !UnitSlots[slot]->Type) {
+		lua_pushnil(l);
+	} else {
+		lua_pushstring(l, UnitSlots[slot]->Type->Ident.c_str());
+	}
+	return 1;
+}
+
+/**
 **  Get the value of the unit variable.
 **
 **  @param l  Lua state.
@@ -1140,6 +1180,8 @@ void UnitCclRegister(void)
 	lua_register(Lua, "KillUnitAt", CclKillUnitAt);
 
 	lua_register(Lua, "GetUnits", CclGetUnits);
+	lua_register(Lua, "GetSelectedUnits", CclGetSelectedUnits);
+	lua_register(Lua, "GetUnitIdent", CclGetUnitIdent);
 
 	// unit member access functions
 	lua_register(Lua, "GetUnitVariable", CclGetUnitVariable);
