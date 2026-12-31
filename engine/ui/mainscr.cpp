@@ -181,7 +181,7 @@ static void DrawUnitStats(const CUnit *unit)
 		// Kills
 		std::ostringstream kills;
 		kills << _("Kills: ") << "~<" << unit->Variable[KILL_INDEX].Value << "~>";
-		VideoDrawTextCentered(x + 114, y + 52, GameFont, kills.str());
+		VideoDrawTextCentered(x + 114, y + 59, GameFont, kills.str());
 
 		// Attack Range
 		std::ostringstream attackRange;
@@ -298,6 +298,16 @@ static void DrawUnitInfo(CUnit *unit)
 
 	// Unit type name
 	VideoDrawTextCentered(x + 114, y + 25, GameFont, unit->Type->Name);
+
+	std::string playerName = unit->Player->Name;
+	int playerNameEnd = 0;
+	for (int i = 0; i < 12 && playerNameEnd < (int)playerName.size(); ++i) {
+		playerNameEnd = UTF8GetNext(playerName, playerNameEnd);
+	}
+	playerName.resize(playerNameEnd);
+	std::ostringstream playerLabel;
+	playerLabel << playerName << "[" << unit->Player->Index << "]";
+	VideoDrawTextCentered(x + 114, y + 41, SmallFont, playerLabel.str());
 
 	// Hit points
 	if (!isEnemy && !isNeutral) {
