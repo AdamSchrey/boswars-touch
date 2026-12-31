@@ -100,14 +100,14 @@ function AddCampaignFinalAssault(when, text)
 end
 
 
-function CreateMapStep(map, objectivestext, briefingtext, briefingsound, briefingbackground, revealmap)
+function CreateMapStep(map, objectivestext, briefingtext, briefingsound, briefingbackground, revealmap, fow)
   function RunCampaignMap()
     if (RunBriefingMenu(objectivestext, briefingtext, briefingsound, briefingbackground) ~= 0) then
       GameResult = GameQuitToMenu
       return
     end
     Load(map) -- Needed to force the load of the presentation
-    RunMap(map, objectivestext, nil, revealmap)
+    RunMap(map, objectivestext, fow, revealmap)
   end
   return RunCampaignMap
 end
