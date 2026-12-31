@@ -46,7 +46,7 @@ DefineConstruction("construction-tree", {
 })
 
 DefineUnitType("unit-tree", {
-    Name = _("Tree"),
+    Name = _("Tree"), NameSource = "Tree",
     Image = {"file", "units/tree/tree01.png", "size", {105, 105}},
     Offset = {16, -24},
     Shadow = {"file", "units/tree/tree01_s.png", "size", {105, 105}},

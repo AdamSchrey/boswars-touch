@@ -5,7 +5,7 @@ DefineIcon({
 	File = GetCurrentLuaPath().."/ico_lahen.png"})
 
 DefineUnitType("unit-lahen", {
-	Name = _("Lahen"),
+	Name = _("Lahen"), NameSource = "Lahen",
 	Image = {"file", GetCurrentLuaPath().."/unit_lahen.png", "size", {56, 56}},
 	Shadow = {"file", GetCurrentLuaPath().."/unit_lahen_s.png", "size", {56, 56}},
 	Animations = "animations-engineer",

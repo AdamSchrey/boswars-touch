@@ -62,7 +62,7 @@ MakeSound("assault-die", GetCurrentLuaPath().."/assault_die.wav")
 MakeSound("assault-attack", GetCurrentLuaPath().."/assault_attack.wav")
 
 DefineUnitType("unit-assault", {
-    Name = _("Assault Unit"),
+    Name = _("Assault Unit"), NameSource = "Assault Unit",
     Image = {"file", GetCurrentLuaPath().."/unit_assault.png", "size", {64, 64}},
     Shadow = {"file", GetCurrentLuaPath().."/unit_assault_s.png", "size", {64, 64}},
     Animations = "animations-assault",

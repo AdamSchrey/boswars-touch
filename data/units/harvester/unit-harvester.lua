@@ -67,7 +67,7 @@ MakeSound("harvester-die", GetCurrentLuaPath().."/harvester_die.wav")
 MakeSound("harvester-harvest", GetCurrentLuaPath().."/harvester_attack.wav")
 
 DefineUnitType("unit-harvester", {
-    Name = _("Harvester"),
+    Name = _("Harvester"), NameSource = "Harvester",
     Image = {"file", GetCurrentLuaPath().."/unit_harv.png", "size", {96, 96}},
     Shadow = {"file", GetCurrentLuaPath().."/unit_harv_s.png", "size", {96, 96}},
     Animations = "animations-harvester",

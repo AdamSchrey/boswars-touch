@@ -46,7 +46,7 @@ DefineIcon({
 	File = "units/wscout/wscout_i.png"})
 
 DefineUnitType("unit-wscout", {
-    Name = _("Water Scout"),
+    Name = _("Water Scout"), NameSource = "Water Scout",
     Image = {"file", "units/wscout/wscout.png", "size", {96, 64}},
     Animations = "animations-wscout",
     Icon = "icon-wscout",

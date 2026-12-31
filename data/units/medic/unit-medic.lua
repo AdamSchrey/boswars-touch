@@ -96,7 +96,7 @@ DefineSpell("spell-healing",
 )
 
 DefineUnitType("unit-medic", {
-  Name = _("Medic"),
+  Name = _("Medic"), NameSource = "Medic",
   Image = {"file", "units/medic/unit_medic.png", "size", {64, 64}},
   Shadow = {"file", "units/medic/unit_medic_s.png", "size", {64, 64}},
   Animations = "animations-medic",

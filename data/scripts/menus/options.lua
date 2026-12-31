@@ -304,6 +304,7 @@ function RunLanguageOptionsMenu(s)
     end
     local function SetLanguage()
       SetTranslationsFiles(enginepo, bospo)
+      UpdateUnitTypeNames()
       preferences.StratagusTranslation = StratagusTranslation
       preferences.GameTranslation = GameTranslation
       SavePreferences()

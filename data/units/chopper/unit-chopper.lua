@@ -58,7 +58,7 @@ MakeSound("chopper-ready", GetCurrentLuaPath().."/chopper.ready.wav")
 MakeSound("chopper-help", GetCurrentLuaPath().."/chopper.underattack.wav")
 
 DefineUnitType("unit-chopper", {
-    Name = _("Chopper"),
+    Name = _("Chopper"), NameSource = "Chopper",
     Image = {"file", "units/chopper/unit_chopper.png", "size", {128,128}},
     Shadow = {"file", "units/chopper/unit_chopper_s.png", "size", {128, 128}, "offset", {5,128}},
     Animations = "animations-chopper",

@@ -61,7 +61,7 @@ MakeSound("shipyard-selected", GetCurrentLuaPath().."/shipyard.select.wav")
 --MakeSound("shipyard-help", GetCurrentLuaPath().."/shipyard.underattack.wav")
 
 DefineUnitType("unit-shipyard", {
-    Name = _("Shipyard"),
+    Name = _("Shipyard"), NameSource = "Shipyard",
     Image = {"file", GetCurrentLuaPath().."/shipyard.png", "size", {256, 256}},
     Shadow = {"file", GetCurrentLuaPath().."/shipyard_s.png", "size", {256, 256}},
     Animations = "animations-shipyard",

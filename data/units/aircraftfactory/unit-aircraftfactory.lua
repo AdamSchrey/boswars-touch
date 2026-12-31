@@ -60,7 +60,7 @@ MakeSound("aircraftfactory-ready", GetCurrentLuaPath().."/aircraftfactory.comple
 MakeSound("aircraftfactory-help", GetCurrentLuaPath().."/aircraftfactory.underattack.wav")
 
 DefineUnitType("unit-aircraftfactory", {
-    Name = _("Aircraft Factory"),
+    Name = _("Aircraft Factory"), NameSource = "Aircraft Factory",
     Image = {"file", GetCurrentLuaPath() .. "/aircraftfactory.png", "size", {256, 256}},
     Shadow = {"file", GetCurrentLuaPath().."/aircraftfactory_s.png", "size", {256, 256}},
     Animations = "animations-aircraftfactory",

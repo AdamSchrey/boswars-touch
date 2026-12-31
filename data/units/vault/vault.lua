@@ -62,7 +62,7 @@ MakeSound("vault-help", GetCurrentLuaPath().."/vault.underattack.wav")
 MakeSound("vault-dead", GetCurrentLuaPath().."/sfx_fort.die.wav")
 
 DefineUnitType("unit-vault", {
-    Name = _("Vault"),
+    Name = _("Vault"), NameSource = "Vault",
     Image = {"file", "units/vault/vault.png", "size", {236, 208}},
     Shadow = {"file", GetCurrentLuaPath().."/vault_s.png", "size", {236, 208}},
     Animations = "animations-vault",

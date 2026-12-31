@@ -55,7 +55,7 @@ DefineConstruction("construction-hotspot", {
 })
 
 DefineUnitType("unit-hotspot", {
-    Name = _("Hot Spot"),
+    Name = _("Hot Spot"), NameSource = "Hot Spot",
     Image = {"file", "units/hotspot/hotspot.png", "size", {64, 64}},
     Offset = {0, 0},
     Animations = "animations-hotspot",

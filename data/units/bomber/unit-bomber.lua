@@ -59,7 +59,7 @@ MakeSound("bomber-ready", GetCurrentLuaPath().."/bomber.ready.wav")
 MakeSound("bomber-help", GetCurrentLuaPath().."/bomber.underattack.wav")
 
 DefineUnitType("unit-bomber", {
-    Name = _("Bomber"),
+    Name = _("Bomber"), NameSource = "Bomber",
     Image = {"file", "units/bomber/unit_bomber.png", "size", {128, 128}},
     Shadow = {"file", "units/bomber/unit_bomber_s.png", "size", {128, 128}, "offset", {5, 128}},
     Animations = "animations-bomber",

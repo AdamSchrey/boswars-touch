@@ -56,7 +56,7 @@ DefineAnimations("animations-msilo", {
         "unbreakable end", "wait 25", },
     })
 DefineUnitType("unit-msilo", {
-    Name = _("Missile Silo"),
+    Name = _("Missile Silo"), NameSource = "Missile Silo",
     Image = {"file", GetCurrentLuaPath().."/missile_silo.png", "size", {256, 256}},
     Shadow = {"file", GetCurrentLuaPath().."/missile_silo_s.png", "size", {256, 256}},
     Animations = "animations-msilo",

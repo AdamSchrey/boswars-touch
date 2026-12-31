@@ -57,7 +57,7 @@ MakeSound("destroyer-ready", GetCurrentLuaPath().."/destroyer.ready.wav")
 MakeSound("destroyer-help", GetCurrentLuaPath().."/destroyer.underattack.wav")
 
 DefineUnitType("unit-destroyer", {
-    Name = _("Destroyer"),
+    Name = _("Destroyer"), NameSource = "Destroyer",
     Image = {"file", "units/destroyer/destroyer.png", "size", {128, 96}},
     Animations = "animations-destroyer",
     Icon = "icon-destroyer",

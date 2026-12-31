@@ -58,6 +58,7 @@ std::map<std::string, CAnimations *> AnimationMap;/// Animation map
 
 CUnitTypeVar UnitTypeVar;    /// Variables for UnitType and unit.
 
+static std::map<std::string, std::string> UnitTypeNameSources;
 
 const char *VariableNames[NVARALREADYDEFINED] = {
 	"HitPoints", "Build", "Charge", "Transport",
@@ -240,6 +241,19 @@ static void SetExplicitTerrain(CUnitType *type, unsigned mask, bool allow)
 	}
 }
 
+static int CclUpdateUnitTypeNames(lua_State *l)
+{
+	LuaCheckArgs(l, 0);
+	for (std::vector<CUnitType *>::iterator it = UnitTypes.begin(); it != UnitTypes.end(); ++it) {
+		CUnitType *type = *it;
+		std::map<std::string, std::string>::const_iterator source = UnitTypeNameSources.find(type->Ident);
+		if (source != UnitTypeNameSources.end()) {
+			type->Name = _(source->second.c_str());
+		}
+	}
+	return 0;
+}
+
 /**
 **  Parse unit-type.
 **
@@ -264,6 +278,7 @@ static int CclDefineUnitType(lua_State *l)
 		type = NewUnitTypeSlot(str);
 	}
 
+	UnitTypeNameSources.erase(type->Ident);
 	type->NumDirections = 0;
 	type->ExplicitAllowTerrainMask = 0;
 	type->ExplicitForbidTerrainMask = 0;
@@ -275,6 +290,8 @@ static int CclDefineUnitType(lua_State *l)
 		value = LuaToString(l, -2);
 		if (!strcmp(value, "Name")) {
 			type->Name = LuaToString(l, -1);
+		} else if (!strcmp(value, "NameSource")) {
+			UnitTypeNameSources[type->Ident] = LuaToString(l, -1);
 		} else if (!strcmp(value, "Image")) {
 			LuaCheckTable(l, -1);
 			subargs = lua_objlen(l, -1);
@@ -1164,6 +1181,7 @@ void InitDefinedVariables()
 void UnitTypeCclRegister(void)
 {
 	lua_register(Lua, "DefineUnitType", CclDefineUnitType);
+	lua_register(Lua, "UpdateUnitTypeNames", CclUpdateUnitTypeNames);
 	lua_register(Lua, "DefineDecorations", CclDefineDecorations);
 
 	InitDefinedVariables();

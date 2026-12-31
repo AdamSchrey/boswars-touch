@@ -57,7 +57,7 @@ DefineIcon({
 	File = "units/heli/ico_heli.png"})
 
 DefineUnitType("unit-heli", {
-    Name = _("Heli"),
+    Name = _("Heli"), NameSource = "Heli",
     Image = {"file", "units/heli/unit_heli.png", "size", {128,128}},
     Shadow = {"file", "units/heli/unit_heli_s.png", "size", {128, 128}, "offset", {5,128}},
     Animations = "animations-heli",

@@ -72,7 +72,7 @@ DefineConstruction("construction-cam", {
 })
 
 DefineUnitType("unit-cam", {
-    Name = _("Camera"),
+    Name = _("Camera"), NameSource = "Camera",
     Image = {"file", "units/camera/camera.png", "size", {32, 64}},
     Offset = {0, -16},
     Shadow = {"file", "units/camera/camera_s.png", "size", {64, 64}, "offset", {16,0}},

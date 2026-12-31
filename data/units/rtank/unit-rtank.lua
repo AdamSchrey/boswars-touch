@@ -55,7 +55,7 @@ MakeSound("rtank-ready", GetCurrentLuaPath().."/rtank.ready.wav")
 MakeSound("rtank-help", GetCurrentLuaPath().."/rtank.underattack.wav")
 
 DefineUnitType("unit-rtank", {
-    Name = _("Rocket Tank"),
+    Name = _("Rocket Tank"), NameSource = "Rocket Tank",
     Image = {"file", "units/rtank/unit_rtank.png", "size", {96, 96}},
     Shadow = {"file", "units/rtank/unit_rtank_s.png", "size", {96, 96}},
     Animations = "animations-rtank",

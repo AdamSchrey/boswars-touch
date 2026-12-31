@@ -62,7 +62,7 @@ MakeSound("powerplant-help", GetCurrentLuaPath().."/power.plant.underattack.wav"
 MakeSound("powerplant-dead", GetCurrentLuaPath().."/sfx_pplnt.die.wav")
 
 DefineUnitType("unit-powerplant", {
-    Name = _("Power Plant"),
+    Name = _("Power Plant"), NameSource = "Power Plant",
     Image = {"file", GetCurrentLuaPath().."/powerplant.png", "size", {128, 128}},
     Shadow = {"file", GetCurrentLuaPath().."/powerplant_s.png", "size", {128, 128}},
     Animations = "animations-powerplant",
