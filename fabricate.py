@@ -483,7 +483,7 @@ class Builder(object):
         "ignore" is a regular expression.  Any dependency that contains a
             regex match is ignored and not put into the dependency list.
             Note that the regex may be VERBOSE (spaces are ignored and # line
-            comments allowed -- use \ prefix to insert these characters)
+            comments allowed -- use \\ prefix to insert these characters)
         "hasher" is a function which returns a string which changes when
             the contents of its filename argument changes, or None on error.
             Default is md5_hasher, but can also be mtime_hasher.
@@ -828,7 +828,7 @@ def main(globals_dict=None, build_dir=None, extra_options=None):
                 if this_status:
                     status = int(this_status)
             else:
-                printerr('%r command not defined!' % action)
+                printerr('%s command not defined!' % action[0])
                 sys.exit(1)
     except ExecutionError as exc:
         message, data, status = exc.args
