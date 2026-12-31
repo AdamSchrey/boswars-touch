@@ -34,10 +34,14 @@
 
 #include "stratagus.h"
 
+#include <algorithm>
+#include <cctype>
 #include <map>
 #include <string>
+#include <vector>
 #include <cstdio>
 
+#include "SDL.h"
 #include "translate.h"
 #include "iolib.h"
 
@@ -187,6 +191,108 @@ void LoadPO(const std::string &file)
 	fclose(fd);
 }
 
+static char NormalizeLanguageChar(char c)
+{
+	if (c == '_') {
+		return '-';
+	}
+	return static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+}
+
+static std::string NormalizeLanguage(std::string language)
+{
+	const size_t suffix = language.find_first_of(".@");
+	if (suffix != std::string::npos) {
+		language.erase(suffix);
+	}
+	std::transform(language.begin(), language.end(), language.begin(), NormalizeLanguageChar);
+	return language;
+}
+
+static std::vector<std::string> GetSystemLanguages()
+{
+	std::vector<std::string> languages;
+
+#if SDL_VERSION_ATLEAST(2, 0, 14)
+	SDL_Locale *locales = SDL_GetPreferredLocales();
+	if (locales) {
+		for (SDL_Locale *locale = locales; locale->language; ++locale) {
+			std::string language = locale->language;
+			if (locale->country) {
+				language += "-";
+				language += locale->country;
+			}
+			language = NormalizeLanguage(language);
+			if (!language.empty()) {
+				languages.push_back(language);
+			}
+		}
+		SDL_free(locales);
+	}
+#endif
+
+	if (languages.empty()) {
+		static const char *const variables[] = {"LC_ALL", "LC_MESSAGES", "LANG"};
+		for (size_t i = 0; i < sizeof(variables) / sizeof(variables[0]); ++i) {
+			const char *const value = getenv(variables[i]);
+			if (value && *value) {
+				const std::string language = NormalizeLanguage(value);
+				if (language != "c" && language != "posix") {
+					languages.push_back(language);
+				}
+				break;
+			}
+		}
+	}
+
+	return languages;
+}
+
+static bool TranslationFileExists(const std::string &file)
+{
+	char fullfile[1024];
+	LibraryFileName(file.c_str(), fullfile, sizeof(fullfile));
+	FILE *fd = fopen(fullfile, "rb");
+	if (!fd) {
+		return false;
+	}
+	fclose(fd);
+	return true;
+}
+
+static bool SelectTranslationFiles(const std::string &language,
+								   std::string &stratagusfile, std::string &gamefile)
+{
+	if (language == "en") {
+		return true;
+	}
+
+	const std::string enginefile = "languages/" + language + ".po";
+	const std::string bosfile = "languages/bos-" + language + ".po";
+	if (!TranslationFileExists(enginefile) || !TranslationFileExists(bosfile)) {
+		return false;
+	}
+	stratagusfile = enginefile;
+	gamefile = bosfile;
+	return true;
+}
+
+static void SelectSystemTranslation(std::string &stratagusfile, std::string &gamefile)
+{
+	const std::vector<std::string> languages = GetSystemLanguages();
+	for (std::vector<std::string>::const_iterator language = languages.begin();
+		 language != languages.end(); ++language) {
+		if (SelectTranslationFiles(*language, stratagusfile, gamefile)) {
+			return;
+		}
+		const size_t region = language->find('-');
+		if (region != std::string::npos
+			&& SelectTranslationFiles(language->substr(0, region), stratagusfile, gamefile)) {
+			return;
+		}
+	}
+}
+
 /**
 **  Set the stratagus and game translations
 **
@@ -194,11 +300,16 @@ void LoadPO(const std::string &file)
 */
 void SetTranslationsFiles(const std::string &stratagusfile, const std::string &gamefile)
 {
+	std::string selectedStratagusfile = stratagusfile;
+	std::string selectedGamefile = gamefile;
+	if (selectedStratagusfile.empty() && selectedGamefile.empty()) {
+		SelectSystemTranslation(selectedStratagusfile, selectedGamefile);
+	}
 	Entries.clear();
-	LoadPO(stratagusfile);
-	LoadPO(gamefile);
-	StratagusTranslation = stratagusfile;
-	GameTranslation = gamefile;
+	LoadPO(selectedStratagusfile);
+	LoadPO(selectedGamefile);
+	StratagusTranslation = selectedStratagusfile;
+	GameTranslation = selectedGamefile;
 }
 //@}
 
