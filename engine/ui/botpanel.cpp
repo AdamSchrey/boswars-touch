@@ -78,6 +78,83 @@ void InitButtons(void)
 --  Buttons structures
 ----------------------------------------------------------------------------*/
 
+static int GetKeyForHint(const std::string &hint)
+{
+	int key = GetHotKey(hint);
+	if (isascii(key) && isupper(key)) {
+		key = tolower(key);
+	}
+	return key;
+}
+
+static bool HasNonAsciiHotkey(const std::string &hint)
+{
+	const size_t simple = hint.find("~!");
+	const size_t special = hint.find("~<");
+	if (simple == std::string::npos ||
+		(special != std::string::npos && special < simple) ||
+		simple + 2 >= hint.size()) {
+		return false;
+	}
+	return static_cast<unsigned char>(hint[simple + 2]) >= 0x80;
+}
+
+static bool HasConflictingTranslatedKeys()
+{
+	if (!CurrentButtons) {
+		return false;
+	}
+	const int count = (int)UI.ButtonPanel.Buttons.size();
+	std::vector<int> keys(count, 0);
+	for (int i = 0; i < count; ++i) {
+		if (CurrentButtons[i].Pos == -1) {
+			continue;
+		}
+		const std::string hint = Translate(CurrentButtons[i].Hint.c_str());
+		if (HasNonAsciiHotkey(hint)) {
+			return true;
+		}
+		keys[i] = GetKeyForHint(hint);
+	}
+	for (int i = 0; i < count; ++i) {
+		if (CurrentButtons[i].Pos == -1 || keys[i] == 0) {
+			continue;
+		}
+		for (int j = 0; j < i; ++j) {
+			if (CurrentButtons[j].Pos != -1 && keys[i] == keys[j]) {
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+static bool UseTranslatedHints(const ButtonAction *button)
+{
+	if (!button || !CurrentButtons) {
+		return false;
+	}
+	for (int i = 0; i < (int)UI.ButtonPanel.Buttons.size(); ++i) {
+		if (&CurrentButtons[i] == button) {
+			return !HasConflictingTranslatedKeys();
+		}
+	}
+	return false;
+}
+
+std::string GetButtonHint(const ButtonAction *button)
+{
+	if (button && UseTranslatedHints(button)) {
+		return Translate(button->Hint.c_str());
+	}
+	return button ? button->Hint : "";
+}
+
+int GetButtonKey(const ButtonAction *button)
+{
+	return GetKeyForHint(GetButtonHint(button));
+}
+
 /**
 **  Add a button
 */
@@ -126,11 +203,7 @@ int AddButton(int pos, int level, const std::string &icon_ident,
 
 	ba->Allowed = func;
 	ba->AllowStr = allow;
-	int key = GetHotKey(hint);
-	if (isascii(key) && isupper(key)) {
-		key = tolower(key);
-	}
-	ba->Key = key;
+	ba->Key = GetKeyForHint(hint);
 	ba->Hint = hint;
 	// FIXME: here should be added costs to the hint
 	// FIXME: johns: show should be nice done?
@@ -291,7 +364,8 @@ static void DrawPopup()
 
 	// Draw hint
 	if (button->Action != ButtonBuild && button->Action != ButtonTrain) {
-		int popupWidth = popupFont->Width(button->Hint) + 10;
+		const std::string hint = GetButtonHint(button);
+		int popupWidth = popupFont->Width(hint) + 10;
 		int popupHeight = popupFont->Height() + 8;
 		int x = std::min(uibutton->X, Video.Width - 1 - popupWidth);
 		int y = uibutton->Y - popupHeight - 10;
@@ -305,7 +379,7 @@ static void DrawPopup()
 		Video.DrawRectangle(ColorBlack, x, y, popupWidth, popupHeight);
 
 		// Hint
-		VideoDrawText(x + 5, y + 4, popupFont, button->Hint);
+		VideoDrawText(x + 5, y + 4, popupFont, hint);
 
 		SetDefaultTextColors(nc, rc);
 		return;
@@ -451,10 +525,11 @@ void CButtonPanel::Draw(void)
 		//  Tutorial show command key in icons
 		//
 		if (ShowCommandKey) {
-			if (CurrentButtons[i].Key == gcn::Key::ESCAPE) {
+			const int buttonKey = GetButtonKey(&CurrentButtons[i]);
+			if (buttonKey == gcn::Key::ESCAPE) {
 				strcpy_s(buf, sizeof(buf), "ESC");
 			} else {
-				buf[0] = toupper(CurrentButtons[i].Key);
+				buf[0] = toupper(buttonKey);
 				buf[1] = '\0';
 			}
 		} else {
@@ -489,7 +564,7 @@ void CButtonPanel::Draw(void)
 void UpdateStatusLineForButton(const ButtonAction *button)
 {
 	Assert(button);
-	UI.StatusLine.Set(button->Hint);
+	UI.StatusLine.Set(GetButtonHint(button));
 
 	switch (button->Action) {
 		case ButtonBuild:
@@ -950,7 +1025,7 @@ int CButtonPanel::DoKey(int key)
 		}
 
 		for (int i = 0; i < (int)UI.ButtonPanel.Buttons.size(); ++i) {
-			if (CurrentButtons[i].Pos != -1 && key == CurrentButtons[i].Key) {
+			if (CurrentButtons[i].Pos != -1 && key == GetButtonKey(&CurrentButtons[i])) {
 				UI.ButtonPanel.DoClicked(i);
 				return 1;
 			}

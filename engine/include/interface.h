@@ -224,6 +224,8 @@ extern void CleanButtons(void);
 extern int AddButton(int pos, int level, const std::string &IconIdent,
 	ButtonCmd action, const std::string &value, const ButtonCheckFunc func,
 	const std::string &arg, const std::string &hint, const std::string &umask);
+	extern std::string GetButtonHint(const ButtonAction *button);
+	extern int GetButtonKey(const ButtonAction *button);
 
 //
 // in mouse.cpp

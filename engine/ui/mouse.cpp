@@ -2272,11 +2272,12 @@ void DrawPieMenu(void)
 			// Tutorial show command key in icons
 			if (UI.ButtonPanel.ShowCommandKey) {
 				std::string text("?");
+				const int buttonKey = GetButtonKey(&CurrentButtons[i]);
 
-				if (CurrentButtons[i].Key == 27) {
+				if (buttonKey == 27) {
 					text = "ESC";
 				} else {
-					text[0] = toupper(CurrentButtons[i].Key);
+					text[0] = toupper(buttonKey);
 				}
 				VideoDrawTextClip(x + 4, y + 4, GameFont, text);
 			}
