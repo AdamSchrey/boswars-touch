@@ -307,6 +307,13 @@ static int CclSavePreferences(lua_State *l)
 	return 0;
 }
 
+static int CclSaveProgress(lua_State *l)
+{
+	LuaCheckArgs(l, 0);
+	SaveProgress();
+	return 0;
+}
+
 /**
 **  Load a file and execute it.
 **
@@ -906,6 +913,7 @@ void InitCcl(void)
 	lua_register(Lua, "NoRandomPlacementMultiplayer", CclNoRandomPlacementMultiplayer);
 
 	lua_register(Lua, "SavePreferences", CclSavePreferences);
+	lua_register(Lua, "SaveProgress", CclSaveProgress);
 	lua_register(Lua, "Load", CclLoad);
 	lua_register(Lua, "FileExists", CclFileExists);
 	lua_register(Lua, "LoadBuffer", CclLoadBuffer);
@@ -1158,7 +1166,8 @@ bool CSerializeLua::IsBlacklistedGlobal(const char *key)
 		!strcmp(key, "UpButton") ||			    // #define
 		!strcmp(key, "default_objectives") ||		    // per-lang
 		!strcmp(key, "playlist") ||			    // per-user
-		!strcmp(key, "preferences"));			    // per-user
+		!strcmp(key, "preferences") ||			    // per-user
+		!strcmp(key, "progress"));			    // per-user
 	// other string to protected ?
 }
 
@@ -1537,6 +1546,29 @@ void SavePreferences(void)
 
 		char *s = SaveGlobal(Lua, false);
 		fprintf(fd, "preferences = {%s}\n", s);
+		delete[] s;
+
+		fclose(fd);
+	}
+}
+
+void SaveProgress(void)
+{
+	FILE *fd;
+	std::string path;
+
+	lua_pushstring(Lua, "progress");
+	lua_gettable(Lua, LUA_GLOBALSINDEX);
+	if (lua_type(Lua, -1) == LUA_TTABLE) {
+		path = UserDirectory + "progress.lua";
+
+		fd = fopen(path.c_str(), "w");
+		if (!fd) {
+			return;
+		}
+
+		char *s = SaveGlobal(Lua, false);
+		fprintf(fd, "progress = {%s}\n", s);
 		delete[] s;
 
 		fclose(fd);

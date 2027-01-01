@@ -248,6 +248,10 @@ end
 SetFogOfWarGraphics("general/fog.png")
 
 Load("preferences.lua")
+progress = nil
+if (FileExists("progress.lua") and LoadBuffer("progress.lua") ~= nil) then
+  Load("progress.lua")
+end
 
 -- Available resolutions (must match the list in menus/options.lua).
 local AvailableResolutions = {
@@ -326,6 +330,29 @@ if (preferences == nil) then
     GrabMouse = false,
     GameButtons = { true, true, true, false, true, true },
   }
+end
+
+if (type(progress) ~= "table") then
+  progress = {}
+end
+
+-- TODO: Drop support for the old preferences.lua progress format in a later version.
+do
+  local legacyMapVictories = preferences.MapVictories
+  local legacyCampaignProgress = preferences.CampaignProgress
+  local hasLegacyProgress = legacyMapVictories ~= nil or legacyCampaignProgress ~= nil
+
+  if (next(progress) == nil and hasLegacyProgress) then
+    progress.MapVictories = legacyMapVictories
+    progress.CampaignProgress = legacyCampaignProgress
+    SaveProgress()
+  end
+
+  if (hasLegacyProgress) then
+    preferences.MapVictories = nil
+    preferences.CampaignProgress = nil
+    SavePreferences()
+  end
 end
 
 -- If PlayerName is not in the preferences, then use

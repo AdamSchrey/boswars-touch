@@ -86,8 +86,8 @@ function HandleCheats(str)
     Cheater = true
 
   elseif (str == "victory") then
-    StopGame(GameVictory)
     Cheater = true
+    StopGame(GameVictory)
 
   elseif (str == "defeat") then
     StopGame(GameDefeat)

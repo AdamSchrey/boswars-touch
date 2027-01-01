@@ -98,16 +98,19 @@ function CreateFilteringLister(pattern, lister)
 end
 
 -- Record that the given map was won at the current difficulty, and save
--- the victory list to the preferences.  The difficulty is mapped to a
+-- the victory list to the progress file.  The difficulty is mapped to a
 -- star count: easy "*", normal "**", hard "***".  MapDefault (3)
 -- counts as normal.
 function RecordMapVictory(map)
+  if (Cheater) then
+    return
+  end
   -- Normalize to the plain map name ("maps/islandwar.map/presentation.smp"
   -- or "~maps/..." -> "islandwar.map") so it matches the browser entry.
   map = string.gsub(map, "/presentation%.smp$", "")
   map = string.gsub(map, ".*/", "")
-  if (preferences.MapVictories == nil) then
-    preferences.MapVictories = {}
+  if (progress.MapVictories == nil) then
+    progress.MapVictories = {}
   end
   -- GameSettings is a C++ struct that is not saved in savegames, so
   -- after loading a saved game it holds the startup defaults.  The
@@ -128,19 +131,19 @@ function RecordMapVictory(map)
   else
     stars = 2          -- normal (3, map default, unknown)
   end
-  local won = preferences.MapVictories[map]
+  local won = progress.MapVictories[map]
   if (won == nil) then
     won = {}
-    preferences.MapVictories[map] = won
+    progress.MapVictories[map] = won
   end
   won[stars] = true
-  SavePreferences()
+  SaveProgress()
 end
 
 -- Victory suffix for a map, e.g. " [*,***]" if the map was won on
 -- easy and hard.  Returns "" if the map was never won.
 function MapVictorySuffix(map)
-  local won = preferences.MapVictories and preferences.MapVictories[map]
+  local won = progress.MapVictories and progress.MapVictories[map]
   if (won == nil) then
     return ""
   end
@@ -537,7 +540,7 @@ function RunResultsMenu(map)
     if (map == "Saved Game" or map == nil) then
       resultmap = SkirmishMap
     end
-    if (not currentCampaign and resultmap and
+    if (not Cheater and not currentCampaign and resultmap and
         string.find(resultmap, "maps/")) then
       RecordMapVictory(resultmap)
     end
@@ -869,15 +872,15 @@ function RunLoadGameMenu(s)
             -- saved campaign game counts as progress even if no
             -- missions were finished in between (e.g. an old savegame
             -- of the last mission shows [n/n] when won).
-            if (position ~= nil) then
-              local progress = preferences.CampaignProgress or {}
+            if (position ~= nil and not Cheater) then
+              local campaignProgress = progress.CampaignProgress or {}
               local campaignName = string.gsub(
                 string.gsub(currentCampaign, "^campaigns/", ""),
                 "/campaign.lua$", "")
-              if ((progress[campaignName] or 0) < position) then
-                progress[campaignName] = position
-                preferences.CampaignProgress = progress
-                SavePreferences()
+              if ((campaignProgress[campaignName] or 0) < position) then
+                campaignProgress[campaignName] = position
+                progress.CampaignProgress = campaignProgress
+                SaveProgress()
               end
             end
             position = position + 1
@@ -887,7 +890,7 @@ function RunLoadGameMenu(s)
             currentCampaign = nil
             return
          end
-         RunCampaign(currentCampaign)
+         RunCampaign(currentCampaign, Cheater)
       end
     menu:stop()
   end

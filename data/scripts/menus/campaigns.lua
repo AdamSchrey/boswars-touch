@@ -126,7 +126,7 @@ local function playableLevelCount()
   return total
 end
 
-function RunCampaign(campaign)
+function RunCampaign(campaign, campaignCheated)
   Load(campaign)
   currentCampaign = campaign
   -- Campaign results must never be recorded as standalone map wins.
@@ -137,12 +137,12 @@ function RunCampaign(campaign)
   GameDifficulty = GameSettings.Difficulty or 3
   if position == nil then
     local name = campaignName(campaign)
-    local progress = preferences.CampaignProgress and
-      preferences.CampaignProgress[name] or 0
+    local campaignProgress = progress.CampaignProgress and
+      progress.CampaignProgress[name] or 0
     local total = playableLevelCount()
     position = 1
-    if (total > 0 and progress < total) then
-      position = progress + 1
+    if (total > 0 and campaignProgress < total) then
+      position = campaignProgress + 1
     end
   end
   while position <= table.getn(campaign_steps) do
@@ -157,12 +157,16 @@ function RunCampaign(campaign)
       if GameResult == GameVictory then
         -- Record the campaign progress (highest level won) so the
         -- List of Campaigns can show how far the player got.
-        local progress = preferences.CampaignProgress or {}
-        local name = campaignName(campaign)
-        if ((progress[name] or 0) < position) then
-          progress[name] = position
-          preferences.CampaignProgress = progress
-          SavePreferences()
+        if (Cheater) then
+          campaignCheated = true
+        elseif (not campaignCheated) then
+          local campaignProgress = progress.CampaignProgress or {}
+          local name = campaignName(campaign)
+          if ((campaignProgress[name] or 0) < position) then
+            campaignProgress[name] = position
+            progress.CampaignProgress = campaignProgress
+            SaveProgress()
+          end
         end
         position = position + 1
       elseif GameResult == GameDefeat then
@@ -185,7 +189,7 @@ function RunCampaignsMenu(s)
 
   ResetMapOptions()
   -- List the campaigns with their progress ("[2/5]" = levels won /
-  -- total levels).  The progress is stored in the preferences as the
+  -- total levels).  The progress is stored in the progress file as the
   -- highest level number won; loading the campaign.lua to count the
   -- levels is safe because it only builds the campaign_steps table.
   local function listCampaigns(path)
@@ -200,18 +204,18 @@ function RunCampaignsMenu(s)
           total = playableLevelCount()
         end
         campaign_steps = nil
-        local progress = preferences.CampaignProgress and
-          preferences.CampaignProgress[name]
+        local campaignProgress = progress.CampaignProgress and
+          progress.CampaignProgress[name]
         local label = name
         if (total > 0) then
           -- Clamp to the total: older versions could record the
           -- non-playable ending step as progress (e.g. "[6/5]").
-          if (progress ~= nil and progress > total) then
-            progress = total
+          if (campaignProgress ~= nil and campaignProgress > total) then
+            campaignProgress = total
           end
-          label = label .. " [" .. (progress or 0) .. "/" .. total .. "]"
-        elseif (progress) then
-          label = label .. " [" .. progress .. "]"
+          label = label .. " [" .. (campaignProgress or 0) .. "/" .. total .. "]"
+        elseif (campaignProgress) then
+          label = label .. " [" .. campaignProgress .. "]"
         end
         table.insert(result, label)
       end
