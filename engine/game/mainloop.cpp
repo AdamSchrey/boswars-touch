@@ -204,6 +204,9 @@ void UpdateDisplay(void)
 
 			UI.InfoPanel.Draw();
 			UI.ButtonPanel.Draw();
+			const int bottomPanelHeight = 16;
+			Video.FillRectangle(ColorBlack, 0, Video.Height - bottomPanelHeight,
+				Video.Width, bottomPanelHeight);
 			DrawResources();
 			UI.StatusLine.Draw();
 		}

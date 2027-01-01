@@ -428,6 +428,14 @@ static int CclSetMinimapPanelThumbArea(lua_State *l)
 	return 0;
 }
 
+static int CclSetMinimapThumbArea(lua_State *l)
+{
+	LuaCheckArgs(l, 4);
+	SetMinimapThumbArea((int)LuaToNumber(l, 1), (int)LuaToNumber(l, 2),
+		(int)LuaToNumber(l, 3), (int)LuaToNumber(l, 4));
+	return 0;
+}
+
 /**
 **  Is the given touch overlay button visible?
 **
@@ -986,6 +994,7 @@ void UserInterfaceCclRegister(void)
 	lua_register(Lua, "SetGameCursor", CclSetGameCursor);
 	lua_register(Lua, "SetOverlayButtonVisible", CclSetOverlayButtonVisible);
 	lua_register(Lua, "SetMinimapPanelThumbArea", CclSetMinimapPanelThumbArea);
+	lua_register(Lua, "SetMinimapThumbArea", CclSetMinimapThumbArea);
 	lua_register(Lua, "IsOverlayButtonVisible", CclIsOverlayButtonVisible);
 	lua_register(Lua, "DefineViewports", CclDefineViewports);
 

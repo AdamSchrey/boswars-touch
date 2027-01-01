@@ -1028,6 +1028,10 @@ void HandleKeyRepeat(unsigned key, unsigned keychar)
 */
 int HandleMouseScrollArea(int x, int y)
 {
+	if (CursorHidden) {
+		MouseScrollState = ScrollNone;
+		return 0;
+	}
 	if (x < SCROLL_LEFT) {
 		if (y < SCROLL_UP) {
 			CursorOn = CursorOnScrollLeftUp;

@@ -41,7 +41,11 @@ function AddFiller(file, x, y)
 end
 
 UI.Fillers:clear()
-AddFiller("graphics/ui/ui_minimap.png", Video.Width - 200, 24 - 8)
+local minimapPanelX = Video.Width - 200
+local minimapPanelY = 24 - 8
+local buttonPanelY = 336 - 8
+AddFiller("graphics/ui/ui_minimap.png", minimapPanelX, minimapPanelY)
+SetMinimapThumbArea(minimapPanelX, minimapPanelY, 200, 136)
 if (Editor.Running == EditorNotRunning) then
   local h = Video.Height
   local bpanel
@@ -62,14 +66,13 @@ if (Editor.Running == EditorNotRunning) then
     bpanel = "graphics/ui/ui_bpanel_200x864.png"
     panelHeight = 864
   end
-  local panelY = 336 - 8 - 8
-  AddFiller(bpanel, Video.Width - 200, panelY)
+  AddFiller(bpanel, Video.Width - 200, buttonPanelY)
   -- The button panel graphics are taller than the used area at higher
   -- resolutions.  Only the upper 144 pixels hold the command buttons;
   -- the unused area below also activates the minimap thumbstick mode
   -- so it can be used for camera scrolling on touch screens.
   if (panelHeight > 144) then
-    SetMinimapPanelThumbArea(Video.Width - 200, panelY + 144,
+    SetMinimapPanelThumbArea(Video.Width - 200, buttonPanelY + 144,
                              200, panelHeight - 144)
   else
     SetMinimapPanelThumbArea(0, 0, 0, 0)
@@ -171,18 +174,18 @@ function AddButtonPanelButton(x, y)
 end
 
 UI.ButtonPanel.Buttons:clear()
-AddButtonPanelButton(Video.Width - 177 + 4, 340 - 12)
-AddButtonPanelButton(Video.Width - 122 + 4, 340 - 12)
-AddButtonPanelButton(Video.Width - 67  + 4, 340 - 12)
-AddButtonPanelButton(Video.Width - 177 + 4, 385 - 12)
-AddButtonPanelButton(Video.Width - 122 + 4, 385 - 12)
-AddButtonPanelButton(Video.Width - 67  + 4, 385 - 12)
-AddButtonPanelButton(Video.Width - 177 + 4, 430 - 12)
-AddButtonPanelButton(Video.Width - 122 + 4, 430 - 12)
-AddButtonPanelButton(Video.Width - 67  + 4, 430 - 12)
+AddButtonPanelButton(Video.Width - 177 + 4, buttonPanelY + 8)
+AddButtonPanelButton(Video.Width - 122 + 4, buttonPanelY + 8)
+AddButtonPanelButton(Video.Width - 67  + 4, buttonPanelY + 8)
+AddButtonPanelButton(Video.Width - 177 + 4, buttonPanelY + 53)
+AddButtonPanelButton(Video.Width - 122 + 4, buttonPanelY + 53)
+AddButtonPanelButton(Video.Width - 67  + 4, buttonPanelY + 53)
+AddButtonPanelButton(Video.Width - 177 + 4, buttonPanelY + 98)
+AddButtonPanelButton(Video.Width - 122 + 4, buttonPanelY + 98)
+AddButtonPanelButton(Video.Width - 67  + 4, buttonPanelY + 98)
 
 UI.ButtonPanel.X = Video.Width - 200
-UI.ButtonPanel.Y = 336 - 8 - 8
+UI.ButtonPanel.Y = buttonPanelY
 UI.ButtonPanel.AutoCastBorderColorRGB = CColor(0, 0, 252)
 
 
@@ -199,10 +202,10 @@ UI.MapArea.ScrollPaddingBottom = 0
 UI.MessageFont = Fonts["game"]
 UI.MessageScrollSpeed = 20
 
-UI.Minimap.X = Video.Width - 200 + 46
-UI.Minimap.Y = 24 + 17 - 8
-UI.Minimap.W = 121
-UI.Minimap.H = 105
+UI.Minimap.X = minimapPanelX + 22
+UI.Minimap.Y = minimapPanelY
+UI.Minimap.W = 178
+UI.Minimap.H = 136
 
 UI.StatusLine.TextX = 38
 UI.StatusLine.TextY = Video.Height - 14

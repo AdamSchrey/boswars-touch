@@ -353,6 +353,7 @@ extern bool IsOverlayButtonVisible(int button);
 extern void DrawPieMenu(void);
 /// Draw the minimap thumbstick overlay (rosace circle and enlarged minimap)
 extern void DrawMinimapThumbstick(void);
+extern void SetMinimapThumbArea(int x, int y, int w, int h);
 /// True while the minimap thumbstick (virtual thumb stick on the minimap panel) is active
 extern bool MinimapThumbActive;
 /// True while the thumbstick cursor is inside the 96x96 box around the

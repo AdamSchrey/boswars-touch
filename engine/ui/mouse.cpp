@@ -80,6 +80,26 @@ static bool BuildingPlacementArmed = false;
 // point, an enlarged minimap is displayed next to the panel, and moving
 // the finger away from the press point scrolls the view.
 bool MinimapThumbActive = false;
+static int MinimapThumbAreaX = 0;
+static int MinimapThumbAreaY = 0;
+static int MinimapThumbAreaW = 0;
+static int MinimapThumbAreaH = 0;
+
+void SetMinimapThumbArea(int x, int y, int w, int h)
+{
+	MinimapThumbAreaX = x;
+	MinimapThumbAreaY = y;
+	MinimapThumbAreaW = w;
+	MinimapThumbAreaH = h;
+}
+
+static bool InMinimapThumbArea(int x, int y)
+{
+	return MinimapThumbAreaW > 0 && MinimapThumbAreaH > 0 &&
+		x >= MinimapThumbAreaX && x < MinimapThumbAreaX + MinimapThumbAreaW &&
+		y >= MinimapThumbAreaY && y < MinimapThumbAreaY + MinimapThumbAreaH;
+}
+
 // Extra area (part of the unused button-panel graphics at higher
 // resolutions) that also activates the minimap thumbstick mode.
 // Zero size means disabled.  Set from Lua (SetMinimapPanelThumbArea)
@@ -1601,10 +1621,11 @@ void UIHandleButtonDown(unsigned button)
 			}
 		}
 	//
-	//  Cursor is on the unused part of the button panel (higher
-	//  resolutions): pressing there also activates the thumbstick mode.
+	//  Cursor is on a minimap thumbstick area.
 	//
-	} else if (InMinimapPanelThumbArea(CursorX, CursorY) &&
+	} else if (CursorOn != CursorOnButton &&
+			(InMinimapThumbArea(CursorX, CursorY) ||
+			InMinimapPanelThumbArea(CursorX, CursorY)) &&
 			(MouseButtons & LeftButton) && CursorState == CursorStatePoint) {
 		MinimapThumbActive = true;
 		MinimapThumbCenterX = CursorX;
@@ -2122,35 +2143,11 @@ static int GetPieUnderCursor(void)
 }
 
 /**
-**  Draw Pie Menu
-*/
-/**
 **  Draw the minimap thumbstick overlay.
 **
 **  While the minimap thumbstick is active, the small minimap is hidden
-**  (the ui_minimap panel shows only the rosace circle at the press
-**  point) and an enlarged minimap is drawn next to the panel, on the
-**  left.  The enlarged minimap also shows the viewport rectangle.
-*/
-/**
-**  Draw the minimap thumbstick overlay.
-**
-**  While the minimap thumbstick is active, the small minimap is hidden
-**  (the ui_minimap panel shows only the rosace circle at the press
-**  point) and an enlarged minimap is drawn directly left of the panel.
-**  The enlarged minimap also shows the viewport rectangle.  Areas of
-**  the enlarged minimap without map content (aspect ratio bars) are
-**  transparent instead of black.
-*/
-/**
-**  Draw the minimap thumbstick overlay.
-**
-**  While the minimap thumbstick is active, the small minimap is hidden
-**  and an enlarged minimap is drawn directly left of the panel.  Only
-**  the map content of the minimap (inset by XOffset/YOffset) is
-**  enlarged, so no black aspect ratio bars are shown.  The enlarged
-**  minimap also shows the viewport rectangle.  A cross image is drawn
-**  at the press point on top of the hidden small minimap.
+**  and a twice-sized copy is drawn directly left of the panel at the
+**  same Y coordinate.  A cross image is drawn at the press point.
 */
 void DrawMinimapThumbstick(void)
 {
@@ -2171,8 +2168,6 @@ void DrawMinimapThumbstick(void)
 		return;
 	}
 
-	// The map content of the minimap is inset by XOffset/YOffset (the
-	// minimap keeps the map aspect ratio).  Only enlarge the content.
 	int contentW = UI.Minimap.W - 2 * UI.Minimap.XOffset;
 	int contentH = UI.Minimap.H - 2 * UI.Minimap.YOffset;
 	if (contentW <= 0 || contentH <= 0 ||
@@ -2180,55 +2175,31 @@ void DrawMinimapThumbstick(void)
 		return;
 	}
 
-	// Enlarge 2x by default; use 3x for narrow maps (aspect ratio
-	// factor 2 or more between map width and height).
-	int scale = 2;
-	int mapW = Map.Info.MapWidth;
-	int mapH = Map.Info.MapHeight;
-	if ((mapW >= 2 * mapH) || (mapH >= 2 * mapW)) {
-		scale = 3;
-	}
-	int w = contentW * scale;
-	int h = contentH * scale;
+	const int scale = 2;
+	const int w = UI.Minimap.W * scale;
+	const int h = UI.Minimap.H * scale;
+	const int panelX = Video.Width - 200;
+	const int dx = panelX - w;
+	const int dy = UI.Minimap.Y;
 
-	// Place the enlarged minimap directly left of the ui_minimap panel
-	// (the panel graphic starts 200 pixels from the right screen edge).
-	int panelX = Video.Width - 200;
-	int dx = panelX - w;
-	if (dx < 0) {
-		dx = 0;
-	}
-	// Align the top of the enlarged map content with the top of the
-	// small minimap's map content.
-	int dy = UI.Minimap.Y + UI.Minimap.YOffset;
-	if (dy + h > Video.Height) {
-		dy = Video.Height - h;
-		if (dy < 0) {
-			dy = 0;
-		}
-	}
-
-	// Enlarged minimap: nearest-neighbor stretch of the map content of
-	// the minimap surface into a scratch surface with the same pixel
-	// format, then blit it to the screen.
 	SDL_Surface *enlarged = SDL_CreateRGBSurface(0, w, h,
 		mini->format->BitsPerPixel, mini->format->Rmask, mini->format->Gmask,
 		mini->format->Bmask, mini->format->Amask);
 	if (enlarged) {
-		SDL_Rect srect = {(Sint16)UI.Minimap.XOffset,
-			(Sint16)UI.Minimap.YOffset, (Uint16)contentW, (Uint16)contentH};
+		SDL_Rect srect = {0, 0, (Uint16)UI.Minimap.W, (Uint16)UI.Minimap.H};
 		SDL_SoftStretch(mini, &srect, enlarged, NULL);
 		SDL_Rect drect = {(Sint16)dx, (Sint16)dy, 0, 0};
 		SDL_BlitSurface(enlarged, NULL, TheScreen, &drect);
 		SDL_FreeSurface(enlarged);
 	}
 
-	// Viewport rectangle on the enlarged minimap.
 	const CViewport *vp = UI.SelectedViewport;
-	int mx = dx + (vp->MapX * w) / Map.Info.MapWidth;
-	int my = dy + (vp->MapY * h) / Map.Info.MapHeight;
-	int rw = (vp->MapWidth * w) / Map.Info.MapWidth;
-	int rh = (vp->MapHeight * h) / Map.Info.MapHeight;
+	int mx = dx + UI.Minimap.XOffset * scale
+		+ (vp->MapX * contentW * scale) / Map.Info.MapWidth;
+	int my = dy + UI.Minimap.YOffset * scale
+		+ (vp->MapY * contentH * scale) / Map.Info.MapHeight;
+	int rw = (vp->MapWidth * contentW * scale) / Map.Info.MapWidth;
+	int rh = (vp->MapHeight * contentH * scale) / Map.Info.MapHeight;
 	Video.DrawTransRectangle(UI.ViewportCursorColor, mx, my, rw, rh, 128);
 }
 
