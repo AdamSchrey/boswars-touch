@@ -48,15 +48,25 @@ function RunBriefingMenu(objectivestext, briefingtext, briefingsound, background
       _("Objectives:") ..
       "         \n" ..
       objText
-  local t= MultiLineLabel(text)
+  local t = MultiLineLabel(text)
   t:setFont(Fonts["large"])
   t:setAlignment(MultiLineLabel.LEFT)
   t:setVerticalAlignment(MultiLineLabel.CENTER)
   t:setLineWidth(400)
   t:adjustSize()
-  t:setHeight(Video.Height * 12 / 20)
+
+  local scroll = ScrollArea()
+  local scrollbarWidth = scroll:getScrollbarWidth()
+  local briefingHeight = Video.Height * 12 / 20
+  t:setHeight(math.max(t:getHeight(), briefingHeight))
   t:setBackgroundColor(dark)
-  menu:add(t, Video.Width / 2 - 200, Video.Height / 20 * 3)
+  scroll:setSize(400 + scrollbarWidth, briefingHeight)
+  scroll:setBaseColor(dark)
+  scroll:setForegroundColor(clear)
+  scroll:setBackgroundColor(dark)
+  scroll._briefingText = t
+  scroll:setContent(t)
+  menu:add(scroll, Video.Width / 2 - 200, Video.Height / 20 * 3)
 
   menu:addButton(_("~!Start"), Video.Width / 2 - 100, Video.Height - 100,
     function()
