@@ -2146,8 +2146,8 @@ static int GetPieUnderCursor(void)
 **  Draw the minimap thumbstick overlay.
 **
 **  While the minimap thumbstick is active, the small minimap is hidden
-**  and a twice-sized copy is drawn directly left of the panel at the
-**  same Y coordinate.  A cross image is drawn at the press point.
+**  and the cropped map content is drawn directly left of the panel.
+**  Extreme aspect ratios use 3x when it fits, with a 2x fallback.
 */
 void DrawMinimapThumbstick(void)
 {
@@ -2175,18 +2175,29 @@ void DrawMinimapThumbstick(void)
 		return;
 	}
 
-	const int scale = 2;
-	const int w = UI.Minimap.W * scale;
-	const int h = UI.Minimap.H * scale;
+	int scale = 2;
+	const int mapW = Map.Info.MapWidth;
+	const int mapH = Map.Info.MapHeight;
+	if ((mapW >= 2 * mapH) || (mapH >= 2 * mapW)) {
+		scale = 3;
+	}
+	int w = contentW * scale;
+	int h = contentH * scale;
 	const int panelX = Video.Width - 200;
+	const int dy = UI.Minimap.Y + UI.Minimap.YOffset;
+	if (scale == 3 && (w > panelX || dy + h > Video.Height)) {
+		scale = 2;
+		w = contentW * scale;
+		h = contentH * scale;
+	}
 	const int dx = panelX - w;
-	const int dy = UI.Minimap.Y;
 
 	SDL_Surface *enlarged = SDL_CreateRGBSurface(0, w, h,
 		mini->format->BitsPerPixel, mini->format->Rmask, mini->format->Gmask,
 		mini->format->Bmask, mini->format->Amask);
 	if (enlarged) {
-		SDL_Rect srect = {0, 0, (Uint16)UI.Minimap.W, (Uint16)UI.Minimap.H};
+		SDL_Rect srect = {(Sint16)UI.Minimap.XOffset,
+			(Sint16)UI.Minimap.YOffset, (Uint16)contentW, (Uint16)contentH};
 		SDL_SoftStretch(mini, &srect, enlarged, NULL);
 		SDL_Rect drect = {(Sint16)dx, (Sint16)dy, 0, 0};
 		SDL_BlitSurface(enlarged, NULL, TheScreen, &drect);
@@ -2194,12 +2205,10 @@ void DrawMinimapThumbstick(void)
 	}
 
 	const CViewport *vp = UI.SelectedViewport;
-	int mx = dx + UI.Minimap.XOffset * scale
-		+ (vp->MapX * contentW * scale) / Map.Info.MapWidth;
-	int my = dy + UI.Minimap.YOffset * scale
-		+ (vp->MapY * contentH * scale) / Map.Info.MapHeight;
-	int rw = (vp->MapWidth * contentW * scale) / Map.Info.MapWidth;
-	int rh = (vp->MapHeight * contentH * scale) / Map.Info.MapHeight;
+	int mx = dx + (vp->MapX * w) / Map.Info.MapWidth;
+	int my = dy + (vp->MapY * h) / Map.Info.MapHeight;
+	int rw = (vp->MapWidth * w) / Map.Info.MapWidth;
+	int rh = (vp->MapHeight * h) / Map.Info.MapHeight;
 	Video.DrawTransRectangle(UI.ViewportCursorColor, mx, my, rw, rh, 128);
 }
 
